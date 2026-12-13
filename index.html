@@ -71,9 +71,9 @@ a:hover{text-decoration-thickness:3px}
 }
 .affiche > .cadre{position:relative;z-index:1}
 .menu{display:flex;align-items:baseline;justify-content:space-between;gap:1.5rem;padding-block:1.25rem clamp(2rem,6vw,4.5rem)}
-.menu__nom{font-family:var(--titre);font-weight:800;font-stretch:75%;font-size:1.5rem;line-height:1;text-decoration:none}
+.menu__nom{font-family:var(--titre);font-weight:800;font-stretch:75%;font-size:1.5rem;line-height:1;text-decoration:none;white-space:nowrap}
 .menu ul{display:none;list-style:none;margin:0;padding:0;gap:1.75rem;font-weight:600}
-.menu ul a{text-decoration:none}
+.menu ul a{text-decoration:none;white-space:nowrap}
 .menu ul a:hover{text-decoration:underline}
 .affiche__grille{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(3.25rem,7vw,4rem);align-items:end}
 
@@ -178,14 +178,25 @@ a:hover{text-decoration-thickness:3px}
 .pied p:last-child{margin-bottom:0}
 .pied__nom{font-family:var(--titre);font-weight:800;font-stretch:75%;font-size:1.5rem;line-height:1;margin-bottom:.875rem !important}
 
+.partage{background:var(--curcuma)}
+.partage__grille{display:grid;grid-template-columns:minmax(0,1fr);gap:3rem 4rem;align-items:center}
+.partage .chapo{margin-bottom:1.75rem}
+.partage .bouton{max-width:24rem}
+.partage .actions{font-size:1rem}
+.partage__statut{font-weight:650;margin:1rem 0 0;min-height:1.55em}
+.partage .aide{max-width:34rem}
+.partage__apercu{display:block;justify-self:start;width:16rem;max-width:100%;height:auto;aspect-ratio:9/16;border:2px solid var(--aubergine);box-shadow:.5rem .5rem 0 var(--aubergine);transform:rotate(2deg);background:var(--chloro)}
+
 @media (min-width:40rem){
-  .menu ul{display:flex}
   .sceau{width:7.5rem;height:7.5rem;top:-3.4rem;right:-1.75rem}
 }
 @media (min-width:48rem){
+  .menu ul{display:flex}
   .raison{grid-template-columns:13rem minmax(0,1fr)}
   .assos{grid-template-columns:repeat(2,minmax(0,1fr));gap:4rem}
   .asso h3{display:flex;align-items:flex-end;min-height:1.96em}
+  .partage__grille{grid-template-columns:minmax(0,1fr) 19rem}
+  .partage__apercu{justify-self:end;margin-right:1rem}
 }
 @media (min-width:62rem){
   .affiche{--fit:calc((min(100vw,74rem) - 35rem) / .44)}
@@ -210,6 +221,7 @@ a:hover{text-decoration-thickness:3px}
       <ul>
         <li><a href="#pourquoi">Pourquoi vegan</a></li>
         <li><a href="#voir">Voir la réalité</a></li>
+        <li><a href="#partager">Partager</a></li>
         <li><a href="#fonctionnement">Tes données</a></li>
       </ul>
     </nav>
@@ -268,7 +280,7 @@ a:hover{text-decoration-thickness:3px}
         <div id="etat-compte" hidden>
           <h2>Tu es dans le compteur</h2>
           <p>Depuis le <span id="compte-date"></span>, avec <strong class="mon-email"></strong>. Merci d'être là.</p>
-          <button class="bouton" id="bouton-partager" type="button">Partager le compteur</button>
+          <button class="bouton" id="bouton-partager" type="button">Partager sur Instagram</button>
           <ul class="actions" id="compte-actions">
             <li><button class="lien" id="bouton-retirer" type="button">Me retirer du compteur</button></li>
             <li><button class="lien" id="bouton-supprimer" type="button">Supprimer mon compte</button></li>
@@ -345,6 +357,23 @@ a:hover{text-decoration-thickness:3px}
           <a class="bouton-lien" href="https://www.anonymousforthevoiceless.org/" target="_blank" rel="noopener noreferrer">Aller sur anonymousforthevoiceless.org<span class="sr"> (nouvel onglet)</span></a>
         </article>
       </div>
+    </div>
+  </section>
+
+  <section class="bloc partage" id="partager">
+    <div class="cadre partage__grille">
+      <div>
+        <h2>Partage le compteur</h2>
+        <p class="chapo">Une image au format story, avec le total du moment, prête pour Instagram.</p>
+        <button class="bouton" id="bouton-instagram" type="button">Partager sur Instagram</button>
+        <button class="bouton bouton--discret" id="bouton-image" type="button">Télécharger l'image</button>
+        <ul class="actions">
+          <li><button class="lien" id="bouton-lien" type="button">Copier le lien du site</button></li>
+        </ul>
+        <p class="partage__statut" id="partage-statut" role="status"></p>
+        <p class="aide">Sur téléphone, choisis Instagram dans le menu de partage. Sur ordinateur, l'image se télécharge&nbsp;: envoie-la sur ton téléphone pour la publier. Dans ta story, ajoute le sticker «&nbsp;Lien&nbsp;» vers le site.</p>
+      </div>
+      <canvas class="partage__apercu" id="partage-toile" width="1080" height="1920" role="img" aria-label="Aperçu de l'image à partager"></canvas>
     </div>
   </section>
 
@@ -464,6 +493,7 @@ a:hover{text-decoration-thickness:3px}
     var avant = total;
     total = n;
     ecrirePhrase(n);
+    preparerImage();
     if (options.compterDepuisZero && n > 0 && !mouvementReduit) {
       var debut = null, duree = Math.min(1400, 500 + n * 12);
       var pas = function (t) {
@@ -527,6 +557,7 @@ a:hover{text-decoration-thickness:3px}
 
   function afficherEtat(celebrer) {
     ecrireEmail();
+    preparerImage();
     if (!session) {
       sceau("1 e-mail", "= 1 personne", false);
       if (emailEnAttente) { $("envoye-email").textContent = emailEnAttente; montrer("etat-envoye"); }
@@ -661,17 +692,138 @@ a:hover{text-decoration-thickness:3px}
     }).then(function () { occupe(bouton, false); });
   });
 
-  $("bouton-partager").addEventListener("click", function () {
-    var bouton = $("bouton-partager");
-    var donnees = { title: "Compteur vegan", text: "Je suis vegan et je suis dans le compteur. Et toi ?", url: PAGE };
-    var retour = function (texte) {
-      bouton.textContent = texte;
-      setTimeout(function () { bouton.textContent = "Partager le compteur"; }, 2500);
+  /* ---------- Image à partager : format story Instagram, 1080 x 1920 ---------- */
+
+  var toile = $("partage-toile"), statutPartage = $("partage-statut");
+  var fichierImage = null, imagePour = null;
+  var surTelephone = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/i.test(navigator.userAgent));
+
+  function cleImage() { return total + "|" + (engagement ? "moi" : "tous"); }
+
+  function dessinerImage() {
+    var c = toile.getContext("2d"), L = 1080, marge = 90;
+    var aubergine = "#2A1338", chloro = "#1DBF6B", betterave = "#D21F62", curcuma = "#FFD23F", papier = "#EEF3E2";
+    var police = function (taille, graisse, etroite) {
+      c.font = graisse + (etroite ? " condensed " : " ") + taille + "px 'Bricolage Grotesque', 'Arial Narrow', Arial, sans-serif";
     };
-    if (navigator.share) { navigator.share(donnees).catch(function () {}); return; }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(PAGE).then(function () { retour("Lien copié"); }, function () { retour("Copie le lien dans la barre d'adresse"); });
-    } else retour("Copie le lien dans la barre d'adresse");
+    var ajuster = function (texte, taille, largeur, graisse, etroite) {
+      police(taille, graisse, etroite);
+      var l = c.measureText(texte).width;
+      if (l > largeur) { taille = Math.floor(taille * largeur / l); police(taille, graisse, etroite); }
+      return taille;
+    };
+
+    c.fillStyle = chloro; c.fillRect(0, 0, L, 1920);
+    c.textBaseline = "alphabetic"; c.textAlign = "left";
+
+    // Instagram recouvre le haut et le bas d'une story : tout tient entre 250 et 1600
+    police(64, 800, true); c.fillStyle = aubergine;
+    c.fillText("Compteur vegan", marge, 300);
+
+    var nombre = format.format(total).split(String.fromCharCode(8239)).join(" ").split(String.fromCharCode(8201)).join(" ").split(INSECABLE).join(" ");
+    var taille = ajuster(nombre, 500, L - 2 * marge, 800, true);
+    var base = 385 + Math.round(taille * 0.73);
+    c.fillStyle = betterave; c.fillText(nombre, marge - 10 + taille * 0.045, base + taille * 0.04);
+    c.fillStyle = aubergine; c.fillText(nombre, marge - 10, base);
+
+    var lignes = total === 0 ? ["pour l'instant.", "Ouvre le compteur."]
+      : [(total === 1 ? "personne a dit" : "personnes ont dit") + INSECABLE + ":", "«" + INSECABLE + "je suis vegan" + INSECABLE + "»."];
+    var corps = Math.min(ajuster(lignes[0], 120, L - 2 * marge, 800, true), ajuster(lignes[1], 120, L - 2 * marge, 800, true));
+    police(corps, 800, true); c.fillStyle = aubergine;
+    c.fillText(lignes[0], marge, base + 60 + corps);
+    c.fillText(lignes[1], marge, base + 60 + corps * 1.96);
+
+    // le bulletin, assez bas pour que le sceau ne morde pas sur la phrase
+    var haut = 1255, hauteur = 300, largeur = L - 2 * marge - 24;
+    c.fillStyle = aubergine; c.fillRect(marge + 24, haut + 24, largeur, hauteur);
+    c.fillStyle = papier; c.fillRect(marge, haut, largeur, hauteur);
+    c.lineWidth = 6; c.strokeStyle = aubergine; c.strokeRect(marge + 3, haut + 3, largeur - 6, hauteur - 6);
+    var appel = (engagement ? "J'en suis. " : "") + "Et toi" + INSECABLE + "?";
+    ajuster(appel, 120, 590, 800, true);
+    c.fillStyle = aubergine; c.fillText(appel, marge + 44, haut + 168);
+    var adresse = (location.host + location.pathname).split("/").filter(Boolean).join("/");
+    ajuster(adresse, 46, largeur - 88, 600, false);
+    c.fillText(adresse, marge + 44, haut + 244);
+
+    // le sceau, repris du dessin de la page
+    var points = document.querySelector("#sceau polygon").getAttribute("points").trim().split(" ");
+    c.save();
+    c.translate(L - marge - 100, haut - 6); c.rotate(9 * Math.PI / 180); c.scale(3, 3);
+    c.beginPath();
+    points.forEach(function (p, i) {
+      var xy = p.split(",");
+      if (i) c.lineTo(xy[0] - 50, xy[1] - 50); else c.moveTo(xy[0] - 50, xy[1] - 50);
+    });
+    c.closePath(); c.fillStyle = curcuma; c.fill();
+    c.fillStyle = aubergine; c.textAlign = "center";
+    if (engagement) {
+      police(34, 800, true); c.fillText("+1", 0, 0);
+      police(15, 800, true); c.fillText("c'est moi", 0, 18);
+    } else {
+      police(19, 800, true); c.fillText("1 e-mail", 0, -4);
+      police(15, 800, true); c.fillText("= 1 personne", 0, 15);
+    }
+    c.restore();
+  }
+
+  function preparerImage() {
+    if (total === null) return Promise.resolve(null);
+    var cle = cleImage();
+    if (fichierImage && imagePour === cle) return Promise.resolve(fichierImage);
+    var polices = document.fonts && document.fonts.load
+      ? document.fonts.load("800 condensed 100px 'Bricolage Grotesque'").catch(function () {})
+      : Promise.resolve();
+    return polices.then(function () {
+      dessinerImage();
+      toile.setAttribute("aria-label", "Aperçu de l'image à partager. " + compteLu.textContent);
+      return new Promise(function (fini) {
+        toile.toBlob(function (b) {
+          if (!b) { fini(null); return; }
+          try { fichierImage = new File([b], "compteur-vegan.png", { type: "image/png" }); } catch (e) { fichierImage = b; }
+          imagePour = cle;
+          fini(fichierImage);
+        }, "image/png");
+      });
+    });
+  }
+
+  function telechargerImage(fichier, annoncer) {
+    var lien = document.createElement("a"), adresse = URL.createObjectURL(fichier);
+    lien.href = adresse; lien.download = "compteur-vegan.png";
+    document.body.appendChild(lien); lien.click(); lien.remove();
+    setTimeout(function () { URL.revokeObjectURL(adresse); }, 20000);
+    annoncer("Image enregistrée. Publie-la en story depuis l'appli Instagram.");
+  }
+
+  function partagerSurInstagram(annoncer) {
+    var pret = fichierImage && imagePour === cleImage() ? fichierImage : null;
+    var partageable = pret && surTelephone && window.File && pret instanceof File && navigator.canShare && navigator.canShare({ files: [pret] });
+    if (partageable) {
+      // le partage doit partir dans le même geste que le clic : l'image est déjà prête
+      navigator.share({ files: [pret] }).then(function () { annoncer(""); }, function (e) {
+        if (e && e.name === "AbortError") return;
+        telechargerImage(pret, annoncer);
+      });
+      return;
+    }
+    preparerImage().then(function (fichier) {
+      if (!fichier) { annoncer("L'image n'est pas prête. Réessaie dans un instant."); return; }
+      telechargerImage(fichier, annoncer);
+    });
+  }
+  function annoncerPartage(texte) { statutPartage.textContent = texte; }
+
+  $("bouton-instagram").addEventListener("click", function () { partagerSurInstagram(annoncerPartage); });
+  $("bouton-partager").addEventListener("click", function () { partagerSurInstagram(dire); });
+  $("bouton-image").addEventListener("click", function () {
+    preparerImage().then(function (fichier) {
+      if (fichier) telechargerImage(fichier, annoncerPartage);
+      else annoncerPartage("L'image n'est pas prête. Réessaie dans un instant.");
+    });
+  });
+  $("bouton-lien").addEventListener("click", function () {
+    var copie = navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(PAGE) : Promise.reject();
+    copie.then(function () { annoncerPartage("Lien copié."); }, function () { annoncerPartage("Copie l'adresse du site : " + PAGE); });
   });
 
   var actionEnAttente = null;
