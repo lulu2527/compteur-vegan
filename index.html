@@ -72,7 +72,7 @@ a:hover{text-decoration-thickness:3px}
 .affiche > .cadre{position:relative;z-index:1}
 .menu{display:flex;align-items:baseline;justify-content:space-between;gap:1.5rem;padding-block:1.25rem clamp(2rem,6vw,4.5rem)}
 .menu__nom{font-family:var(--titre);font-weight:800;font-stretch:75%;font-size:1.5rem;line-height:1;text-decoration:none;white-space:nowrap}
-.menu ul{display:none;list-style:none;margin:0;padding:0;gap:1.75rem;font-weight:600}
+.menu ul{display:none;list-style:none;margin:0;padding:0;gap:clamp(1.125rem,2.4vw,1.75rem);font-weight:600}
 .menu ul a{text-decoration:none;white-space:nowrap}
 .menu ul a:hover{text-decoration:underline}
 .affiche__grille{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(3.25rem,7vw,4rem);align-items:end}
@@ -192,6 +192,23 @@ a:hover{text-decoration-thickness:3px}
 .partage .aide{max-width:34rem}
 .partage__apercu{display:block;justify-self:start;width:16rem;max-width:100%;height:auto;aspect-ratio:9/16;border:2px solid var(--aubergine);box-shadow:.5rem .5rem 0 var(--aubergine);transform:rotate(2deg);background:var(--chloro)}
 
+.depliant .chapo{margin-bottom:1.5rem}
+.depliant .alerte{margin-bottom:2.75rem}
+.faces{display:grid;grid-template-columns:minmax(0,1fr);gap:2.75rem 3.5rem;margin:0 0 1.25rem}
+.face{margin:0}
+.face figcaption{font-family:var(--titre);font-weight:800;font-stretch:75%;font-size:1.75rem;line-height:1;margin-bottom:.875rem}
+.face__feuille{display:block;position:relative;box-sizing:content-box;aspect-ratio:1685/1191;border:2px solid var(--aubergine);box-shadow:.5rem .5rem 0 var(--aubergine);background:var(--aubergine);transform:rotate(-1deg)}
+.face + .face .face__feuille{transform:rotate(1deg)}
+.face__feuille img{display:block;width:100%;height:100%}
+.face__feuille a{display:block;height:100%}
+.face__voile{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:1rem;padding:1.25rem;text-align:center;color:var(--papier);--focus:var(--curcuma)}
+.face__voile p{margin:0;font-weight:650;max-width:18rem}
+.face__voile .bouton{width:auto;margin:0;padding-inline:1.5rem;background:var(--curcuma);border-color:var(--curcuma);color:var(--aubergine)}
+.face__voile .bouton:hover{background:var(--papier);border-color:var(--papier);color:var(--aubergine)}
+.depliant a.bouton{max-width:24rem;margin-top:2.25rem;text-decoration:none}
+.depliant .actions{font-size:1rem}
+.depliant .aide{max-width:38rem}
+
 @media (min-width:40rem){
   .sceau{width:7.5rem;height:7.5rem;top:-3.4rem;right:-1.75rem}
 }
@@ -201,6 +218,7 @@ a:hover{text-decoration-thickness:3px}
   .assos{grid-template-columns:repeat(2,minmax(0,1fr));gap:4rem}
   .asso h3{display:flex;align-items:flex-end;min-height:1.96em}
   .partage__grille{grid-template-columns:minmax(0,1fr) 19rem}
+  .faces{grid-template-columns:repeat(2,minmax(0,1fr))}
   .partage__apercu{justify-self:end;margin-right:1rem}
 }
 @media (min-width:62rem){
@@ -226,6 +244,7 @@ a:hover{text-decoration-thickness:3px}
       <ul>
         <li><a href="#pourquoi">Pourquoi vegan</a></li>
         <li><a href="#voir">Voir la réalité</a></li>
+        <li><a href="#depliant">Dépliant</a></li>
         <li><a href="#partager">Partager</a></li>
         <li><a href="#fonctionnement">Tes données</a></li>
       </ul>
@@ -397,6 +416,36 @@ a:hover{text-decoration-thickness:3px}
           <a class="bouton-lien" href="https://www.anonymousforthevoiceless.org/" target="_blank" rel="noopener noreferrer">Aller sur anonymousforthevoiceless.org<span class="sr"> (nouvel onglet)</span></a>
         </article>
       </div>
+    </div>
+  </section>
+
+  <section class="bloc depliant" id="depliant">
+    <div class="cadre">
+      <h2>Le dépliant, à lire et à imprimer</h2>
+      <p class="chapo">Le même que sur papier. Lis-le ici, télécharge-le, fais-le passer.</p>
+      <p class="alerte">L'intérieur et le PDF montrent des photos d'abattoir et d'élevage prises par L214.</p>
+      <div class="faces">
+        <figure class="face">
+          <figcaption>Extérieur</figcaption>
+          <a class="face__feuille" href="depliant-exterieur.jpg" target="_blank" rel="noopener"><img src="depliant-exterieur.jpg" width="1685" height="1191" loading="lazy" decoding="async" alt="Extérieur du dépliant : la couverture «&nbsp;Vérité&nbsp;», trois questions, les raisons de devenir végane et quatre façons d'agir."><span class="sr"> (agrandir, nouvel onglet)</span></a>
+        </figure>
+        <figure class="face">
+          <figcaption>Intérieur</figcaption>
+          <div class="face__feuille">
+            <div class="face__voile" id="interieur-voile">
+              <p>Images difficiles à regarder.</p>
+              <button class="bouton" id="bouton-interieur" type="button">Afficher l'intérieur</button>
+            </div>
+            <a id="interieur-lien" href="depliant-interieur.jpg" target="_blank" rel="noopener" hidden><img id="interieur-image" width="1685" height="1191" decoding="async" alt="Intérieur du dépliant : viande, œufs, lait. Trois photos de L214 et les pratiques courantes de chaque filière."><span class="sr"> (agrandir, nouvel onglet)</span></a>
+          </div>
+        </figure>
+      </div>
+      <p class="aide">Appuie sur une face pour l'agrandir.</p>
+      <a class="bouton" href="depliant-vegan.pdf" download>Télécharger le PDF (4,2 Mo)</a>
+      <ul class="actions">
+        <li><a class="lien" href="depliant-vegan.pdf" target="_blank" rel="noopener">Ouvrir le PDF dans un nouvel onglet</a></li>
+      </ul>
+      <p class="aide">Pour l'imprimer&nbsp;: A4 paysage, recto verso en retournant sur les bords courts, puis pli en trois. Photos&nbsp;: L214 – Éthique &amp; animaux.</p>
     </div>
   </section>
 
@@ -1008,6 +1057,16 @@ a:hover{text-decoration-thickness:3px}
   function seDeconnecter() { dire(""); sb.auth.signOut({ scope: "local" }); }
   $("bouton-deconnexion-1").addEventListener("click", seDeconnecter);
   $("bouton-deconnexion-2").addEventListener("click", seDeconnecter);
+
+  /* ---------- Dépliant : l'intérieur ne se charge que sur demande ---------- */
+
+  $("bouton-interieur").addEventListener("click", function () {
+    var lien = $("interieur-lien");
+    $("interieur-image").src = lien.getAttribute("href");
+    $("interieur-voile").hidden = true;
+    lien.hidden = false;
+    lien.focus();
+  });
 
   /* ---------- Lien vers le code source, déduit de l'adresse GitHub Pages ---------- */
 
