@@ -1,0 +1,734 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compteur vegan : combien sommes-nous ?</title>
+<meta name="description" content="Tu es vegan ? Compte-toi. Une adresse e-mail vérifiée, une personne, un compteur public.">
+<meta name="theme-color" content="#1DBF6B">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Compteur vegan : combien sommes-nous ?">
+<meta property="og:description" content="Tu es vegan ? Compte-toi. Une adresse e-mail vérifiée, une personne, un compteur public.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'unsafe-inline'; font-src https://cdn.jsdelivr.net; img-src 'self' data:; connect-src https://goxyeryjbldmmmtxczqd.supabase.co wss://goxyeryjbldmmmtxczqd.supabase.co; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%231DBF6B'/%3E%3Ctext x='32' y='43' font-size='30' font-weight='800' text-anchor='middle' font-family='Arial,sans-serif' fill='%232A1338'%3E+1%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://goxyeryjbldmmmtxczqd.supabase.co" crossorigin>
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://cdn.jsdelivr.net/npm/@fontsource-variable/bricolage-grotesque@5.3.2/files/bricolage-grotesque-latin-standard-normal.woff2">
+<style>
+/* Encres : affiche militante imprimée en deux passes sur papier recyclé. */
+@font-face{
+  font-family:"Bricolage Grotesque";
+  src:url("https://cdn.jsdelivr.net/npm/@fontsource-variable/bricolage-grotesque@5.3.2/files/bricolage-grotesque-latin-standard-normal.woff2") format("woff2");
+  font-weight:200 800;
+  font-stretch:75% 100%;
+  font-style:normal;
+  font-display:swap;
+}
+:root{
+  --papier:#EEF3E2;
+  --aubergine:#2A1338;
+  --chloro:#1DBF6B;
+  --betterave:#D21F62;
+  --curcuma:#FFD23F;
+  --texte:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --titre:"Bricolage Grotesque","Arial Narrow","Helvetica Neue",Arial,sans-serif;
+  --focus:var(--aubergine);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--papier);
+  color:var(--aubergine);
+  font-family:var(--texte);
+  font-size:1.0625rem;
+  line-height:1.55;
+  font-weight:420;
+  font-optical-sizing:auto;
+}
+[hidden]{display:none !important}
+a{color:inherit;text-decoration-thickness:2px;text-underline-offset:.2em}
+a:hover{text-decoration-thickness:3px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+::selection{background:var(--curcuma);color:var(--aubergine)}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.passer{position:absolute;left:1rem;top:-4rem;background:var(--aubergine);color:var(--papier);padding:.6rem .9rem;font-weight:700;z-index:10}
+.passer:focus{top:1rem}
+.cadre{max-width:74rem;margin-inline:auto;padding-inline:clamp(1.25rem,4vw,3rem)}
+
+/* ---------- Affiche (haut de page) ---------- */
+.affiche{
+  position:relative;
+  background:var(--chloro);
+  overflow:hidden;
+  padding-bottom:clamp(3.5rem,8vw,6.5rem);
+  --fit:calc((100vw - 2.5rem) / .44);
+}
+.affiche::after{ /* grain d'impression */
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .16  0 0 0 0 .07  0 0 0 0 .22  0 0 0 .55 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.affiche > .cadre{position:relative;z-index:1}
+.menu{display:flex;align-items:baseline;justify-content:space-between;gap:1.5rem;padding-block:1.25rem clamp(2rem,6vw,4.5rem)}
+.menu__nom{font-family:var(--titre);font-weight:800;font-stretch:75%;font-size:1.5rem;line-height:1;text-decoration:none}
+.menu ul{display:none;list-style:none;margin:0;padding:0;gap:1.75rem;font-weight:600}
+.menu ul a{text-decoration:none}
+.menu ul a:hover{text-decoration:underline}
+.affiche__grille{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(3.25rem,7vw,4rem);align-items:end}
+
+.compte{margin:0;font-family:var(--titre);font-weight:800;font-stretch:75%}
+.compte__nombre{
+  display:block;
+  font-size:max(4.5rem,min(19rem,56vw,calc(var(--fit) / var(--len,1))));
+  line-height:.8;
+  letter-spacing:-.02em;
+  margin-left:-.045em;
+  font-variant-numeric:lining-nums tabular-nums;
+  text-shadow:.045em .04em 0 var(--betterave);
+  white-space:nowrap;
+  transform-origin:left bottom;
+}
+.compte__nombre.saute{animation:saute .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes saute{0%{transform:scale(1)}35%{transform:scale(1.07) rotate(-1.5deg)}100%{transform:scale(1)}}
+.compte__phrase{
+  display:block;
+  margin-top:.42em;
+  font-size:clamp(2rem,1.15rem + 4.2vw,4.5rem);
+  line-height:.96;
+  letter-spacing:-.012em;
+}
+
+/* ---------- Bulletin (formulaire) ---------- */
+.bulletin{
+  position:relative;
+  background:var(--papier);
+  border:2px solid var(--aubergine);
+  box-shadow:.5rem .5rem 0 var(--aubergine);
+  padding:clamp(1.25rem,3vw,1.75rem);
+  margin-right:.5rem;
+  max-width:31rem;
+}
+.bulletin h2{font-family:var(--titre);font-weight:800;font-stretch:75%;font-size:2.375rem;line-height:1;margin:0 0 1rem;padding-right:4.5rem}
+.bulletin p{margin:0 0 .875rem}
+.bulletin p:last-child{margin-bottom:0}
+.bulletin label{display:block;font-weight:650;margin-bottom:.375rem}
+.bulletin input[type=email]{
+  display:block;width:100%;font:inherit;font-weight:500;
+  padding:.8rem .9rem;border:2px solid var(--aubergine);border-radius:0;
+  background:#fff;color:var(--aubergine);
+}
+.bulletin input::placeholder{color:#6F5E7A;opacity:1}
+.bouton{
+  display:block;width:100%;margin-top:.875rem;
+  font:inherit;font-weight:750;font-size:1.1875rem;line-height:1.2;text-align:center;
+  padding:.95rem 1rem;border:2px solid var(--aubergine);border-radius:0;
+  background:var(--aubergine);color:var(--papier);cursor:pointer;
+}
+.bouton:hover{background:var(--betterave);border-color:var(--betterave);color:#fff}
+.bouton:disabled{opacity:.65;cursor:progress}
+.bouton--discret{background:transparent;color:var(--aubergine)}
+.bouton--discret:hover{background:var(--aubergine);border-color:var(--aubergine);color:var(--papier)}
+.lien{background:none;border:0;padding:0;font:inherit;font-weight:600;color:inherit;cursor:pointer;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
+.lien:hover{text-decoration-thickness:3px}
+.lien:disabled{opacity:.6;cursor:default;text-decoration:none}
+.aide{font-size:.9375rem;line-height:1.45;margin-top:.875rem !important}
+.erreur{font-weight:650;color:#A3123F;margin:.5rem 0 0 !important}
+.info{font-weight:650;border-left:.375rem solid var(--chloro);padding-left:.75rem;margin:0 4.25rem 1rem 0 !important}
+.actions{list-style:none;margin:1.125rem 0 0;padding:0;display:grid;gap:.5rem;font-size:.9375rem}
+.confirmation{margin-top:1.125rem;padding-top:1.125rem;border-top:2px solid var(--aubergine)}
+.sceau{position:absolute;top:-2.9rem;right:-1rem;width:6.75rem;height:6.75rem;transform:rotate(9deg);pointer-events:none}
+.sceau.tamponne{animation:tampon .45s cubic-bezier(.2,1.5,.4,1)}
+@keyframes tampon{0%{transform:rotate(-14deg) scale(1.9);opacity:0}60%{opacity:1}100%{transform:rotate(9deg) scale(1)}}
+.sceau text{font-family:var(--titre);font-weight:800;font-stretch:75%;fill:var(--aubergine);text-anchor:middle}
+
+/* ---------- Blocs ---------- */
+.bloc{padding-block:clamp(3.5rem,9vw,7rem)}
+.bloc h2{
+  font-family:var(--titre);font-weight:800;font-stretch:75%;
+  font-size:clamp(2.5rem,1.4rem + 5.2vw,5.25rem);line-height:.94;letter-spacing:-.015em;
+  margin:0 0 .45em;max-width:17ch;
+}
+.chapo{font-size:1.25rem;line-height:1.45;max-width:38rem;margin:0 0 2.75rem}
+
+.raisons{margin:0;border-top:2px solid var(--aubergine)}
+.raison{display:grid;grid-template-columns:minmax(0,1fr);gap:.5rem 2rem;padding-block:1.5rem 1.625rem;border-bottom:2px solid var(--aubergine)}
+.raison dt{font-family:var(--titre);font-weight:800;font-stretch:75%;font-size:2.125rem;line-height:1}
+.raison dd{margin:0;max-width:41rem}
+.source{display:block;margin-top:.5rem;font-size:.9375rem}
+
+.voir{background:var(--aubergine);color:var(--papier);--focus:var(--curcuma)}
+.alerte{border-left:.375rem solid var(--betterave);padding:.125rem 0 .125rem 1rem;max-width:38rem;margin:0 0 3.25rem;font-weight:560}
+.assos{display:grid;grid-template-columns:minmax(0,1fr);gap:3rem}
+.asso h3{font-family:var(--titre);font-weight:800;font-stretch:75%;font-size:clamp(2.125rem,1.5rem + 2.6vw,3.5rem);line-height:.98;margin:0 0 .75rem;color:var(--chloro)}
+.asso p{margin:0 0 1.375rem;max-width:34rem}
+.bouton-lien{display:inline-block;background:var(--papier);color:var(--aubergine);font-weight:750;padding:.85rem 1.15rem;text-decoration:none;border:2px solid var(--papier);overflow-wrap:anywhere}
+.bouton-lien:hover{background:var(--curcuma);border-color:var(--curcuma)}
+
+.fonctionnement__grille{display:grid;grid-template-columns:minmax(0,1fr);gap:2.5rem 4rem}
+.etapes{list-style:none;margin:0;padding:0;counter-reset:etape;border-bottom:2px solid var(--aubergine);align-self:start}
+.etapes li{counter-increment:etape;display:grid;grid-template-columns:2.75rem minmax(0,1fr);gap:1rem;align-items:start;padding-block:1.125rem;border-top:2px solid var(--aubergine)}
+.etapes li::before{content:counter(etape);font-family:var(--titre);font-weight:800;font-stretch:75%;font-size:3.25rem;line-height:.82;color:var(--betterave)}
+.etapes strong{display:block;font-size:1.25rem;line-height:1.25;font-weight:750}
+.donnees h3{font-size:1.25rem;line-height:1.25;font-weight:750;margin:0 0 .75rem}
+.donnees p{margin:0 0 1rem;max-width:36rem}
+
+.pied{background:var(--chloro);padding-block:2.25rem;font-size:.9375rem}
+.pied p{margin:0 0 .5rem;max-width:44rem}
+.pied p:last-child{margin-bottom:0}
+.pied__nom{font-family:var(--titre);font-weight:800;font-stretch:75%;font-size:1.5rem;line-height:1;margin-bottom:.875rem !important}
+
+@media (min-width:40rem){
+  .menu ul{display:flex}
+  .sceau{width:7.5rem;height:7.5rem;top:-3.4rem;right:-1.75rem}
+}
+@media (min-width:48rem){
+  .raison{grid-template-columns:13rem minmax(0,1fr)}
+  .assos{grid-template-columns:repeat(2,minmax(0,1fr));gap:4rem}
+  .asso h3{display:flex;align-items:flex-end;min-height:1.96em}
+}
+@media (min-width:62rem){
+  .affiche{--fit:calc((min(100vw,74rem) - 35rem) / .44)}
+  .affiche__grille{grid-template-columns:minmax(0,1.25fr) minmax(21rem,25rem)}
+  .compte__nombre{font-size:max(5rem,min(19rem,calc(var(--fit) / var(--len,1))))}
+  .fonctionnement__grille{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bulletin{margin-bottom:.5rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .compte__nombre.saute,.sceau.tamponne{animation:none}
+}
+</style>
+</head>
+<body>
+<a class="passer" href="#compteur">Aller au compteur</a>
+
+<header class="affiche" id="haut">
+  <div class="cadre">
+    <nav class="menu" aria-label="Sections de la page">
+      <a class="menu__nom" href="#haut">Compteur vegan</a>
+      <ul>
+        <li><a href="#pourquoi">Pourquoi vegan</a></li>
+        <li><a href="#voir">Voir la réalité</a></li>
+        <li><a href="#fonctionnement">Tes données</a></li>
+      </ul>
+    </nav>
+
+    <div class="affiche__grille">
+      <h1 class="compte" id="compteur">
+        <span class="compte__nombre" id="nombre" aria-hidden="true">–</span>
+        <span class="compte__phrase" id="phrase" aria-hidden="true">vegans,<br>on se compte.</span>
+        <span class="sr" id="compte-lu" aria-live="polite">Chargement du compteur vegan.</span>
+      </h1>
+
+      <section class="bulletin" id="bulletin" aria-label="Te compter">
+        <svg class="sceau" id="sceau" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+          <polygon fill="#FFD23F" points="50.0,0.0 56.3,6.0 64.1,2.0 68.5,9.5 77.0,7.9 79.1,16.4 87.8,17.3 87.4,25.9 95.5,29.2 92.7,37.5 99.5,42.9 94.5,50.0 99.5,57.1 92.7,62.5 95.5,70.8 87.4,74.1 87.8,82.7 79.1,83.6 77.0,92.1 68.5,90.5 64.1,98.0 56.3,94.0 50.0,100.0 43.7,94.0 35.9,98.0 31.5,90.5 23.0,92.1 20.9,83.6 12.2,82.7 12.6,74.1 4.5,70.8 7.3,62.5 0.5,57.1 5.5,50.0 0.5,42.9 7.3,37.5 4.5,29.2 12.6,25.9 12.2,17.3 20.9,16.4 23.0,7.9 31.5,9.5 35.9,2.0 43.7,6.0"/>
+          <text id="sceau-1" x="50" y="46" font-size="19">1 e-mail</text>
+          <text id="sceau-2" x="50" y="65" font-size="15">= 1 personne</text>
+        </svg>
+
+        <p class="info" id="bulletin-info" role="status" hidden></p>
+
+        <div id="etat-attente">
+          <h2>Et toi&nbsp;?</h2>
+          <p>Chargement du bulletin…</p>
+        </div>
+
+        <form id="etat-formulaire" novalidate hidden>
+          <h2>Et toi&nbsp;?</h2>
+          <label for="email">Ton adresse e-mail</label>
+          <input id="email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="prenom@exemple.fr" required aria-describedby="email-aide">
+          <p class="erreur" id="formulaire-erreur" role="alert" hidden></p>
+          <button class="bouton" id="bouton-envoyer" type="submit">Je suis vegan, compte-moi</button>
+          <p class="aide" id="email-aide">Tu reçois un lien de vérification. Un clic dessus et tu es dans le compteur. Ton adresse n'est jamais affichée ni partagée.</p>
+        </form>
+
+        <div id="etat-envoye" hidden>
+          <h2>Regarde ta boîte mail</h2>
+          <p>Un lien de vérification est parti vers <strong id="envoye-email"></strong>. Clique dessus pour entrer dans le compteur.</p>
+          <p class="aide">Rien reçu au bout de deux minutes&nbsp;? Regarde dans les indésirables.</p>
+          <ul class="actions">
+            <li><button class="lien" id="bouton-renvoyer" type="button" disabled>Renvoyer le lien</button></li>
+            <li><button class="lien" id="bouton-changer" type="button">Utiliser une autre adresse</button></li>
+          </ul>
+          <p class="erreur" id="envoye-erreur" role="alert" hidden></p>
+        </div>
+
+        <div id="etat-verifie" hidden>
+          <h2>Adresse vérifiée</h2>
+          <p>Ton adresse <strong class="mon-email"></strong> est vérifiée. Il reste un clic.</p>
+          <button class="bouton" id="bouton-compter" type="button">Je suis vegan, compte-moi</button>
+          <p class="erreur" id="verifie-erreur" role="alert" hidden></p>
+          <ul class="actions">
+            <li><button class="lien" id="bouton-deconnexion-1" type="button">Me déconnecter</button></li>
+          </ul>
+        </div>
+
+        <div id="etat-compte" hidden>
+          <h2>Tu es dans le compteur</h2>
+          <p>Depuis le <span id="compte-date"></span>, avec <strong class="mon-email"></strong>. Merci d'être là.</p>
+          <button class="bouton" id="bouton-partager" type="button">Partager le compteur</button>
+          <ul class="actions" id="compte-actions">
+            <li><button class="lien" id="bouton-retirer" type="button">Me retirer du compteur</button></li>
+            <li><button class="lien" id="bouton-supprimer" type="button">Supprimer mon compte</button></li>
+            <li><button class="lien" id="bouton-deconnexion-2" type="button">Me déconnecter</button></li>
+          </ul>
+          <div class="confirmation" id="confirmation" hidden>
+            <p id="confirmation-texte"></p>
+            <button class="bouton" id="bouton-confirmer" type="button"></button>
+            <button class="bouton bouton--discret" id="bouton-annuler" type="button">Annuler</button>
+          </div>
+          <p class="erreur" id="compte-erreur" role="alert" hidden></p>
+        </div>
+
+        <noscript><p>Ce site a besoin de JavaScript pour afficher le compteur et vérifier ton adresse e-mail.</p></noscript>
+      </section>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="bloc" id="pourquoi">
+    <div class="cadre">
+      <h2>Pourquoi vegan&nbsp;?</h2>
+      <p class="chapo">Cinq faits, avec leurs sources, pour comprendre ce que ce choix refuse.</p>
+      <dl class="raisons">
+        <div class="raison">
+          <dt>La viande</dt>
+          <dd>En France, plus de 3&nbsp;millions d'animaux terrestres sont abattus chaque jour. Environ 8&nbsp;sur 10 viennent d'élevages intensifs, sans accès à l'extérieur.
+            <span class="source">Source&nbsp;: <a href="https://visuels.l214.com/brochures/2023/brochure-presentation-l214.pdf" target="_blank" rel="noopener noreferrer">L214, brochure de présentation (2023)</a></span>
+          </dd>
+        </div>
+        <div class="raison">
+          <dt>Les œufs</dt>
+          <dd>Les mâles ne pondent pas. Jusqu'en 2022, près de 50&nbsp;millions de poussins étaient tués chaque année à la naissance en France. Le broyage est interdit depuis 2023, mais le gazage reste autorisé pour une partie d'entre eux.
+            <span class="source">Source&nbsp;: <a href="https://www.assemblee-nationale.fr/dyn/16/questions/QANR5L16QE8166" target="_blank" rel="noopener noreferrer">Assemblée nationale, réponse du ministère de l'Agriculture (2024)</a></span>
+          </dd>
+        </div>
+        <div class="raison">
+          <dt>Le lait</dt>
+          <dd>Une vache ne donne du lait qu'après avoir eu un veau. Elle est donc inséminée à peu près chaque année, et son petit lui est le plus souvent retiré peu après la naissance.
+            <span class="source">Sources&nbsp;: <a href="https://agriculture.gouv.fr/telecharger/93991" target="_blank" rel="noopener noreferrer">ministère de l'Agriculture</a> et <a href="https://productions-animales.org/article/download/7491/33977/100290" target="_blank" rel="noopener noreferrer">INRAE Productions animales</a></span>
+          </dd>
+        </div>
+        <div class="raison">
+          <dt>La planète</dt>
+          <dd>L'élevage occupe environ les trois quarts des terres agricoles du monde, pâturages et cultures pour nourrir les animaux compris. Il fournit 18&nbsp;% des calories et 37&nbsp;% des protéines.
+            <span class="source">Source&nbsp;: <a href="https://ourworldindata.org/environmental-impacts" target="_blank" rel="noopener noreferrer">Our World in Data, d'après Poore et Nemecek, Science, 2018</a></span>
+          </dd>
+        </div>
+        <div class="raison">
+          <dt>La santé</dt>
+          <dd>Bien construite, une alimentation vegan couvre les besoins des adultes et peut protéger la santé sur le long terme&nbsp;: c'est la position de l'Académie américaine de nutrition et de diététique. La vitamine B12 est à prendre en complément.
+            <span class="source">Source&nbsp;: <a href="https://pubmed.ncbi.nlm.nih.gov/39923894/" target="_blank" rel="noopener noreferrer">Academy of Nutrition and Dietetics, position de 2025</a></span>
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="bloc voir" id="voir">
+    <div class="cadre">
+      <h2>Voir ce que l'emballage ne montre pas</h2>
+      <p class="chapo">Deux associations filment et montrent ce qui se passe dans les élevages et les abattoirs.</p>
+      <p class="alerte">Leurs images sont réelles et difficiles à regarder. C'est pour ça qu'elles comptent.</p>
+      <div class="assos">
+        <article class="asso">
+          <h3>L214</h3>
+          <p>Association française créée en 2008. Ses enquêtes filmées dans les élevages, les transports et les abattoirs ont ouvert le débat en France. Son nom vient de l'article L214-1 du Code rural, qui reconnaît les animaux comme des êtres sensibles.</p>
+          <a class="bouton-lien" href="https://www.l214.com/" target="_blank" rel="noopener noreferrer">Aller sur l214.com<span class="sr"> (nouvel onglet)</span></a>
+        </article>
+        <article class="asso">
+          <h3>Anonymous for the Voiceless</h3>
+          <p>Mouvement né à Melbourne en 2016, présent dans des dizaines de pays. Dans la rue, ses bénévoles masqués forment des «&nbsp;Cubes of Truth&nbsp;»&nbsp;: des écrans montrent les pratiques courantes de l'élevage, et la discussion s'engage avec les passants.</p>
+          <a class="bouton-lien" href="https://www.anonymousforthevoiceless.org/" target="_blank" rel="noopener noreferrer">Aller sur anonymousforthevoiceless.org<span class="sr"> (nouvel onglet)</span></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloc" id="fonctionnement">
+    <div class="cadre">
+      <h2>Une adresse, une personne</h2>
+      <div class="fonctionnement__grille">
+        <ol class="etapes">
+          <li><div><strong>Tu écris ton adresse e-mail.</strong>Elle sert à te compter une seule fois.</div></li>
+          <li><div><strong>Tu cliques sur le lien reçu.</strong>Il prouve que l'adresse est bien la tienne.</div></li>
+          <li><div><strong>Tu es dans le compteur.</strong>Le total monte de un, pour tout le monde.</div></li>
+        </ol>
+        <div class="donnees">
+          <h3>Ce que le site garde sur toi</h3>
+          <p>Ton adresse e-mail et la date de ton entrée dans le compteur. Rien d'autre. Le compteur n'affiche qu'un total&nbsp;: aucun nom, aucune adresse.</p>
+          <p>Ton adresse n'est ni partagée ni revendue, et tu ne reçois aucun autre e-mail que le lien de vérification. Pas de publicité, pas de traceur.</p>
+          <p>Tu peux te retirer du compteur ou supprimer ton compte quand tu veux, depuis le bulletin en haut de cette page. La suppression efface ton adresse.</p>
+          <p>Les données sont hébergées par Supabase, à Paris. La page est servie par GitHub Pages, et la police d'écriture par jsDelivr.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pied">
+  <div class="cadre">
+    <p class="pied__nom">Compteur vegan</p>
+    <p>Site indépendant, tenu par un particulier. Il n'a aucun lien officiel avec L214 ni avec Anonymous for the Voiceless.</p>
+    <p id="pied-code" hidden>Le code de cette page est public&nbsp;: <a id="pied-code-lien" href="#" target="_blank" rel="noopener noreferrer">le lire sur GitHub</a>.</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
+<script>
+(function () {
+  "use strict";
+
+  var SUPABASE_URL = "https://goxyeryjbldmmmtxczqd.supabase.co";
+  var SUPABASE_CLE = "sb_publishable_FLLQrLafsc9KDMsLHfeedA_eqfSLg-Q"; // clé publique, faite pour être visible
+  var PAGE = location.origin + location.pathname;
+  var INSECABLE = String.fromCharCode(160);
+
+  // À lire avant que la bibliothèque ne nettoie l'adresse : est-on arrivé par le lien de l'e-mail ?
+  var fragment = new URLSearchParams(location.hash.replace(/^#/, ""));
+  var arriveParLien = fragment.has("access_token");
+  var erreurLien = fragment.get("error_code") || fragment.get("error");
+
+  var $ = function (id) { return document.getElementById(id); };
+  var nombreEl = $("nombre"), phraseEl = $("phrase"), compteLu = $("compte-lu");
+  var etats = ["etat-attente", "etat-formulaire", "etat-envoye", "etat-verifie", "etat-compte"];
+  var info = $("bulletin-info");
+  var format = new Intl.NumberFormat("fr-FR");
+  var mouvementReduit = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var total = null;          // dernier total connu
+  var session = null;        // session Supabase
+  var engagement = null;     // ligne "pledges" de la personne connectée
+  var emailEnAttente = null; // adresse à laquelle un lien vient d'être envoyé
+  var autoTente = false;
+  var minuterie = null;
+
+  /* ---------- Affichage ---------- */
+
+  function montrer(id) {
+    etats.forEach(function (e) { $(e).hidden = e !== id; });
+  }
+  function dire(texte) {
+    if (!texte) { info.hidden = true; info.textContent = ""; return; }
+    info.textContent = texte; info.hidden = false;
+  }
+  function erreur(id, texte) {
+    var el = $(id);
+    if (!texte) { el.hidden = true; el.textContent = ""; return; }
+    el.textContent = texte; el.hidden = false;
+  }
+  function occupe(bouton, enCours, libelle) {
+    if (enCours) { bouton.dataset.libelle = bouton.textContent; bouton.textContent = libelle; bouton.disabled = true; }
+    else { if (bouton.dataset.libelle) bouton.textContent = bouton.dataset.libelle; bouton.disabled = false; }
+  }
+  function ecrireEmail() {
+    var adresse = session && session.user ? session.user.email : "";
+    document.querySelectorAll(".mon-email").forEach(function (el) { el.textContent = adresse; });
+  }
+  function sceau(ligne1, ligne2, tamponner) {
+    var gros = ligne1.length <= 3; // « +1 » se lit de loin
+    $("sceau-1").textContent = ligne1; $("sceau-2").textContent = ligne2;
+    $("sceau-1").setAttribute("font-size", gros ? "34" : "19");
+    $("sceau-1").setAttribute("y", gros ? "50" : "46");
+    $("sceau-2").setAttribute("y", gros ? "68" : "65");
+    if (tamponner && !mouvementReduit) {
+      var s = $("sceau"); s.classList.remove("tamponne"); void s.getBoundingClientRect(); s.classList.add("tamponne");
+    }
+  }
+
+  function ecrireNombre(n) {
+    // la police ne contient pas l'espace fine : on la remplace par une espace insécable ordinaire
+    var texte = format.format(n).split(String.fromCharCode(8239)).join(INSECABLE).split(String.fromCharCode(8201)).join(INSECABLE);
+    nombreEl.textContent = texte;
+    // largeur approximative : un séparateur de milliers compte pour une demi-lettre
+    var chiffres = texte.replace(/[^0-9]/g, "").length;
+    nombreEl.style.setProperty("--len", String(Math.max(1, chiffres + (texte.length - chiffres) * 0.5)));
+  }
+  function ecrirePhrase(n) {
+    if (n === 0) {
+      phraseEl.innerHTML = "pour l'instant.<br>Ouvre le compteur.";
+      compteLu.textContent = "Personne ne s'est encore compté. Ouvre le compteur.";
+    } else if (n === 1) {
+      phraseEl.innerHTML = "personne a dit&nbsp;:<br>«&nbsp;je suis vegan&nbsp;».";
+      compteLu.textContent = "1 personne a dit : je suis vegan.";
+    } else {
+      phraseEl.innerHTML = "personnes ont dit&nbsp;:<br>«&nbsp;je suis vegan&nbsp;».";
+      compteLu.textContent = format.format(n) + " personnes ont dit : je suis vegan.";
+    }
+  }
+  function afficherTotal(n, options) {
+    options = options || {};
+    var avant = total;
+    total = n;
+    ecrirePhrase(n);
+    if (options.compterDepuisZero && n > 0 && !mouvementReduit) {
+      var debut = null, duree = Math.min(1400, 500 + n * 12);
+      var pas = function (t) {
+        if (debut === null) debut = t;
+        var p = Math.min(1, (t - debut) / duree);
+        ecrireNombre(Math.round(n * (1 - Math.pow(1 - p, 3))));
+        if (p < 1 && total === n) requestAnimationFrame(pas); else ecrireNombre(total);
+      };
+      ecrireNombre(0);
+      requestAnimationFrame(pas);
+      return;
+    }
+    ecrireNombre(n);
+    if (avant !== null && n !== avant && !mouvementReduit) {
+      nombreEl.classList.remove("saute"); void nombreEl.getBoundingClientRect(); nombreEl.classList.add("saute");
+    }
+  }
+  function totalInjoignable() {
+    if (total !== null) return; // on garde le dernier total connu
+    nombreEl.textContent = "?";
+    phraseEl.innerHTML = "Le compteur<br>ne répond pas.";
+    compteLu.textContent = "Le compteur ne répond pas pour l'instant. Recharge la page dans un moment.";
+  }
+
+  /* ---------- Sans la bibliothèque, pas de compteur ---------- */
+
+  if (!window.supabase || !window.supabase.createClient) {
+    totalInjoignable();
+    montrer("etat-attente");
+    $("etat-attente").querySelector("p").textContent = "Le bulletin n'a pas pu se charger. Recharge la page, ou réessaie dans un moment.";
+    return;
+  }
+
+  var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_CLE, {
+    auth: { flowType: "implicit", detectSessionInUrl: true, persistSession: true, autoRefreshToken: true }
+  });
+
+  /* ---------- Compteur ---------- */
+
+  var premierTotal = true;
+  function lireTotal() {
+    return sb.rpc("vegan_count").then(function (r) {
+      if (r.error || typeof r.data !== "number") { totalInjoignable(); return; }
+      afficherTotal(r.data, { compterDepuisZero: premierTotal });
+      premierTotal = false;
+    }, totalInjoignable);
+  }
+  lireTotal();
+  setInterval(function () { if (document.visibilityState === "visible") lireTotal(); }, 30000);
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") lireTotal(); });
+
+  /* ---------- État de la personne ---------- */
+
+  function lireEngagement() {
+    return sb.from("pledges").select("created_at").maybeSingle().then(function (r) {
+      if (r.error) throw r.error;
+      engagement = r.data || null;
+      return engagement;
+    });
+  }
+
+  function afficherEtat(celebrer) {
+    ecrireEmail();
+    if (!session) {
+      sceau("1 e-mail", "= 1 personne", false);
+      if (emailEnAttente) { $("envoye-email").textContent = emailEnAttente; montrer("etat-envoye"); }
+      else montrer("etat-formulaire");
+      return;
+    }
+    emailEnAttente = null;
+    if (engagement) {
+      $("compte-date").textContent = new Date(engagement.created_at).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+      $("confirmation").hidden = true; $("compte-actions").hidden = false;
+      sceau("+1", "c'est toi", !!celebrer);
+      montrer("etat-compte");
+    } else {
+      sceau("1 e-mail", "= 1 personne", false);
+      montrer("etat-verifie");
+    }
+  }
+
+  function seCompter() {
+    return sb.from("pledges").insert({ user_id: session.user.id }).select("created_at").single().then(function (r) {
+      if (r.error && r.error.code !== "23505") throw r.error; // 23505 : déjà compté
+      if (r.error) return lireEngagement();
+      engagement = r.data;
+    }).then(function () {
+      dire("");
+      afficherEtat(true);
+      return lireTotal();
+    });
+  }
+
+  function synchroniser(nouvellesTentatives) {
+    if (!session) { engagement = null; afficherEtat(); return; }
+    lireEngagement().then(function () {
+      if (location.hash === "#" || location.hash === "") history.replaceState(null, "", location.pathname + location.search);
+      if (!engagement && arriveParLien && !autoTente) {
+        autoTente = true;                    // le clic sur le lien de l'e-mail vaut déclaration
+        return seCompter();
+      }
+      afficherEtat();
+      // Lien ouvert dans un autre onglet : l'engagement arrive un instant après la connexion.
+      if (!engagement && nouvellesTentatives > 0) {
+        setTimeout(function () { synchroniser(nouvellesTentatives - 1); }, 1500);
+      }
+    }).catch(function () {
+      afficherEtat();
+      if (session && !engagement) erreur("verifie-erreur", "Impossible de lire ton bulletin pour l'instant. Recharge la page.");
+    });
+  }
+
+  sb.auth.onAuthStateChange(function (evenement, s) {
+    var attendaitLeLien = !!emailEnAttente;
+    session = s;
+    // Jamais d'appel Supabase directement dans ce rappel : on le reporte d'un tour.
+    setTimeout(function () { synchroniser(attendaitLeLien ? 3 : 0); }, 0);
+  });
+
+  if (erreurLien) {
+    dire(erreurLien === "otp_expired"
+      ? "Ce lien a expiré ou a déjà servi. Demande-en un nouveau ci-dessous."
+      : "Ce lien n'a pas fonctionné. Demande-en un nouveau ci-dessous.");
+    history.replaceState(null, "", location.pathname + location.search);
+  }
+
+  /* ---------- Envoi du lien ---------- */
+
+  function messageEnvoi(e) {
+    var code = (e && e.code) || "";
+    if (code === "email_address_not_authorized") return "L'envoi des e-mails n'est pas encore ouvert à tout le monde sur ce site. Reviens très bientôt.";
+    if (code === "over_email_send_rate_limit" || (e && e.status === 429)) return "Trop de liens demandés pour l'instant. Réessaie dans quelques minutes.";
+    if (code === "email_address_invalid" || code === "validation_failed") return "Cette adresse ne passe pas. Vérifie qu'elle est bien écrite.";
+    return "Le lien n'a pas pu partir. Vérifie ta connexion et réessaie.";
+  }
+  function envoyerLien(adresse) {
+    return sb.auth.signInWithOtp({ email: adresse, options: { emailRedirectTo: PAGE, shouldCreateUser: true } })
+      .then(function (r) { if (r.error) throw r.error; });
+  }
+  function lancerMinuterie() {
+    var bouton = $("bouton-renvoyer"), reste = 60;
+    clearInterval(minuterie);
+    bouton.disabled = true;
+    bouton.textContent = "Renvoyer le lien (dans " + reste + " s)";
+    minuterie = setInterval(function () {
+      reste -= 1;
+      if (reste <= 0) { clearInterval(minuterie); bouton.disabled = false; bouton.textContent = "Renvoyer le lien"; }
+      else bouton.textContent = "Renvoyer le lien (dans " + reste + " s)";
+    }, 1000);
+  }
+
+  $("etat-formulaire").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var champ = $("email"), adresse = champ.value.trim(), bouton = $("bouton-envoyer");
+    erreur("formulaire-erreur", ""); dire("");
+    if (!adresse || !champ.checkValidity()) {
+      erreur("formulaire-erreur", "Écris une adresse e-mail complète, par exemple prenom@exemple.fr.");
+      champ.focus(); return;
+    }
+    occupe(bouton, true, "Envoi du lien…");
+    envoyerLien(adresse).then(function () {
+      emailEnAttente = adresse;
+      erreur("envoye-erreur", "");
+      afficherEtat();
+      lancerMinuterie();
+    }).catch(function (e) {
+      erreur("formulaire-erreur", messageEnvoi(e));
+    }).then(function () { occupe(bouton, false); });
+  });
+
+  $("bouton-renvoyer").addEventListener("click", function () {
+    if (!emailEnAttente) return;
+    erreur("envoye-erreur", "");
+    $("bouton-renvoyer").disabled = true;
+    envoyerLien(emailEnAttente).then(lancerMinuterie).catch(function (e) {
+      erreur("envoye-erreur", messageEnvoi(e));
+      $("bouton-renvoyer").disabled = false;
+    });
+  });
+
+  $("bouton-changer").addEventListener("click", function () {
+    emailEnAttente = null; clearInterval(minuterie);
+    afficherEtat();
+    $("email").focus();
+  });
+
+  /* ---------- Se compter, partager, partir ---------- */
+
+  $("bouton-compter").addEventListener("click", function () {
+    var bouton = $("bouton-compter");
+    erreur("verifie-erreur", "");
+    occupe(bouton, true, "Un instant…");
+    seCompter().catch(function () {
+      erreur("verifie-erreur", "Ça n'a pas marché. Réessaie dans un instant.");
+    }).then(function () { occupe(bouton, false); });
+  });
+
+  $("bouton-partager").addEventListener("click", function () {
+    var bouton = $("bouton-partager");
+    var donnees = { title: "Compteur vegan", text: "Je suis vegan et je suis dans le compteur. Et toi ?", url: PAGE };
+    var retour = function (texte) {
+      bouton.textContent = texte;
+      setTimeout(function () { bouton.textContent = "Partager le compteur"; }, 2500);
+    };
+    if (navigator.share) { navigator.share(donnees).catch(function () {}); return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(PAGE).then(function () { retour("Lien copié"); }, function () { retour("Copie le lien dans la barre d'adresse"); });
+    } else retour("Copie le lien dans la barre d'adresse");
+  });
+
+  var actionEnAttente = null;
+  function demanderConfirmation(action) {
+    actionEnAttente = action;
+    erreur("compte-erreur", "");
+    $("confirmation-texte").textContent = action === "retirer"
+      ? "Te retirer du compteur" + INSECABLE + "? Le total baisse de un. Tu pourras te recompter plus tard."
+      : "Supprimer ton compte" + INSECABLE + "? Ton adresse e-mail est effacée et tu sors du compteur.";
+    $("bouton-confirmer").textContent = action === "retirer" ? "Oui, me retirer" : "Oui, supprimer mon compte";
+    $("compte-actions").hidden = true; $("confirmation").hidden = false;
+    $("bouton-confirmer").focus();
+  }
+  $("bouton-retirer").addEventListener("click", function () { demanderConfirmation("retirer"); });
+  $("bouton-supprimer").addEventListener("click", function () { demanderConfirmation("supprimer"); });
+  $("bouton-annuler").addEventListener("click", function () {
+    actionEnAttente = null; $("confirmation").hidden = true; $("compte-actions").hidden = false;
+  });
+
+  $("bouton-confirmer").addEventListener("click", function () {
+    var bouton = $("bouton-confirmer"), action = actionEnAttente;
+    if (!action || !session) return;
+    occupe(bouton, true, "Un instant…");
+    var travail = action === "retirer"
+      ? sb.from("pledges").delete().eq("user_id", session.user.id).then(function (r) {
+          if (r.error) throw r.error;
+          engagement = null; afficherEtat(); dire("Tu n'es plus dans le compteur.");
+        })
+      : sb.rpc("delete_my_account").then(function (r) {
+          if (r.error) throw r.error;
+          engagement = null;
+          return sb.auth.signOut({ scope: "local" }).then(function (s) {
+            if (s && s.error) { // session locale restée : on l'efface à la main
+              try { localStorage.removeItem("sb-goxyeryjbldmmmtxczqd-auth-token"); } catch (e) {}
+              session = null; afficherEtat();
+            }
+            dire("Compte supprimé. Ton adresse e-mail est effacée.");
+          });
+        });
+    travail.then(lireTotal).catch(function () {
+      erreur("compte-erreur", "Ça n'a pas marché. Réessaie dans un instant.");
+    }).then(function () { occupe(bouton, false); actionEnAttente = null; });
+  });
+
+  function seDeconnecter() { dire(""); sb.auth.signOut({ scope: "local" }); }
+  $("bouton-deconnexion-1").addEventListener("click", seDeconnecter);
+  $("bouton-deconnexion-2").addEventListener("click", seDeconnecter);
+
+  /* ---------- Lien vers le code source, déduit de l'adresse GitHub Pages ---------- */
+
+  var hote = location.hostname.match(/^([a-z0-9-]+)[.]github[.]io$/i);
+  if (hote) {
+    var depot = location.pathname.split("/").filter(Boolean)[0] || (hote[1] + ".github.io");
+    $("pied-code-lien").href = "https://github.com/" + hote[1] + "/" + depot;
+    $("pied-code").hidden = false;
+  }
+})();
+</script>
+</body>
+</html>
