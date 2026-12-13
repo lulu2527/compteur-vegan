@@ -218,6 +218,12 @@ a:hover{text-decoration-thickness:3px}
 .face__voile p{margin:0;font-weight:650;max-width:18rem}
 .face__voile .bouton{width:auto;margin:0;padding-inline:1.5rem;background:var(--curcuma);border-color:var(--curcuma);color:var(--aubergine)}
 .face__voile .bouton:hover{background:var(--papier);border-color:var(--papier);color:var(--aubergine)}
+.etiquette{margin-top:clamp(3.5rem,8vw,5.5rem);padding-top:clamp(2.5rem,6vw,4rem);border-top:2px solid var(--aubergine)}
+.etiquette h3{font-family:var(--titre);font-weight:800;font-stretch:75%;font-size:clamp(2rem,1.3rem + 3.2vw,3.5rem);line-height:.96;letter-spacing:-.01em;margin:0 0 1.75rem}
+.etiquette__grille{display:grid;grid-template-columns:minmax(0,1fr);gap:2.25rem 3.5rem;align-items:start}
+.etiquette__feuille{display:block;box-sizing:border-box;width:min(100%,19rem);padding:1.5rem;border:2px solid var(--aubergine);box-shadow:.5rem .5rem 0 var(--aubergine);background:var(--aubergine);transform:rotate(-1deg)}
+.etiquette__feuille img{display:block;width:100%;height:auto}
+.depliant .etiquette a.bouton{margin-top:0}
 .depliant a.bouton{max-width:24rem;margin-top:2.25rem;text-decoration:none}
 .depliant .actions{font-size:1rem}
 .depliant .aide{max-width:38rem}
@@ -232,6 +238,7 @@ a:hover{text-decoration-thickness:3px}
   .asso h3{display:flex;align-items:flex-end;min-height:1.96em}
   .partage__grille{grid-template-columns:minmax(0,1fr) 19rem}
   .faces{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .etiquette__grille{grid-template-columns:19rem minmax(0,1fr)}
   .partage__apercu{justify-self:end;margin-right:1rem}
 }
 @media (min-width:62rem){
@@ -257,7 +264,7 @@ a:hover{text-decoration-thickness:3px}
       <ul>
         <li><a href="#pourquoi">Pourquoi vegan</a></li>
         <li><a href="#voir">Voir la réalité</a></li>
-        <li><a href="#depliant">Dépliant</a></li>
+        <li><a href="#depliant">Imprimer</a></li>
         <li><a href="#partager">Partager</a></li>
         <li><a href="#fonctionnement">Tes données</a></li>
       </ul>
@@ -468,6 +475,20 @@ a:hover{text-decoration-thickness:3px}
         <li><a class="lien" href="depliant-vegan.pdf" target="_blank" rel="noopener">Ouvrir le PDF dans un nouvel onglet</a></li>
       </ul>
       <p class="aide">Pour l'imprimer&nbsp;: A4 paysage, recto verso en retournant sur les bords courts, puis pli en trois. Photos&nbsp;: L214 – Éthique &amp; animaux.</p>
+      <div class="etiquette" id="etiquette">
+        <h3>L'étiquette, à imprimer</h3>
+        <div class="etiquette__grille">
+          <a class="etiquette__feuille" href="etiquette-souffrance-animale.png" target="_blank" rel="noopener"><img src="etiquette-souffrance-animale.png" width="2400" height="3200" loading="lazy" decoding="async" alt="Étiquette vert fluo. En haut, un cadre de visée. En bas, en lettres noires&nbsp;: «&nbsp;Produit nécessitant la souffrance d'un animal&nbsp;»."><span class="sr"> (agrandir, nouvel onglet)</span></a>
+          <div>
+            <p class="chapo">«&nbsp;Produit nécessitant la souffrance d'un animal.&nbsp;» Une image à fond transparent, à imprimer en autocollant ou en affichette.</p>
+            <a class="bouton" href="etiquette-souffrance-animale.png" download>Télécharger l'étiquette (PNG)</a>
+            <ul class="actions">
+              <li><a class="lien" href="etiquette-souffrance-animale.svg" download>Télécharger la version vectorielle (SVG)</a></li>
+            </ul>
+            <p class="aide">Format 3:4, 2400&nbsp;×&nbsp;3200&nbsp;pixels&nbsp;: net jusqu'à 20&nbsp;×&nbsp;27&nbsp;cm. Sur papier blanc, le fond transparent reste blanc. La version SVG s'agrandit sans limite, mais ses lettres changent selon les polices de l'appareil.</p>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
