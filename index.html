@@ -10,6 +10,12 @@
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="Compteur vegan : combien sommes-nous ?">
 <meta property="og:description" content="Tu es vegan ? Compte-toi. Une adresse e-mail vérifiée, une personne, un compteur public.">
+<meta property="og:url" content="https://lulu2527.github.io/compteur-vegan/">
+<meta property="og:image" content="https://lulu2527.github.io/compteur-vegan/apercu.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="+1. Je suis vegan, compte-moi. Le compteur vegan.">
+<meta name="twitter:card" content="summary_large_image">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'unsafe-inline'; font-src https://cdn.jsdelivr.net; img-src 'self' data:; connect-src https://goxyeryjbldmmmtxczqd.supabase.co wss://goxyeryjbldmmmtxczqd.supabase.co; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%231DBF6B'/%3E%3Ctext x='32' y='43' font-size='30' font-weight='800' text-anchor='middle' font-family='Arial,sans-serif' fill='%232A1338'%3E+1%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -121,7 +127,8 @@ a:hover{text-decoration-thickness:3px}
 .bulletin input::placeholder{color:#6F5E7A;opacity:1}
 .bulletin input[type=date]{min-height:3.2rem;-webkit-appearance:none;appearance:none}
 .champ{margin-bottom:.75rem}
-.champs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin-bottom:.75rem}
+.champs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin-bottom:.75rem;align-items:end}
+.facultatif{font-weight:420}
 .bulletin .accord{display:flex;gap:.6rem;align-items:flex-start;font-weight:420;font-size:.9375rem;line-height:1.4;margin:.875rem 0 0}
 .accord input{flex:none;width:1.25rem;height:1.25rem;margin:.1rem 0 0;accent-color:var(--aubergine)}
 .bouton{
@@ -142,6 +149,11 @@ a:hover{text-decoration-thickness:3px}
 .info{font-weight:650;border-left:.375rem solid var(--chloro);padding-left:.75rem;margin:0 4.25rem 1rem 0 !important}
 .actions{list-style:none;margin:1.125rem 0 0;padding:0;display:grid;gap:.5rem;font-size:.9375rem}
 .confirmation{margin-top:1.125rem;padding-top:1.125rem;border-top:2px solid var(--aubergine)}
+.suite{margin-top:1.375rem;padding-top:1.125rem;border-top:2px solid var(--aubergine)}
+.suite h3{font-family:var(--titre);font-weight:800;font-stretch:75%;font-size:1.625rem;line-height:1;margin:0 0 .75rem}
+.suite ul{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+.suite a{font-weight:650}
+.suite a:hover{text-decoration-thickness:3px}
 .sceau{position:absolute;top:-2.9rem;right:-1rem;width:6.75rem;height:6.75rem;transform:rotate(9deg);pointer-events:none}
 .sceau.tamponne{animation:tampon .45s cubic-bezier(.2,1.5,.4,1)}
 @keyframes tampon{0%{transform:rotate(-14deg) scale(1.9);opacity:0}60%{opacity:1}100%{transform:rotate(9deg) scale(1)}}
@@ -280,8 +292,8 @@ a:hover{text-decoration-thickness:3px}
                 <input id="prenom" name="prenom" type="text" autocomplete="given-name" maxlength="60" required>
               </div>
               <div>
-                <label for="nom">Nom</label>
-                <input id="nom" name="nom" type="text" autocomplete="family-name" maxlength="80" required>
+                <label for="nom">Nom <span class="facultatif">(facultatif)</span></label>
+                <input id="nom" name="nom" type="text" autocomplete="family-name" maxlength="80">
               </div>
             </div>
             <div class="champ">
@@ -291,7 +303,7 @@ a:hover{text-decoration-thickness:3px}
           </div>
           <label for="email">Adresse e-mail</label>
           <input id="email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="prenom@exemple.fr" required aria-describedby="email-aide">
-          <label class="accord" id="formulaire-accord"><input id="accord" type="checkbox" required><span>J'accepte que mon prénom, mon nom, ma date de naissance et mon adresse e-mail soient gardés dans une base privée, comme expliqué dans <a href="#fonctionnement">Tes données</a>.</span></label>
+          <label class="accord" id="formulaire-accord"><input id="accord" type="checkbox" required><span>J'accepte que mon prénom, ma date de naissance, mon adresse e-mail et mon nom, si je le donne, soient gardés dans une base privée, comme expliqué dans <a href="#fonctionnement">Tes données</a>.</span></label>
           <p class="erreur" id="formulaire-erreur" role="alert" hidden></p>
           <button class="bouton" id="bouton-envoyer" type="submit">Je suis vegan, compte-moi</button>
           <p class="aide" id="email-aide">Tu reçois un lien de vérification. Un clic dessus et tu es dans le compteur.</p>
@@ -320,15 +332,15 @@ a:hover{text-decoration-thickness:3px}
               <input id="prenom-2" name="prenom" type="text" autocomplete="given-name" maxlength="60" required>
             </div>
             <div>
-              <label for="nom-2">Nom</label>
-              <input id="nom-2" name="nom" type="text" autocomplete="family-name" maxlength="80" required>
+              <label for="nom-2">Nom <span class="facultatif">(facultatif)</span></label>
+              <input id="nom-2" name="nom" type="text" autocomplete="family-name" maxlength="80">
             </div>
           </div>
           <div class="champ">
             <label for="naissance-2">Date de naissance</label>
             <input id="naissance-2" name="naissance" type="date" autocomplete="bday" min="1900-01-01" required>
           </div>
-          <label class="accord"><input id="accord-2" type="checkbox" required><span>J'accepte que mon prénom, mon nom, ma date de naissance et mon adresse e-mail soient gardés dans une base privée, comme expliqué dans <a href="#fonctionnement">Tes données</a>.</span></label>
+          <label class="accord"><input id="accord-2" type="checkbox" required><span>J'accepte que mon prénom, ma date de naissance, mon adresse e-mail et mon nom, si je le donne, soient gardés dans une base privée, comme expliqué dans <a href="#fonctionnement">Tes données</a>.</span></label>
           <p class="erreur" id="verifie-erreur" role="alert" hidden></p>
           <button class="bouton" id="bouton-compter" type="submit">Je suis vegan, compte-moi</button>
           <ul class="actions">
@@ -340,6 +352,15 @@ a:hover{text-decoration-thickness:3px}
           <h2>Tu es dans le compteur</h2>
           <p>Depuis le <span id="compte-date"></span>, avec <strong class="mon-email"></strong>. Merci d'être là<span id="compte-prenom"></span>.</p>
           <button class="bouton" id="bouton-partager" type="button">Partager sur Instagram</button>
+          <div class="suite">
+            <h3>Et maintenant&nbsp;?</h3>
+            <ul>
+              <li><a href="#depliant">Fais passer le dépliant</a>, à lire ou à imprimer.</li>
+              <li><a href="https://vegan-pratique.fr/veggie-challenge" target="_blank" rel="noopener noreferrer">Propose le Veggie Challenge</a> à un proche&nbsp;: 21&nbsp;jours, gratuit.</li>
+              <li><a href="https://jointhecube.com" target="_blank" rel="noopener noreferrer">Rejoins un Cube of Truth</a> près de chez toi.</li>
+              <li><a href="https://cubeoftruth.com/av" target="_blank" rel="noopener noreferrer">Regarde ou montre <cite>Dominion</cite></a>, le documentaire sur l'élevage.</li>
+            </ul>
+          </div>
           <ul class="actions" id="compte-actions">
             <li><button class="lien" id="bouton-retirer" type="button">Me retirer du compteur</button></li>
             <li><button class="lien" id="bouton-supprimer" type="button">Supprimer mon compte</button></li>
@@ -471,15 +492,15 @@ a:hover{text-decoration-thickness:3px}
       <h2>Une adresse, une personne</h2>
       <div class="fonctionnement__grille">
         <ol class="etapes">
-          <li><div><strong>Tu remplis ta fiche.</strong>Prénom, nom, date de naissance et adresse e-mail.</div></li>
+          <li><div><strong>Tu remplis ta fiche.</strong>Prénom, date de naissance et adresse e-mail. Le nom est facultatif.</div></li>
           <li><div><strong>Tu cliques sur le lien reçu.</strong>Il prouve que l'adresse est bien la tienne.</div></li>
           <li><div><strong>Tu es dans le compteur.</strong>Le total monte de un, pour tout le monde.</div></li>
         </ol>
         <div class="donnees">
           <h3>Ce que le site garde sur toi</h3>
-          <p>Ton prénom, ton nom, ta date de naissance, ton adresse e-mail et la date de ton entrée dans le compteur. Ces informations vont dans une base privée, visible seulement par le responsable du site. Le compteur n'affiche qu'un total&nbsp;: aucun nom, aucune adresse.</p>
+          <p>Ton prénom, ta date de naissance, ton adresse e-mail, la date de ton entrée dans le compteur, et ton nom si tu le donnes. Ces informations vont dans une base privée, visible seulement par le responsable du site. Le compteur n'affiche qu'un total&nbsp;: aucun nom, aucune adresse.</p>
           <p>Elles servent à compter chaque personne une seule fois et à connaître l'âge des inscrits. Elles ne sont ni publiées, ni partagées, ni revendues, et tu ne reçois aucun autre e-mail que les liens de connexion que tu demandes. Pas de publicité, pas de traceur.</p>
-          <p>Une seule personne est comptée par connexion internet. Pour le vérifier, le site garde une empreinte brouillée de ton adresse IP, jamais l'adresse elle-même. L'inscription est ouverte à partir de 15&nbsp;ans.</p>
+          <p>Trois personnes au plus sont comptées par connexion internet. Pour le vérifier, le site garde une empreinte brouillée de ton adresse IP, jamais l'adresse elle-même. L'inscription est ouverte à partir de 15&nbsp;ans.</p>
           <p>Tu peux te retirer du compteur ou supprimer ton compte quand tu veux, depuis le bulletin en haut de cette page. La suppression efface toutes ces informations.</p>
           <p>Les données sont hébergées par Supabase, à Paris. La page est servie par GitHub Pages, et la police d'écriture par jsDelivr.</p>
         </div>
@@ -672,7 +693,7 @@ a:hover{text-decoration-thickness:3px}
   // Lit et contrôle une fiche ; le suffixe distingue les deux formulaires.
   function lireFiche(suffixe) {
     var fiche = { prenom: $("prenom" + suffixe).value.trim(), nom: $("nom" + suffixe).value.trim(), naissance: $("naissance" + suffixe).value };
-    if (!fiche.prenom || !fiche.nom || !DATE_ISO.test(fiche.naissance)) return { erreur: "Écris ton prénom, ton nom et ta date de naissance." };
+    if (!fiche.prenom || !DATE_ISO.test(fiche.naissance)) return { erreur: "Écris ton prénom et ta date de naissance." };
     var age = ageLe(fiche.naissance);
     if (isNaN(age) || age < 0 || age > 120) return { erreur: "Vérifie ta date de naissance." };
     if (age < AGE_MINIMUM) return { erreur: "L'inscription est ouverte à partir de " + AGE_MINIMUM + " ans." };
@@ -680,9 +701,9 @@ a:hover{text-decoration-thickness:3px}
   }
   // La fiche remplie à l'inscription voyage avec le compte : on la retrouve après le clic sur le lien.
   function ficheDepuis(meta) {
-    if (!meta || typeof meta.prenom !== "string" || typeof meta.nom !== "string" || typeof meta.date_naissance !== "string") return null;
-    if (!meta.prenom.trim() || !meta.nom.trim() || !DATE_ISO.test(meta.date_naissance)) return null;
-    return { prenom: meta.prenom, nom: meta.nom, naissance: meta.date_naissance };
+    if (!meta || typeof meta.prenom !== "string" || typeof meta.date_naissance !== "string") return null;
+    if (!meta.prenom.trim() || !DATE_ISO.test(meta.date_naissance)) return null;
+    return { prenom: meta.prenom, nom: typeof meta.nom === "string" ? meta.nom : "", naissance: meta.date_naissance };
   }
   function preremplir() {
     var fiche = ficheDepuis(session && session.user ? session.user.user_metadata : null);
@@ -693,9 +714,9 @@ a:hover{text-decoration-thickness:3px}
   }
   function messageInscription(e) {
     var texte = (e && e.message) || "";
-    if (texte.indexOf("connexion_deja_comptee") >= 0) return "Quelqu'un est déjà compté depuis cette connexion internet. Pour te compter aussi, passe par une autre connexion, par exemple la 4G de ton téléphone.";
+    if (texte.indexOf("connexion_deja_comptee") >= 0) return "Trois personnes sont déjà comptées depuis cette connexion internet, c'est le maximum. Pour te compter aussi, passe par une autre connexion, par exemple la 4G de ton téléphone.";
     if (texte.indexOf("age_minimum") >= 0) return "L'inscription est ouverte à partir de " + AGE_MINIMUM + " ans.";
-    if (texte.indexOf("donnees_invalides") >= 0) return "Vérifie ton prénom, ton nom et ta date de naissance.";
+    if (texte.indexOf("donnees_invalides") >= 0) return "Vérifie ton prénom et ta date de naissance.";
     return "Ça n'a pas marché. Réessaie dans un instant.";
   }
 
@@ -726,7 +747,7 @@ a:hover{text-decoration-thickness:3px}
       // adresse vérifiée, fiche à remplir (ou à compléter pour une inscription d'avant la fiche)
       $("verifie-titre").textContent = engagement ? "Complète ta fiche" : "Adresse vérifiée";
       $("verifie-suite").textContent = engagement
-        ? "Tu es déjà dans le compteur. Il manque ton prénom, ton nom et ta date de naissance."
+        ? "Tu es déjà dans le compteur. Il manque ton prénom et ta date de naissance."
         : "Complète ta fiche pour entrer dans le compteur.";
       $("bouton-compter").textContent = engagement ? "Enregistrer ma fiche" : "Je suis vegan, compte-moi";
       preremplir();
