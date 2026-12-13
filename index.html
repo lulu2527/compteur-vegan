@@ -113,12 +113,17 @@ a:hover{text-decoration-thickness:3px}
 .bulletin p{margin:0 0 .875rem}
 .bulletin p:last-child{margin-bottom:0}
 .bulletin label{display:block;font-weight:650;margin-bottom:.375rem}
-.bulletin input[type=email]{
+.bulletin input[type=email],.bulletin input[type=text],.bulletin input[type=date]{
   display:block;width:100%;font:inherit;font-weight:500;
   padding:.8rem .9rem;border:2px solid var(--aubergine);border-radius:0;
   background:#fff;color:var(--aubergine);
 }
 .bulletin input::placeholder{color:#6F5E7A;opacity:1}
+.bulletin input[type=date]{min-height:3.2rem;-webkit-appearance:none;appearance:none}
+.champ{margin-bottom:.75rem}
+.champs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin-bottom:.75rem}
+.bulletin .accord{display:flex;gap:.6rem;align-items:flex-start;font-weight:420;font-size:.9375rem;line-height:1.4;margin:.875rem 0 0}
+.accord input{flex:none;width:1.25rem;height:1.25rem;margin:.1rem 0 0;accent-color:var(--aubergine)}
 .bouton{
   display:block;width:100%;margin-top:.875rem;
   font:inherit;font-weight:750;font-size:1.1875rem;line-height:1.2;text-align:center;
@@ -248,17 +253,37 @@ a:hover{text-decoration-thickness:3px}
         </div>
 
         <form id="etat-formulaire" novalidate hidden>
-          <h2>Et toi&nbsp;?</h2>
-          <label for="email">Ton adresse e-mail</label>
+          <h2 id="formulaire-titre">Et toi&nbsp;?</h2>
+          <div id="formulaire-fiche">
+            <div class="champs">
+              <div>
+                <label for="prenom">Prénom</label>
+                <input id="prenom" name="prenom" type="text" autocomplete="given-name" maxlength="60" required>
+              </div>
+              <div>
+                <label for="nom">Nom</label>
+                <input id="nom" name="nom" type="text" autocomplete="family-name" maxlength="80" required>
+              </div>
+            </div>
+            <div class="champ">
+              <label for="naissance">Date de naissance</label>
+              <input id="naissance" name="naissance" type="date" autocomplete="bday" min="1900-01-01" required>
+            </div>
+          </div>
+          <label for="email">Adresse e-mail</label>
           <input id="email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="prenom@exemple.fr" required aria-describedby="email-aide">
+          <label class="accord" id="formulaire-accord"><input id="accord" type="checkbox" required><span>J'accepte que mon prénom, mon nom, ma date de naissance et mon adresse e-mail soient gardés dans une base privée, comme expliqué dans <a href="#fonctionnement">Tes données</a>.</span></label>
           <p class="erreur" id="formulaire-erreur" role="alert" hidden></p>
           <button class="bouton" id="bouton-envoyer" type="submit">Je suis vegan, compte-moi</button>
-          <p class="aide" id="email-aide">Tu reçois un lien de vérification. Un clic dessus et tu es dans le compteur. Ton adresse n'est jamais affichée ni partagée.</p>
+          <p class="aide" id="email-aide">Tu reçois un lien de vérification. Un clic dessus et tu es dans le compteur.</p>
+          <ul class="actions">
+            <li><button class="lien" id="bouton-mode" type="button">Déjà dans le compteur&nbsp;? Me reconnecter</button></li>
+          </ul>
         </form>
 
         <div id="etat-envoye" hidden>
           <h2>Regarde ta boîte mail</h2>
-          <p>Un lien de vérification est parti vers <strong id="envoye-email"></strong>. Clique dessus pour entrer dans le compteur.</p>
+          <p>Un lien est parti vers <strong id="envoye-email"></strong>. <span id="envoye-suite">Clique dessus pour entrer dans le compteur.</span></p>
           <p class="aide">Rien reçu au bout de deux minutes&nbsp;? Regarde dans les indésirables.</p>
           <ul class="actions">
             <li><button class="lien" id="bouton-renvoyer" type="button" disabled>Renvoyer le lien</button></li>
@@ -267,19 +292,34 @@ a:hover{text-decoration-thickness:3px}
           <p class="erreur" id="envoye-erreur" role="alert" hidden></p>
         </div>
 
-        <div id="etat-verifie" hidden>
-          <h2>Adresse vérifiée</h2>
-          <p>Ton adresse <strong class="mon-email"></strong> est vérifiée. Il reste un clic.</p>
-          <button class="bouton" id="bouton-compter" type="button">Je suis vegan, compte-moi</button>
+        <form id="etat-verifie" novalidate hidden>
+          <h2 id="verifie-titre">Adresse vérifiée</h2>
+          <p>Ton adresse <strong class="mon-email"></strong> est vérifiée. <span id="verifie-suite">Complète ta fiche pour entrer dans le compteur.</span></p>
+          <div class="champs">
+            <div>
+              <label for="prenom-2">Prénom</label>
+              <input id="prenom-2" name="prenom" type="text" autocomplete="given-name" maxlength="60" required>
+            </div>
+            <div>
+              <label for="nom-2">Nom</label>
+              <input id="nom-2" name="nom" type="text" autocomplete="family-name" maxlength="80" required>
+            </div>
+          </div>
+          <div class="champ">
+            <label for="naissance-2">Date de naissance</label>
+            <input id="naissance-2" name="naissance" type="date" autocomplete="bday" min="1900-01-01" required>
+          </div>
+          <label class="accord"><input id="accord-2" type="checkbox" required><span>J'accepte que mon prénom, mon nom, ma date de naissance et mon adresse e-mail soient gardés dans une base privée, comme expliqué dans <a href="#fonctionnement">Tes données</a>.</span></label>
           <p class="erreur" id="verifie-erreur" role="alert" hidden></p>
+          <button class="bouton" id="bouton-compter" type="submit">Je suis vegan, compte-moi</button>
           <ul class="actions">
             <li><button class="lien" id="bouton-deconnexion-1" type="button">Me déconnecter</button></li>
           </ul>
-        </div>
+        </form>
 
         <div id="etat-compte" hidden>
           <h2>Tu es dans le compteur</h2>
-          <p>Depuis le <span id="compte-date"></span>, avec <strong class="mon-email"></strong>. Merci d'être là.</p>
+          <p>Depuis le <span id="compte-date"></span>, avec <strong class="mon-email"></strong>. Merci d'être là<span id="compte-prenom"></span>.</p>
           <button class="bouton" id="bouton-partager" type="button">Partager sur Instagram</button>
           <ul class="actions" id="compte-actions">
             <li><button class="lien" id="bouton-retirer" type="button">Me retirer du compteur</button></li>
@@ -382,15 +422,16 @@ a:hover{text-decoration-thickness:3px}
       <h2>Une adresse, une personne</h2>
       <div class="fonctionnement__grille">
         <ol class="etapes">
-          <li><div><strong>Tu écris ton adresse e-mail.</strong>Elle sert à te compter une seule fois.</div></li>
+          <li><div><strong>Tu remplis ta fiche.</strong>Prénom, nom, date de naissance et adresse e-mail.</div></li>
           <li><div><strong>Tu cliques sur le lien reçu.</strong>Il prouve que l'adresse est bien la tienne.</div></li>
           <li><div><strong>Tu es dans le compteur.</strong>Le total monte de un, pour tout le monde.</div></li>
         </ol>
         <div class="donnees">
           <h3>Ce que le site garde sur toi</h3>
-          <p>Ton adresse e-mail et la date de ton entrée dans le compteur. Rien d'autre. Le compteur n'affiche qu'un total&nbsp;: aucun nom, aucune adresse.</p>
-          <p>Ton adresse n'est ni partagée ni revendue, et tu ne reçois aucun autre e-mail que le lien de vérification. Pas de publicité, pas de traceur.</p>
-          <p>Tu peux te retirer du compteur ou supprimer ton compte quand tu veux, depuis le bulletin en haut de cette page. La suppression efface ton adresse.</p>
+          <p>Ton prénom, ton nom, ta date de naissance, ton adresse e-mail et la date de ton entrée dans le compteur. Ces informations vont dans une base privée, visible seulement par le responsable du site. Le compteur n'affiche qu'un total&nbsp;: aucun nom, aucune adresse.</p>
+          <p>Elles servent à compter chaque personne une seule fois et à connaître l'âge des inscrits. Elles ne sont ni publiées, ni partagées, ni revendues, et tu ne reçois aucun autre e-mail que les liens de connexion que tu demandes. Pas de publicité, pas de traceur.</p>
+          <p>Une seule personne est comptée par connexion internet. Pour le vérifier, le site garde une empreinte brouillée de ton adresse IP, jamais l'adresse elle-même. L'inscription est ouverte à partir de 15&nbsp;ans.</p>
+          <p>Tu peux te retirer du compteur ou supprimer ton compte quand tu veux, depuis le bulletin en haut de cette page. La suppression efface toutes ces informations.</p>
           <p>Les données sont hébergées par Supabase, à Paris. La page est servie par GitHub Pages, et la police d'écriture par jsDelivr.</p>
         </div>
       </div>
@@ -420,6 +461,7 @@ a:hover{text-decoration-thickness:3px}
   var fragment = new URLSearchParams(location.hash.replace(/^#/, ""));
   var arriveParLien = fragment.has("access_token");
   var erreurLien = fragment.get("error_code") || fragment.get("error");
+  var typeLien = fragment.get("type"); // "signup" : compte tout neuf ; "magiclink" : reconnexion
 
   var $ = function (id) { return document.getElementById(id); };
   var nombreEl = $("nombre"), phraseEl = $("phrase"), compteLu = $("compte-lu");
@@ -433,6 +475,11 @@ a:hover{text-decoration-thickness:3px}
   var engagement = null;     // ligne "pledges" de la personne connectée
   var emailEnAttente = null; // adresse à laquelle un lien vient d'être envoyé
   var autoTente = false;
+  var modeReconnexion = false; // le premier formulaire sert aussi à se reconnecter
+  var dernierEnvoi = null;
+  var AGE_MINIMUM = 15;
+  var DATE_ISO = /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/;
+  var ACCORD_MANQUANT = "Coche la case pour accepter que tes informations soient enregistrées.";
   var minuterie = null;
 
   /* ---------- Affichage ---------- */
@@ -548,39 +595,101 @@ a:hover{text-decoration-thickness:3px}
   /* ---------- État de la personne ---------- */
 
   function lireEngagement() {
-    return sb.from("pledges").select("created_at").maybeSingle().then(function (r) {
+    return sb.from("pledges").select("created_at, prenom").maybeSingle().then(function (r) {
       if (r.error) throw r.error;
       engagement = r.data || null;
       return engagement;
     });
   }
 
+  function reglerFormulaire() {
+    $("formulaire-titre").textContent = modeReconnexion ? "Te reconnecter" : "Et toi" + INSECABLE + "?";
+    $("formulaire-fiche").hidden = modeReconnexion;
+    $("formulaire-accord").hidden = modeReconnexion;
+    $("bouton-envoyer").textContent = modeReconnexion ? "Recevoir mon lien de connexion" : "Je suis vegan, compte-moi";
+    $("email-aide").textContent = modeReconnexion
+      ? "Tu reçois un lien par e-mail. Un clic dessus et tu retrouves ton bulletin."
+      : "Tu reçois un lien de vérification. Un clic dessus et tu es dans le compteur.";
+    $("bouton-mode").textContent = modeReconnexion
+      ? "Pas encore dans le compteur" + INSECABLE + "? M'inscrire"
+      : "Déjà dans le compteur" + INSECABLE + "? Me reconnecter";
+  }
+
+  function ageLe(dateIso) {
+    var p = dateIso.split("-"), auj = new Date(), age = auj.getFullYear() - p[0];
+    if (auj.getMonth() + 1 < +p[1] || (auj.getMonth() + 1 === +p[1] && auj.getDate() < +p[2])) age -= 1;
+    return age;
+  }
+  // Lit et contrôle une fiche ; le suffixe distingue les deux formulaires.
+  function lireFiche(suffixe) {
+    var fiche = { prenom: $("prenom" + suffixe).value.trim(), nom: $("nom" + suffixe).value.trim(), naissance: $("naissance" + suffixe).value };
+    if (!fiche.prenom || !fiche.nom || !DATE_ISO.test(fiche.naissance)) return { erreur: "Écris ton prénom, ton nom et ta date de naissance." };
+    var age = ageLe(fiche.naissance);
+    if (isNaN(age) || age < 0 || age > 120) return { erreur: "Vérifie ta date de naissance." };
+    if (age < AGE_MINIMUM) return { erreur: "L'inscription est ouverte à partir de " + AGE_MINIMUM + " ans." };
+    return { fiche: fiche };
+  }
+  // La fiche remplie à l'inscription voyage avec le compte : on la retrouve après le clic sur le lien.
+  function ficheDepuis(meta) {
+    if (!meta || typeof meta.prenom !== "string" || typeof meta.nom !== "string" || typeof meta.date_naissance !== "string") return null;
+    if (!meta.prenom.trim() || !meta.nom.trim() || !DATE_ISO.test(meta.date_naissance)) return null;
+    return { prenom: meta.prenom, nom: meta.nom, naissance: meta.date_naissance };
+  }
+  function preremplir() {
+    var fiche = ficheDepuis(session && session.user ? session.user.user_metadata : null);
+    if (!fiche) return;
+    if (!$("prenom-2").value) $("prenom-2").value = fiche.prenom;
+    if (!$("nom-2").value) $("nom-2").value = fiche.nom;
+    if (!$("naissance-2").value) $("naissance-2").value = fiche.naissance;
+  }
+  function messageInscription(e) {
+    var texte = (e && e.message) || "";
+    if (texte.indexOf("connexion_deja_comptee") >= 0) return "Quelqu'un est déjà compté depuis cette connexion internet. Pour te compter aussi, passe par une autre connexion, par exemple la 4G de ton téléphone.";
+    if (texte.indexOf("age_minimum") >= 0) return "L'inscription est ouverte à partir de " + AGE_MINIMUM + " ans.";
+    if (texte.indexOf("donnees_invalides") >= 0) return "Vérifie ton prénom, ton nom et ta date de naissance.";
+    return "Ça n'a pas marché. Réessaie dans un instant.";
+  }
+
   function afficherEtat(celebrer) {
     ecrireEmail();
     preparerImage();
     if (!session) {
+      $("etat-verifie").reset();
       sceau("1 e-mail", "= 1 personne", false);
-      if (emailEnAttente) { $("envoye-email").textContent = emailEnAttente; montrer("etat-envoye"); }
-      else montrer("etat-formulaire");
+      if (emailEnAttente) {
+        $("envoye-email").textContent = emailEnAttente;
+        $("envoye-suite").textContent = modeReconnexion ? "Clique dessus pour retrouver ton bulletin." : "Clique dessus pour entrer dans le compteur.";
+        montrer("etat-envoye");
+      } else {
+        reglerFormulaire();
+        montrer("etat-formulaire");
+      }
       return;
     }
     emailEnAttente = null;
-    if (engagement) {
+    if (engagement && engagement.prenom) {
       $("compte-date").textContent = new Date(engagement.created_at).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+      $("compte-prenom").textContent = ", " + engagement.prenom;
       $("confirmation").hidden = true; $("compte-actions").hidden = false;
       sceau("+1", "c'est toi", !!celebrer);
       montrer("etat-compte");
     } else {
+      // adresse vérifiée, fiche à remplir (ou à compléter pour une inscription d'avant la fiche)
+      $("verifie-titre").textContent = engagement ? "Complète ta fiche" : "Adresse vérifiée";
+      $("verifie-suite").textContent = engagement
+        ? "Tu es déjà dans le compteur. Il manque ton prénom, ton nom et ta date de naissance."
+        : "Complète ta fiche pour entrer dans le compteur.";
+      $("bouton-compter").textContent = engagement ? "Enregistrer ma fiche" : "Je suis vegan, compte-moi";
+      preremplir();
       sceau("1 e-mail", "= 1 personne", false);
       montrer("etat-verifie");
     }
   }
 
-  function seCompter() {
-    return sb.from("pledges").insert({ user_id: session.user.id }).select("created_at").single().then(function (r) {
-      if (r.error && r.error.code !== "23505") throw r.error; // 23505 : déjà compté
-      if (r.error) return lireEngagement();
-      engagement = r.data;
+  function seCompter(fiche) {
+    return sb.rpc("se_compter", { p_prenom: fiche.prenom, p_nom: fiche.nom, p_date_naissance: fiche.naissance }).then(function (r) {
+      if (r.error) throw r.error;
+      return lireEngagement();
     }).then(function () {
       dire("");
       afficherEtat(true);
@@ -592,9 +701,14 @@ a:hover{text-decoration-thickness:3px}
     if (!session) { engagement = null; afficherEtat(); return; }
     lireEngagement().then(function () {
       if (location.hash === "#" || location.hash === "") history.replaceState(null, "", location.pathname + location.search);
-      if (!engagement && arriveParLien && !autoTente) {
-        autoTente = true;                    // le clic sur le lien de l'e-mail vaut déclaration
-        return seCompter();
+      // Compte tout neuf : la fiche vient d'être remplie, le clic sur le lien vaut déclaration.
+      var fiche = !engagement && typeLien === "signup" && !autoTente ? ficheDepuis(session.user.user_metadata) : null;
+      if (fiche) {
+        autoTente = true;
+        return seCompter(fiche).catch(function (e) {
+          afficherEtat();
+          erreur("verifie-erreur", messageInscription(e));
+        });
       }
       afficherEtat();
       // Lien ouvert dans un autre onglet : l'engagement arrive un instant après la connexion.
@@ -630,8 +744,11 @@ a:hover{text-decoration-thickness:3px}
     if (code === "email_address_invalid" || code === "validation_failed") return "Cette adresse ne passe pas. Vérifie qu'elle est bien écrite.";
     return "Le lien n'a pas pu partir. Vérifie ta connexion et réessaie.";
   }
-  function envoyerLien(adresse) {
-    return sb.auth.signInWithOtp({ email: adresse, options: { emailRedirectTo: PAGE, shouldCreateUser: true } })
+  function envoyerLien(adresse, donnees) {
+    var options = { emailRedirectTo: PAGE, shouldCreateUser: true };
+    if (donnees) options.data = donnees;
+    dernierEnvoi = { adresse: adresse, donnees: donnees || null };
+    return sb.auth.signInWithOtp({ email: adresse, options: options })
       .then(function (r) { if (r.error) throw r.error; });
   }
   function lancerMinuterie() {
@@ -648,28 +765,34 @@ a:hover{text-decoration-thickness:3px}
 
   $("etat-formulaire").addEventListener("submit", function (ev) {
     ev.preventDefault();
-    var champ = $("email"), adresse = champ.value.trim(), bouton = $("bouton-envoyer");
+    var champ = $("email"), adresse = champ.value.trim(), bouton = $("bouton-envoyer"), donnees = null;
     erreur("formulaire-erreur", ""); dire("");
+    if (!modeReconnexion) {
+      var lu = lireFiche("");
+      if (lu.erreur) { erreur("formulaire-erreur", lu.erreur); return; }
+      donnees = { prenom: lu.fiche.prenom, nom: lu.fiche.nom, date_naissance: lu.fiche.naissance, accord_le: new Date().toISOString() };
+    }
     if (!adresse || !champ.checkValidity()) {
       erreur("formulaire-erreur", "Écris une adresse e-mail complète, par exemple prenom@exemple.fr.");
       champ.focus(); return;
     }
+    if (!modeReconnexion && !$("accord").checked) { erreur("formulaire-erreur", ACCORD_MANQUANT); return; }
     occupe(bouton, true, "Envoi du lien…");
-    envoyerLien(adresse).then(function () {
+    envoyerLien(adresse, donnees).then(function () {
       emailEnAttente = adresse;
       erreur("envoye-erreur", "");
       afficherEtat();
       lancerMinuterie();
     }).catch(function (e) {
       erreur("formulaire-erreur", messageEnvoi(e));
-    }).then(function () { occupe(bouton, false); });
+    }).then(function () { occupe(bouton, false); reglerFormulaire(); });
   });
 
   $("bouton-renvoyer").addEventListener("click", function () {
-    if (!emailEnAttente) return;
+    if (!dernierEnvoi) return;
     erreur("envoye-erreur", "");
     $("bouton-renvoyer").disabled = true;
-    envoyerLien(emailEnAttente).then(lancerMinuterie).catch(function (e) {
+    envoyerLien(dernierEnvoi.adresse, dernierEnvoi.donnees).then(lancerMinuterie).catch(function (e) {
       erreur("envoye-erreur", messageEnvoi(e));
       $("bouton-renvoyer").disabled = false;
     });
@@ -681,14 +804,28 @@ a:hover{text-decoration-thickness:3px}
     $("email").focus();
   });
 
+  $("bouton-mode").addEventListener("click", function () {
+    modeReconnexion = !modeReconnexion;
+    erreur("formulaire-erreur", "");
+    reglerFormulaire();
+    $("email").focus();
+  });
+
+  // une erreur affichée s'efface dès que la personne corrige
+  $("etat-formulaire").addEventListener("input", function () { erreur("formulaire-erreur", ""); });
+  $("etat-verifie").addEventListener("input", function () { erreur("verifie-erreur", ""); });
+
   /* ---------- Se compter, partager, partir ---------- */
 
-  $("bouton-compter").addEventListener("click", function () {
-    var bouton = $("bouton-compter");
+  $("etat-verifie").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var bouton = $("bouton-compter"), lu = lireFiche("-2");
     erreur("verifie-erreur", "");
+    if (lu.erreur) { erreur("verifie-erreur", lu.erreur); return; }
+    if (!$("accord-2").checked) { erreur("verifie-erreur", ACCORD_MANQUANT); return; }
     occupe(bouton, true, "Un instant…");
-    seCompter().catch(function () {
-      erreur("verifie-erreur", "Ça n'a pas marché. Réessaie dans un instant.");
+    seCompter(lu.fiche).catch(function (e) {
+      erreur("verifie-erreur", messageInscription(e));
     }).then(function () { occupe(bouton, false); });
   });
 
