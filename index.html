@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="+1. Je suis vegan, compte-moi. Le compteur vegan.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://compteur-vegan.fr/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdn.jsdelivr.net https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; style-src 'unsafe-inline'; font-src https://cdn.jsdelivr.net; img-src 'self' data:; media-src 'self'; connect-src https://goxyeryjbldmmmtxczqd.supabase.co wss://goxyeryjbldmmmtxczqd.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdn.jsdelivr.net https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; style-src 'unsafe-inline'; font-src https://cdn.jsdelivr.net; img-src 'self' data:; media-src 'self'; connect-src 'self' https://goxyeryjbldmmmtxczqd.supabase.co wss://goxyeryjbldmmmtxczqd.supabase.co; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%231DBF6B'/%3E%3Ctext x='32' y='43' font-size='30' font-weight='800' text-anchor='middle' font-family='Arial,sans-serif' fill='%232A1338'%3E+1%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://goxyeryjbldmmmtxczqd.supabase.co" crossorigin>
@@ -278,6 +278,55 @@ a.bouton{text-decoration:none}
   .compte__nombre.saute,.sceau.tamponne{animation:none}
   .palier__plein{transition:none}
 }
+.plus{margin:.875rem 0 0;border-top:2px solid var(--aubergine);padding-top:.75rem}
+.plus summary{cursor:pointer;font-weight:700;padding-block:.25rem}
+.plus[open] summary{margin-bottom:.75rem}
+.plus label{display:block;font-weight:650;margin-bottom:.375rem}
+.bulletin select,.bulletin textarea{display:block;width:100%;font:inherit;font-weight:500;padding:.75rem .9rem;border:2px solid var(--aubergine);border-radius:0;background:#fff;color:var(--aubergine)}
+.bulletin textarea{resize:vertical;min-height:4.75rem;line-height:1.4}
+.plus .accord{margin-top:.625rem !important}
+.plus .aide{margin:.375rem 0 .875rem !important}
+.numero{font-family:var(--titre);font-weight:800;font-stretch:75%;font-size:1.625rem;line-height:1;margin:0 0 .875rem !important}
+.numero strong{font-size:3rem;color:var(--betterave);letter-spacing:-.01em}
+.parrain,.completer{margin-top:1.375rem;padding-top:1.125rem;border-top:2px solid var(--aubergine)}
+.parrain h3{font-family:var(--titre);font-weight:800;font-stretch:75%;font-size:1.625rem;line-height:1;margin:0 0 .75rem}
+.parrain__lien{font-weight:650;overflow-wrap:anywhere;background:#fff;border:2px solid var(--aubergine);padding:.55rem .75rem;margin:.5rem 0 0 !important}
+.parrain .bouton{margin-top:.625rem}
+.parrain__filleuls{font-weight:650;margin:.75rem 0 0 !important}
+.completer summary{cursor:pointer;font-weight:700}
+.completer[open] summary{margin-bottom:.75rem}
+.completer label{display:block;font-weight:650;margin-bottom:.375rem}
+.completer .plus{border-top:0;margin-top:0;padding-top:0}
+.ensemble{background:var(--aubergine);color:var(--papier);--focus:var(--curcuma)}
+.ensemble h3{font-family:var(--titre);font-weight:800;font-stretch:75%;font-size:clamp(2rem,1.3rem + 3.2vw,3.5rem);line-height:.96;margin:clamp(3rem,7vw,4.5rem) 0 1.25rem;color:var(--chloro)}
+.chiffres{display:grid;grid-template-columns:minmax(0,1fr);gap:2rem 3rem;margin:0;border-top:2px solid var(--papier);padding-top:1.75rem}
+.chiffre{margin:0}
+.chiffre dt{font-family:var(--titre);font-weight:800;font-stretch:75%;font-size:clamp(3.5rem,2rem + 7vw,7rem);line-height:.9;color:var(--curcuma)}
+.chiffre dd{margin:.5rem 0 0;font-size:1.25rem;line-height:1.35;font-weight:600;max-width:22rem}
+.ensemble .source{max-width:44rem;margin-top:1.5rem;opacity:.9}
+.ensemble a{color:inherit}
+.carte{max-width:42rem;margin:0}
+.carte svg{display:block;width:100%;height:auto}
+.dep{fill:var(--papier);stroke:var(--aubergine);stroke-width:.45}
+.dep[data-n="1"]{fill:#A9E9C4}
+.dep[data-n="2"]{fill:#5DD394}
+.dep[data-n="3"]{fill:#1DBF6B}
+.dep[data-n="4"]{fill:var(--curcuma)}
+.encadre{fill:none;stroke:var(--papier);stroke-width:.7}
+.etiq{font-family:var(--texte);font-size:9px;font-weight:600;fill:var(--papier)}
+.carte__liste{list-style:none;margin:1.25rem 0 0;padding:0;display:grid;gap:.375rem;max-width:30rem}
+.carte__liste li{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px solid rgba(238,243,226,.35);padding-bottom:.375rem}
+.ensemble .aide{max-width:40rem}
+.phrases{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:1.25rem}
+.phrases li{background:var(--papier);color:var(--aubergine);padding:1.25rem 1.375rem;box-shadow:.375rem .375rem 0 var(--betterave)}
+.phrases blockquote{margin:0;font-family:var(--titre);font-weight:800;font-stretch:75%;font-size:1.75rem;line-height:1.08}
+.phrases p{margin:.75rem 0 0;font-weight:650}
+.code{background:#fff;border:2px solid var(--aubergine);padding:.75rem .9rem;margin:.75rem 0 0;max-width:34rem;overflow-x:auto;font-size:.875rem;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+.partage .code + .actions{margin-top:.75rem}
+@media (min-width:48rem){
+  .chiffres{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .phrases{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 .musique{position:fixed;right:.75rem;bottom:.75rem;z-index:20}
 .musique__bouton{position:relative;display:grid;gap:.125rem;text-align:left;font:inherit;line-height:1.2;padding:.55rem .95rem .6rem 2.55rem;border:2px solid var(--papier);border-radius:0;background:var(--aubergine);color:var(--papier);cursor:pointer;box-shadow:.25rem .25rem 0 var(--betterave);--focus:var(--curcuma)}
 .musique__bouton:hover{background:var(--betterave)}
@@ -348,10 +397,27 @@ a.bouton{text-decoration:none}
               <label for="naissance">Date de naissance</label>
               <input id="naissance" name="naissance" type="date" autocomplete="bday" min="1900-01-01" required>
             </div>
+          <details class="plus" id="plus">
+            <summary>Aller plus loin <span class="facultatif">(facultatif)</span></summary>
+            <div class="champs">
+              <div>
+                <label for="depuis">Vegan depuis</label>
+                <input id="depuis" type="text" inputmode="numeric" maxlength="4" placeholder="2019" autocomplete="off">
+              </div>
+              <div>
+                <label for="dep">Département</label>
+                <select id="dep" class="choix-dep"><option value="">Aucun</option></select>
+              </div>
+            </div>
+            <p class="aide">Sur la carte, un département n’apparaît qu’à partir de 5 personnes.</p>
+            <label for="raison">Pourquoi je suis vegan, en une phrase</label>
+            <textarea id="raison" maxlength="140" rows="2"></textarea>
+            <label class="accord"><input id="publier" type="checkbox"><span>J'accepte que cette phrase soit publiée sur le site avec mon prénom et mon âge, après relecture.</span></label>
+          </details>
           </div>
           <label for="email">Adresse e-mail</label>
           <input id="email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="prenom@exemple.fr" required aria-describedby="email-aide">
-          <label class="accord" id="formulaire-accord"><input id="accord" type="checkbox" required><span>J'accepte que mon prénom, ma date de naissance, mon adresse e-mail et mon nom, si je le donne, soient gardés dans une base privée, comme expliqué dans <a href="#fonctionnement">Tes données</a>.</span></label>
+          <label class="accord" id="formulaire-accord"><input id="accord" type="checkbox" required><span>J'accepte que mon prénom, ma date de naissance, mon adresse e-mail, et mon nom ou les champs facultatifs si je les remplis, soient gardés dans une base privée, comme expliqué dans <a href="#fonctionnement">Tes données</a>.</span></label>
           <p class="erreur" id="formulaire-erreur" role="alert" hidden></p>
           <div class="robot" id="robot"></div>
           <button class="bouton" id="bouton-envoyer" type="submit">Je suis vegan, compte-moi</button>
@@ -391,7 +457,24 @@ a.bouton{text-decoration:none}
             <label for="naissance-2">Date de naissance</label>
             <input id="naissance-2" name="naissance" type="date" autocomplete="bday" min="1900-01-01" required>
           </div>
-          <label class="accord"><input id="accord-2" type="checkbox" required><span>J'accepte que mon prénom, ma date de naissance, mon adresse e-mail et mon nom, si je le donne, soient gardés dans une base privée, comme expliqué dans <a href="#fonctionnement">Tes données</a>.</span></label>
+          <details class="plus" id="plus-2">
+            <summary>Aller plus loin <span class="facultatif">(facultatif)</span></summary>
+            <div class="champs">
+              <div>
+                <label for="depuis-2">Vegan depuis</label>
+                <input id="depuis-2" type="text" inputmode="numeric" maxlength="4" placeholder="2019" autocomplete="off">
+              </div>
+              <div>
+                <label for="dep-2">Département</label>
+                <select id="dep-2" class="choix-dep"><option value="">Aucun</option></select>
+              </div>
+            </div>
+            <p class="aide">Sur la carte, un département n’apparaît qu’à partir de 5 personnes.</p>
+            <label for="raison-2">Pourquoi je suis vegan, en une phrase</label>
+            <textarea id="raison-2" maxlength="140" rows="2"></textarea>
+            <label class="accord"><input id="publier-2" type="checkbox"><span>J'accepte que cette phrase soit publiée sur le site avec mon prénom et mon âge, après relecture.</span></label>
+          </details>
+          <label class="accord"><input id="accord-2" type="checkbox" required><span>J'accepte que mon prénom, ma date de naissance, mon adresse e-mail, et mon nom ou les champs facultatifs si je les remplis, soient gardés dans une base privée, comme expliqué dans <a href="#fonctionnement">Tes données</a>.</span></label>
           <p class="erreur" id="verifie-erreur" role="alert" hidden></p>
           <button class="bouton" id="bouton-compter" type="submit">Je suis vegan, compte-moi</button>
           <ul class="actions">
@@ -401,8 +484,39 @@ a.bouton{text-decoration:none}
 
         <div id="etat-compte" hidden>
           <h2>Tu es dans le compteur</h2>
+          <p class="numero" id="compte-numero" hidden>Vegan n°&nbsp;<strong id="numero"></strong></p>
           <p>Depuis le <span id="compte-date"></span>, avec <strong class="mon-email"></strong>. Merci d'être là<span id="compte-prenom"></span>.</p>
           <button class="bouton" id="bouton-partager" type="button">Partager sur Instagram</button>
+          <div class="parrain" id="parrain" hidden>
+            <h3>Ton lien personnel</h3>
+            <p>Envoie-le à tes proches&nbsp;: chaque personne qui entre dans le compteur par ce lien compte pour toi.</p>
+            <p class="parrain__lien" id="parrain-lien"></p>
+            <button class="bouton bouton--discret" id="bouton-copier-parrain" type="button">Copier mon lien</button>
+            <p class="parrain__filleuls" id="parrain-filleuls" role="status"></p>
+          </div>
+          <form class="completer" id="completer" novalidate>
+          <details class="plus" id="plus-3">
+            <summary>Compléter ma fiche <span class="facultatif">(facultatif)</span></summary>
+            <div class="champs">
+              <div>
+                <label for="depuis-3">Vegan depuis</label>
+                <input id="depuis-3" type="text" inputmode="numeric" maxlength="4" placeholder="2019" autocomplete="off">
+              </div>
+              <div>
+                <label for="dep-3">Département</label>
+                <select id="dep-3" class="choix-dep"><option value="">Aucun</option></select>
+              </div>
+            </div>
+            <p class="aide">Sur la carte, un département n’apparaît qu’à partir de 5 personnes.</p>
+            <label for="raison-3">Pourquoi je suis vegan, en une phrase</label>
+            <textarea id="raison-3" maxlength="140" rows="2"></textarea>
+            <label class="accord"><input id="publier-3" type="checkbox"><span>J'accepte que cette phrase soit publiée sur le site avec mon prénom et mon âge, après relecture.</span></label>
+            <p class="aide" id="phrase-etat" hidden></p>
+            <p class="erreur" id="completer-erreur" role="alert" hidden></p>
+            <button class="bouton" id="bouton-completer" type="submit">Enregistrer</button>
+            <p class="partage__statut" id="completer-statut" role="status"></p>
+          </details>
+          </form>
           <div class="suite">
             <h3>Et maintenant&nbsp;?</h3>
             <ul>
@@ -433,6 +547,33 @@ a.bouton{text-decoration:none}
 </header>
 
 <main>
+  <section class="bloc ensemble" id="ensemble">
+    <div class="cadre">
+      <h2>Ce que le compteur dit de nous</h2>
+      <p class="chapo">Des chiffres calculés avec ce que chacun a bien voulu donner. Ils bougent à chaque nouvelle personne.</p>
+      <dl class="chiffres">
+        <div class="chiffre">
+          <dt id="chiffre-animaux">–</dt>
+          <dd>animaux terrestres épargnés chaque année, environ</dd>
+        </div>
+        <div class="chiffre">
+          <dt id="chiffre-annees">–</dt>
+          <dd id="chiffre-annees-texte">années vegans cumulées</dd>
+        </div>
+      </dl>
+      <p class="source">Estimation&nbsp;: en France, plus de 3&nbsp;millions d'animaux terrestres sont abattus chaque jour (<a href="https://visuels.l214.com/brochures/2023/brochure-presentation-l214.pdf" target="_blank" rel="noopener noreferrer">L214</a>), pour environ 68&nbsp;millions d'habitants (<a href="https://www.insee.fr/fr/statistiques/serie/001641586" target="_blank" rel="noopener noreferrer">Insee</a>)&nbsp;: environ 16 animaux par personne et par an, sans compter les poissons. Les années ne comptent que les personnes qui ont donné la leur.</p>
+
+      <h3>Où sont les vegans comptés</h3>
+      <figure class="carte" id="carte" aria-describedby="carte-texte"></figure>
+      <p class="aide" id="carte-texte">Un département se colore dès que 5 personnes y sont comptées.</p>
+      <ol class="carte__liste" id="carte-liste" hidden></ol>
+
+      <h3>Pourquoi nous sommes vegans</h3>
+      <ul class="phrases" id="phrases" hidden></ul>
+      <p class="aide" id="phrases-vide">Aucune phrase publiée pour l'instant. Une fois dans le compteur, ajoute la tienne depuis ton bulletin&nbsp;: elle paraît ici après relecture.</p>
+    </div>
+  </section>
+
   <section class="bloc" id="pourquoi">
     <div class="cadre">
       <h2>Pourquoi vegan&nbsp;?</h2>
@@ -594,6 +735,19 @@ a.bouton{text-decoration:none}
           <li><button class="lien" id="bouton-lien" type="button">Copier le lien du site</button></li>
         </ul>
         <p class="partage__statut" id="partage-statut" role="status"></p>
+        <h3>Sur un stand</h3>
+        <p class="aide">Le mode stand affiche le compteur en très grand, avec un QR code, et un «&nbsp;+1&nbsp;» à chaque nouvelle personne. Ouvre-le sur une tablette ou un ordinateur, en plein écran, devant un Cube of Truth ou sur un marché.</p>
+        <ul class="actions">
+          <li><a class="lien" href="stand.html" target="_blank" rel="noopener">Ouvrir le mode stand<span class="sr"> (nouvel onglet)</span></a></li>
+        </ul>
+        <h3>Sur ton site</h3>
+        <p class="aide">Colle ce code dans une page de ton site ou de ton blog&nbsp;: le compteur s'y affiche et se met à jour tout seul.</p>
+        <pre class="code" id="code-widget">&lt;iframe src="https://compteur-vegan.fr/widget.html" width="320" height="170" style="border:0;max-width:100%" title="Compteur vegan" loading="lazy"&gt;&lt;/iframe&gt;</pre>
+        <ul class="actions">
+          <li><button class="lien" id="bouton-code" type="button">Copier le code</button></li>
+          <li><a class="lien" href="widget.html" target="_blank" rel="noopener">Voir le compteur à intégrer<span class="sr"> (nouvel onglet)</span></a></li>
+        </ul>
+        <p class="partage__statut" id="code-statut" role="status"></p>
       </div>
       <canvas class="partage__apercu" id="partage-toile" width="1080" height="1920" role="img" aria-label="Aperçu de l'image à partager"></canvas>
     </div>
@@ -612,6 +766,8 @@ a.bouton{text-decoration:none}
           <h3>Ce que le site garde sur toi</h3>
           <p>Ton prénom, ta date de naissance, ton adresse e-mail, la date de ton entrée dans le compteur, et ton nom si tu le donnes. Ces informations vont dans une base privée, visible seulement par le responsable du site. Le compteur n'affiche qu'un total&nbsp;: aucun nom, aucune adresse.</p>
           <p>Elles servent à compter chaque personne une seule fois et à connaître l'âge des inscrits. Elles ne sont ni publiées, ni partagées, ni revendues, et tu ne reçois aucun autre e-mail que les liens de connexion que tu demandes. Pas de publicité, pas de traceur publicitaire.</p>
+          <p>Si tu les remplis, le site garde aussi l'année où tu es devenu vegan, ton département et ta phrase «&nbsp;Pourquoi je suis vegan&nbsp;». Ils ne servent qu'aux chiffres collectifs de la section «&nbsp;Ensemble&nbsp;»&nbsp;: un département n'apparaît sur la carte qu'à partir de 5 personnes. Ta phrase n'est publiée, avec ton prénom et ton âge, que si tu coches la case, et seulement après relecture.</p>
+          <p>Le site retient enfin ton numéro d'arrivée, ton lien personnel, et le lien personnel par lequel tu es arrivé s'il y en a un, pour dire à cette personne combien de gens elle a fait entrer. Elle voit un nombre, jamais ton nom.</p>
           <p>Trois personnes au plus sont comptées par connexion internet. Pour le vérifier, le site garde une empreinte brouillée de ton adresse IP, jamais l'adresse elle-même. L'inscription est ouverte à partir de 15&nbsp;ans.</p>
           <p>Quand tu commences à remplir le bulletin, la page charge Turnstile, un service de Cloudflare qui vérifie que la demande de lien ne vient pas d'un robot. Cloudflare reçoit pour cela ton adresse IP et des informations techniques sur ton navigateur.</p>
           <p>Tu peux te retirer du compteur ou supprimer ton compte quand tu veux, depuis le bulletin en haut de cette page. La suppression efface toutes ces informations.</p>
@@ -630,15 +786,15 @@ a.bouton{text-decoration:none}
           <p>Ce site est édité à titre personnel par Lucas Delrue, qui en est le directeur de la publication. Ce n'est ni une entreprise ni une association.</p>
           <p>Pour le joindre&nbsp;: <a href="mailto:vegancompteur@gmail.com">vegancompteur@gmail.com</a>.</p>
           <p>Les pages sont hébergées par GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis, téléphone +1&nbsp;877&nbsp;448&nbsp;4820 (service GitHub Pages).</p>
-          <p>Les photos du dépliant viennent de L214 – Éthique &amp; animaux. L'affiche «&nbsp;Flowchart&nbsp;» est d'Anonymous for the Voiceless. La musique «&nbsp;Antispéciste&nbsp;» est de Res Turner. Le site n'a aucun lien officiel avec L214 ni avec Anonymous for the Voiceless.</p>
+          <p>Les photos du dépliant viennent de L214 – Éthique &amp; animaux. L'affiche «&nbsp;Flowchart&nbsp;» est d'Anonymous for the Voiceless. La musique «&nbsp;Antispéciste&nbsp;» est de Res Turner. Le fond de carte des départements vient de SocialGouv (<a href="https://www.npmjs.com/package/@socialgouv/react-departements" target="_blank" rel="noopener noreferrer">@socialgouv/react-departements</a>, licence Apache&nbsp;2.0), simplifié. Le site n'a aucun lien officiel avec L214 ni avec Anonymous for the Voiceless.</p>
         </div>
         <div class="donnees">
           <h3>Tes données, tes droits</h3>
-          <p>Lucas Delrue est le responsable du fichier des inscrits. Ce fichier sert à compter chaque personne une seule fois et à connaître l'âge des inscrits. Il repose sur ton accord, donné en cochant la case du bulletin.</p>
+          <p>Lucas Delrue est le responsable du fichier des inscrits. Ce fichier sert à compter chaque personne une seule fois, à connaître l'âge des inscrits et à calculer les chiffres collectifs du site, avec les champs facultatifs que tu choisis de remplir. Il repose sur ton accord, donné en cochant la case du bulletin.</p>
           <p>Tes informations sont gardées tant que ton compte existe. Si tu demandes un lien sans jamais cliquer dessus, ou si tu te retires du compteur sans supprimer ton compte, ta fiche et ton adresse restent enregistrées jusqu'à la suppression du compte.</p>
           <p>Tu peux demander à voir tes informations, les faire corriger ou effacer, et retirer ton accord à tout moment, en écrivant à <a href="mailto:vegancompteur@gmail.com">vegancompteur@gmail.com</a>. La réponse arrive dans un délai d'un mois. Tu peux aussi supprimer ton compte toi-même, depuis le bulletin en haut de la page. Si la réponse ne te convient pas, tu peux saisir la CNIL, sur <a href="https://www.cnil.fr/" target="_blank" rel="noopener noreferrer">cnil.fr<span class="sr"> (nouvel onglet)</span></a>.</p>
           <p>Prestataires techniques&nbsp;: Supabase pour la base de données, à Paris&nbsp;; Brevo pour l'envoi des liens par e-mail&nbsp;; GitHub Pages pour les pages&nbsp;; jsDelivr pour la police d'écriture et une bibliothèque&nbsp;; Cloudflare Turnstile pour la vérification anti-robot. GitHub, Supabase et Cloudflare sont des sociétés américaines&nbsp;: ton adresse IP peut être traitée hors de l'Union européenne.</p>
-          <p>Le site ne dépose aucun cookie publicitaire. Il garde seulement, dans ton navigateur, de quoi te laisser connecté et, si tu as coupé la musique, ce choix.</p>
+          <p>Le site ne dépose aucun cookie publicitaire. Il garde seulement, dans ton navigateur, de quoi te laisser connecté, le lien personnel par lequel tu es arrivé s'il y en a un et, si tu as coupé la musique, ce choix.</p>
         </div>
       </div>
     </div>
@@ -752,6 +908,32 @@ a.bouton{text-decoration:none}
   var minuterie = null;
   var CLE_ROBOT = "0x4AAAAAAGunZ8prn8Qh8xku"; // clé publique Turnstile (Cloudflare), faite pour être visible
   var PALIERS = [10, 25, 50, 100, 250, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000, 250000, 500000, 1000000];
+  var DEPARTEMENTS = [["01","Ain"],["02","Aisne"],["03","Allier"],["04","Alpes-de-Haute-Provence"],["05","Hautes-Alpes"],["06","Alpes-Maritimes"],["07","Ardèche"],["08","Ardennes"],["09","Ariège"],["10","Aube"],["11","Aude"],["12","Aveyron"],["13","Bouches-du-Rhône"],["14","Calvados"],["15","Cantal"],["16","Charente"],["17","Charente-Maritime"],["18","Cher"],["19","Corrèze"],["2A","Corse-du-Sud"],["2B","Haute-Corse"],["21","Côte-d'Or"],["22","Côtes-d'Armor"],["23","Creuse"],["24","Dordogne"],["25","Doubs"],["26","Drôme"],["27","Eure"],["28","Eure-et-Loir"],["29","Finistère"],["30","Gard"],["31","Haute-Garonne"],["32","Gers"],["33","Gironde"],["34","Hérault"],["35","Ille-et-Vilaine"],["36","Indre"],["37","Indre-et-Loire"],["38","Isère"],["39","Jura"],["40","Landes"],["41","Loir-et-Cher"],["42","Loire"],["43","Haute-Loire"],["44","Loire-Atlantique"],["45","Loiret"],["46","Lot"],["47","Lot-et-Garonne"],["48","Lozère"],["49","Maine-et-Loire"],["50","Manche"],["51","Marne"],["52","Haute-Marne"],["53","Mayenne"],["54","Meurthe-et-Moselle"],["55","Meuse"],["56","Morbihan"],["57","Moselle"],["58","Nièvre"],["59","Nord"],["60","Oise"],["61","Orne"],["62","Pas-de-Calais"],["63","Puy-de-Dôme"],["64","Pyrénées-Atlantiques"],["65","Hautes-Pyrénées"],["66","Pyrénées-Orientales"],["67","Bas-Rhin"],["68","Haut-Rhin"],["69","Rhône"],["70","Haute-Saône"],["71","Saône-et-Loire"],["72","Sarthe"],["73","Savoie"],["74","Haute-Savoie"],["75","Paris"],["76","Seine-Maritime"],["77","Seine-et-Marne"],["78","Yvelines"],["79","Deux-Sèvres"],["80","Somme"],["81","Tarn"],["82","Tarn-et-Garonne"],["83","Var"],["84","Vaucluse"],["85","Vendée"],["86","Vienne"],["87","Haute-Vienne"],["88","Vosges"],["89","Yonne"],["90","Territoire de Belfort"],["91","Essonne"],["92","Hauts-de-Seine"],["93","Seine-Saint-Denis"],["94","Val-de-Marne"],["95","Val-d'Oise"],["971","Guadeloupe"],["972","Martinique"],["973","Guyane"],["974","La Réunion"],["975","Saint-Pierre-et-Miquelon"],["976","Mayotte"]];
+  var NOM_DEP = {};
+  DEPARTEMENTS.forEach(function (d) { NOM_DEP[d[0]] = d[1]; });
+  var ANIMAUX_PAR_AN = 16; // 3 millions par jour x 365, pour environ 68 millions d'habitants
+  var CODE = /^[a-z0-9]{6}$/;
+  var CLE_PARRAIN = "compteur-vegan-parrain";
+
+  // Arrivé par un lien personnel (?p=code) : on retient le code pour l'inscription.
+  (function () {
+    var p = (new URLSearchParams(location.search).get("p") || "").toLowerCase();
+    if (!CODE.test(p)) return;
+    try { localStorage.setItem(CLE_PARRAIN, p); } catch (e) {}
+    history.replaceState(null, "", location.pathname + location.hash);
+  })();
+  function parrainGarde() {
+    try { var p = localStorage.getItem(CLE_PARRAIN); return p && CODE.test(p) ? p : null; } catch (e) { return null; }
+  }
+
+  // Les listes de départements des trois formulaires
+  document.querySelectorAll(".choix-dep").forEach(function (choix) {
+    DEPARTEMENTS.forEach(function (d) {
+      var o = document.createElement("option");
+      o.value = d[0]; o.textContent = d[1] + " (" + d[0] + ")";
+      choix.appendChild(o);
+    });
+  });
 
   /* ---------- Affichage ---------- */
 
@@ -776,9 +958,9 @@ a.bouton{text-decoration:none}
     document.querySelectorAll(".mon-email").forEach(function (el) { el.textContent = adresse; });
   }
   function sceau(ligne1, ligne2, tamponner) {
-    var gros = ligne1.length <= 3; // « +1 » se lit de loin
+    var gros = ligne1.length <= 5; // « +1 » ou « n°37 » se lisent de loin
     $("sceau-1").textContent = ligne1; $("sceau-2").textContent = ligne2;
-    $("sceau-1").setAttribute("font-size", gros ? "34" : "19");
+    $("sceau-1").setAttribute("font-size", gros ? (ligne1.length <= 3 ? "34" : "26") : "19");
     $("sceau-1").setAttribute("y", gros ? "50" : "46");
     $("sceau-2").setAttribute("y", gros ? "68" : "65");
     if (tamponner && !mouvementReduit) {
@@ -879,6 +1061,7 @@ a.bouton{text-decoration:none}
       afficherTotal(d.total, { compterDepuisZero: premierTotal });
       premierTotal = false;
       ecrirePalier(d.total, typeof d.semaine === "number" ? d.semaine : 0);
+      ecrireEnsemble(d);
     }, lireTotalSeul);
   }
   // Secours : l'ancienne fonction, qui ne rend que le total.
@@ -888,8 +1071,85 @@ a.bouton{text-decoration:none}
       afficherTotal(r.data, { compterDepuisZero: premierTotal });
       premierTotal = false;
       ecrirePalier(r.data, 0);
+      ecrireEnsemble({ total: r.data });
     }, totalInjoignable);
   }
+  /* ---------- Ensemble : animaux épargnés, années, carte, phrases ---------- */
+
+  var carteChargee = null, derniersDeps = {};
+  function ecrireEnsemble(d) {
+    $("chiffre-animaux").textContent = chiffres(d.total * ANIMAUX_PAR_AN);
+    var avec = typeof d.avec_annee === "number" ? d.avec_annee : 0;
+    $("chiffre-annees").textContent = avec > 0 ? chiffres(d.annees || 0) : "–";
+    $("chiffre-annees-texte").textContent = avec > 0
+      ? "années vegans cumulées, d'après " + chiffres(avec) + (avec === 1 ? " personne" : " personnes")
+      : "années vegans cumulées" + INSECABLE + ": indique ton année dans ton bulletin pour lancer ce compte";
+    derniersDeps = d.departements && typeof d.departements === "object" ? d.departements : {};
+    colorerCarte();
+  }
+  function chargerCarte() {
+    if (!carteChargee) carteChargee = fetch("carte-departements.svg").then(function (r) {
+      if (!r.ok) throw new Error("carte");
+      return r.text();
+    }).then(function (svg) {
+      if (svg.indexOf("<svg") !== 0) throw new Error("carte");
+      $("carte").innerHTML = svg;
+      colorerCarte();
+    }).catch(function () { $("carte").hidden = true; });
+    return carteChargee;
+  }
+  function colorerCarte() {
+    var deps = derniersDeps, cles = Object.keys(deps), max = 0;
+    cles.forEach(function (k) { if (deps[k] > max) max = deps[k]; });
+    var pc = Math.max(deps["75"] || 0, deps["92"] || 0, deps["93"] || 0, deps["94"] || 0);
+    document.querySelectorAll("#carte .dep").forEach(function (el) {
+      var k = el.getAttribute("data-dep"), n = k === "pc" ? pc : (deps[k] || 0);
+      if (n > 0) el.setAttribute("data-n", String(Math.max(1, Math.ceil(n / max * 4))));
+      else el.removeAttribute("data-n");
+      var titre = el.querySelector("title");
+      if (k !== "pc" && NOM_DEP[k]) {
+        if (!titre) { titre = document.createElementNS("http://www.w3.org/2000/svg", "title"); el.appendChild(titre); }
+        titre.textContent = NOM_DEP[k] + INSECABLE + ": " + (n > 0 ? chiffres(n) + " vegans comptés" : "moins de 5 vegans comptés");
+      }
+    });
+    var liste = $("carte-liste");
+    liste.textContent = "";
+    cles.sort(function (a, b) { return deps[b] - deps[a]; }).slice(0, 10).forEach(function (k) {
+      var li = document.createElement("li"), nom = document.createElement("span"), n = document.createElement("strong");
+      nom.textContent = (NOM_DEP[k] || k) + " (" + k + ")";
+      n.textContent = chiffres(deps[k]);
+      li.appendChild(nom); li.appendChild(n); liste.appendChild(li);
+    });
+    liste.hidden = cles.length === 0;
+    $("carte-texte").textContent = cles.length === 0
+      ? "Aucun département n'a encore 5 personnes comptées. Indique le tien dans ton bulletin" + INSECABLE + ": il se colore à partir de 5."
+      : "Un département se colore dès que 5 personnes y sont comptées. Plus la couleur est vive, plus elles sont nombreuses.";
+  }
+  function lirePhrases() {
+    return sb.rpc("phrases").then(function (r) {
+      var liste = $("phrases"), lignes = Array.isArray(r.data) ? r.data : [];
+      liste.textContent = "";
+      lignes.forEach(function (l) {
+        if (!l || typeof l.phrase !== "string") return;
+        var li = document.createElement("li"), q = document.createElement("blockquote"), p = document.createElement("p");
+        q.textContent = "«" + INSECABLE + l.phrase + INSECABLE + "»";
+        p.textContent = (l.prenom || "") + (typeof l.age === "number" ? ", " + l.age + " ans" : "");
+        li.appendChild(q); li.appendChild(p); liste.appendChild(li);
+      });
+      liste.hidden = liste.children.length === 0;
+      $("phrases-vide").hidden = !liste.hidden;
+    }, function () {});
+  }
+  if ("IntersectionObserver" in window) {
+    var guetteur = new IntersectionObserver(function (vus) {
+      if (vus.some(function (v) { return v.isIntersecting; })) { guetteur.disconnect(); chargerCarte(); }
+    }, { rootMargin: "600px 0px" });
+    guetteur.observe($("carte"));
+  } else {
+    chargerCarte();
+  }
+  lirePhrases();
+
   lireTotal();
   setInterval(function () { if (document.visibilityState === "visible") lireTotal(); }, 30000);
   document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") lireTotal(); });
@@ -897,7 +1157,7 @@ a.bouton{text-decoration:none}
   /* ---------- État de la personne ---------- */
 
   function lireEngagement() {
-    return sb.from("pledges").select("created_at, prenom").maybeSingle().then(function (r) {
+    return sb.from("pledges").select("created_at, prenom, nom, date_naissance, numero, code, vegan_depuis, departement, phrase, phrase_publique, phrase_validee").maybeSingle().then(function (r) {
       if (r.error) throw r.error;
       engagement = r.data || null;
       return engagement;
@@ -929,13 +1189,41 @@ a.bouton{text-decoration:none}
     var age = ageLe(fiche.naissance);
     if (isNaN(age) || age < 0 || age > 120) return { erreur: "Vérifie ta date de naissance." };
     if (age < AGE_MINIMUM) return { erreur: "L'inscription est ouverte à partir de " + AGE_MINIMUM + " ans." };
+    var plus = lirePlus(suffixe, fiche.naissance);
+    if (plus.erreur) return plus;
+    Object.keys(plus.valeurs).forEach(function (k) { fiche[k] = plus.valeurs[k]; });
     return { fiche: fiche };
+  }
+  // Les champs facultatifs : année, département, phrase (et l'accord pour la publier)
+  function lirePlus(suffixe, naissance) {
+    var an = $("depuis" + suffixe).value.trim(), dep = $("dep" + suffixe).value;
+    var phrase = $("raison" + suffixe).value.split(String.fromCharCode(10)).join(" ").trim();
+    var v = { vegan_depuis: null, departement: dep && NOM_DEP[dep] ? dep : null, phrase: phrase || null, phrase_publique: !!phrase && $("publier" + suffixe).checked };
+    if (an) {
+      var annee = +an, mini = naissance ? +naissance.slice(0, 4) : 1940;
+      if (!/^[0-9]{4}$/.test(an) || annee > new Date().getFullYear() || annee < mini) return { erreur: "Vérifie l'année où tu es devenu vegan" + INSECABLE + ": 4 chiffres, entre ta naissance et aujourd'hui." };
+      v.vegan_depuis = annee;
+    }
+    return { valeurs: v };
+  }
+  function remplirPlus(suffixe, f) {
+    $("depuis" + suffixe).value = f.vegan_depuis ? String(f.vegan_depuis) : "";
+    $("dep" + suffixe).value = f.departement && NOM_DEP[f.departement] ? f.departement : "";
+    $("raison" + suffixe).value = f.phrase || "";
+    $("publier" + suffixe).checked = !!f.phrase_publique;
   }
   // La fiche remplie à l'inscription voyage avec le compte : on la retrouve après le clic sur le lien.
   function ficheDepuis(meta) {
     if (!meta || typeof meta.prenom !== "string" || typeof meta.date_naissance !== "string") return null;
     if (!meta.prenom.trim() || !DATE_ISO.test(meta.date_naissance)) return null;
-    return { prenom: meta.prenom, nom: typeof meta.nom === "string" ? meta.nom : "", naissance: meta.date_naissance };
+    var depuis = +meta.vegan_depuis;
+    return {
+      prenom: meta.prenom, nom: typeof meta.nom === "string" ? meta.nom : "", naissance: meta.date_naissance,
+      vegan_depuis: depuis >= 1940 && depuis <= new Date().getFullYear() ? depuis : null,
+      departement: typeof meta.departement === "string" && NOM_DEP[meta.departement] ? meta.departement : null,
+      phrase: typeof meta.phrase === "string" && meta.phrase.trim() ? meta.phrase.trim().slice(0, 140) : null,
+      phrase_publique: meta.phrase_publique === true
+    };
   }
   function preremplir() {
     var fiche = ficheDepuis(session && session.user ? session.user.user_metadata : null);
@@ -943,12 +1231,13 @@ a.bouton{text-decoration:none}
     if (!$("prenom-2").value) $("prenom-2").value = fiche.prenom;
     if (!$("nom-2").value) $("nom-2").value = fiche.nom;
     if (!$("naissance-2").value) $("naissance-2").value = fiche.naissance;
+    if (!$("depuis-2").value && !$("dep-2").value && !$("raison-2").value) remplirPlus("-2", fiche);
   }
   function messageInscription(e) {
     var texte = (e && e.message) || "";
     if (texte.indexOf("connexion_deja_comptee") >= 0) return "Trois personnes sont déjà comptées depuis cette connexion internet, c'est le maximum. Pour te compter aussi, passe par une autre connexion, par exemple la 4G de ton téléphone.";
     if (texte.indexOf("age_minimum") >= 0) return "L'inscription est ouverte à partir de " + AGE_MINIMUM + " ans.";
-    if (texte.indexOf("donnees_invalides") >= 0) return "Vérifie ton prénom et ta date de naissance.";
+    if (texte.indexOf("donnees_invalides") >= 0) return "Vérifie ton prénom, ta date de naissance et, si tu l'as remplie, l'année où tu es devenu vegan.";
     return "Ça n'a pas marché. Réessaie dans un instant.";
   }
 
@@ -974,7 +1263,13 @@ a.bouton{text-decoration:none}
       $("compte-date").textContent = new Date(engagement.created_at).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
       $("compte-prenom").textContent = ", " + engagement.prenom;
       $("confirmation").hidden = true; $("compte-actions").hidden = false;
-      sceau("+1", "c'est toi", !!celebrer);
+      var numero = typeof engagement.numero === "number" ? engagement.numero : null;
+      $("numero").textContent = numero ? chiffres(numero) : "";
+      $("compte-numero").hidden = !numero;
+      sceau(numero && numero < 100000 ? "n°" + numero : "+1", "c'est toi", !!celebrer);
+      afficherParrain();
+      if (!$("completer").contains(document.activeElement)) remplirPlus("-3", engagement);
+      etatPhrase();
       montrer("etat-compte");
     } else {
       // adresse vérifiée, fiche à remplir (ou à compléter pour une inscription d'avant la fiche)
@@ -989,8 +1284,34 @@ a.bouton{text-decoration:none}
     }
   }
 
+  function afficherParrain() {
+    var code = engagement && CODE.test(engagement.code || "") ? engagement.code : null;
+    $("parrain").hidden = !code;
+    if (!code) return;
+    $("parrain-lien").textContent = lienAPartager();
+    sb.rpc("mon_profil").then(function (r) {
+      var n = r.data && typeof r.data.filleuls === "number" ? r.data.filleuls : null;
+      $("parrain-filleuls").textContent = n === null ? ""
+        : n === 0 ? "Personne n'est encore entré par ton lien."
+        : n === 1 ? "1 personne est entrée dans le compteur grâce à toi."
+        : chiffres(n) + " personnes sont entrées dans le compteur grâce à toi.";
+    }, function () {});
+  }
+  function etatPhrase() {
+    var el = $("phrase-etat"), e = engagement || {};
+    el.hidden = !e.phrase;
+    el.textContent = !e.phrase ? ""
+      : !e.phrase_publique ? "Ta phrase est enregistrée, mais elle ne sera pas publiée (la case n'est pas cochée)."
+      : e.phrase_validee ? "Ta phrase est publiée dans la section «" + INSECABLE + "Ensemble" + INSECABLE + "»."
+      : "Ta phrase attend d'être relue avant d'être publiée.";
+  }
+
   function seCompter(fiche) {
-    return sb.rpc("se_compter", { p_prenom: fiche.prenom, p_nom: fiche.nom, p_date_naissance: fiche.naissance }).then(function (r) {
+    return sb.rpc("se_compter", {
+      p_prenom: fiche.prenom, p_nom: fiche.nom, p_date_naissance: fiche.naissance,
+      p_parrain: parrainGarde(), p_vegan_depuis: fiche.vegan_depuis || null, p_departement: fiche.departement || null,
+      p_phrase: fiche.phrase || null, p_phrase_publique: !!fiche.phrase_publique
+    }).then(function (r) {
       if (r.error) throw r.error;
       return lireEngagement();
     }).then(function () {
@@ -1134,6 +1455,10 @@ a.bouton{text-decoration:none}
       var lu = lireFiche("");
       if (lu.erreur) { erreur("formulaire-erreur", lu.erreur); return; }
       donnees = { prenom: lu.fiche.prenom, nom: lu.fiche.nom, date_naissance: lu.fiche.naissance, accord_le: new Date().toISOString() };
+      if (lu.fiche.vegan_depuis) donnees.vegan_depuis = lu.fiche.vegan_depuis;
+      if (lu.fiche.departement) donnees.departement = lu.fiche.departement;
+      if (lu.fiche.phrase) { donnees.phrase = lu.fiche.phrase; donnees.phrase_publique = lu.fiche.phrase_publique; }
+      if (parrainGarde()) donnees.parrain = parrainGarde();
     }
     if (!adresse || !champ.checkValidity()) {
       erreur("formulaire-erreur", "Écris une adresse e-mail complète, par exemple prenom@exemple.fr.");
@@ -1193,13 +1518,39 @@ a.bouton{text-decoration:none}
     }).then(function () { occupe(bouton, false); });
   });
 
+  $("completer").addEventListener("input", function () { erreur("completer-erreur", ""); $("completer-statut").textContent = ""; });
+  $("completer").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    if (!engagement || !engagement.prenom || !engagement.date_naissance) return;
+    var bouton = $("bouton-completer"), lu = lirePlus("-3", engagement.date_naissance);
+    erreur("completer-erreur", "");
+    if (lu.erreur) { erreur("completer-erreur", lu.erreur); return; }
+    var fiche = { prenom: engagement.prenom, nom: engagement.nom || "", naissance: engagement.date_naissance };
+    Object.keys(lu.valeurs).forEach(function (k) { fiche[k] = lu.valeurs[k]; });
+    occupe(bouton, true, "Un instant…");
+    sb.rpc("se_compter", {
+      p_prenom: fiche.prenom, p_nom: fiche.nom, p_date_naissance: fiche.naissance,
+      p_vegan_depuis: fiche.vegan_depuis, p_departement: fiche.departement,
+      p_phrase: fiche.phrase, p_phrase_publique: fiche.phrase_publique
+    }).then(function (r) {
+      if (r.error) throw r.error;
+      return lireEngagement();
+    }).then(function () {
+      etatPhrase();
+      $("completer-statut").textContent = "C'est enregistré.";
+      lireTotal(); lirePhrases();
+    }).catch(function (e) {
+      erreur("completer-erreur", messageInscription(e));
+    }).then(function () { occupe(bouton, false); });
+  });
+
   /* ---------- Image à partager : format story Instagram, 1080 x 1920 ---------- */
 
   var toile = $("partage-toile"), statutPartage = $("partage-statut");
   var fichierImage = null, imagePour = null;
   var surTelephone = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/i.test(navigator.userAgent));
 
-  function cleImage() { return total + "|" + (engagement ? "moi" : "tous"); }
+  function cleImage() { return total + "|" + (engagement ? "moi" + (engagement.numero || "") : "tous"); }
 
   function dessinerImage() {
     var c = toile.getContext("2d"), L = 1080, marge = 90;
@@ -1257,7 +1608,11 @@ a.bouton{text-decoration:none}
     });
     c.closePath(); c.fillStyle = curcuma; c.fill();
     c.fillStyle = aubergine; c.textAlign = "center";
-    if (engagement) {
+    if (engagement && typeof engagement.numero === "number" && engagement.numero < 100000) {
+      var etiquette = "n°" + engagement.numero;
+      police(etiquette.length <= 3 ? 34 : etiquette.length <= 5 ? 28 : 22, 800, true); c.fillText(etiquette, 0, 1);
+      police(15, 800, true); c.fillText("c'est moi", 0, 19);
+    } else if (engagement) {
       police(34, 800, true); c.fillText("+1", 0, 0);
       police(15, 800, true); c.fillText("c'est moi", 0, 18);
     } else {
@@ -1323,27 +1678,43 @@ a.bouton{text-decoration:none}
     });
   });
   $("bouton-lien").addEventListener("click", function () {
-    var copie = navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(PAGE) : Promise.reject();
-    copie.then(function () { annoncerPartage("Lien copié."); }, function () { annoncerPartage("Copie l'adresse du site : " + PAGE); });
+    var lien = lienAPartager();
+    var copie = navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(lien) : Promise.reject();
+    copie.then(function () { annoncerPartage("Lien copié."); }, function () { annoncerPartage("Copie l'adresse du site : " + lien); });
   });
 
   /* ---------- Envoyer le lien : WhatsApp partout ; SMS, Messenger et les autres applis sur téléphone ---------- */
 
+  function lienAPartager() {
+    return engagement && CODE.test(engagement.code || "") ? PAGE + "?p=" + engagement.code : PAGE;
+  }
   function phrasePartage() {
     return engagement ? "Je suis dans le compteur vegan. Et toi ?" : "Le compteur vegan : combien sommes-nous ?";
   }
   function reglerLiens() {
-    var message = encodeURIComponent(phrasePartage() + " " + PAGE);
+    var lien = lienAPartager();
+    var message = encodeURIComponent(phrasePartage() + " " + lien);
     $("lien-whatsapp").href = "https://wa.me/?text=" + message;
     $("lien-sms").href = "sms:?&body=" + message;
-    $("lien-messenger").href = "fb-messenger://share/?link=" + encodeURIComponent(PAGE);
+    $("lien-messenger").href = "fb-messenger://share/?link=" + encodeURIComponent(lien);
   }
+  $("bouton-copier-parrain").addEventListener("click", function () {
+    var lien = lienAPartager(), statut = $("parrain-filleuls"), avant = statut.textContent;
+    var copie = navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(lien) : Promise.reject();
+    copie.then(function () { statut.textContent = "Lien copié."; setTimeout(function () { if (statut.textContent === "Lien copié.") statut.textContent = avant; }, 2500); },
+      function () { statut.textContent = "Copie ce lien" + INSECABLE + ": " + lien; });
+  });
+  $("bouton-code").addEventListener("click", function () {
+    var code = $("code-widget").textContent;
+    var copie = navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(code) : Promise.reject();
+    copie.then(function () { $("code-statut").textContent = "Code copié."; }, function () { $("code-statut").textContent = "Sélectionne le code ci-dessus et copie-le."; });
+  });
   $("ligne-sms").hidden = !surTelephone;
   $("ligne-messenger").hidden = !surTelephone;
   $("ligne-autre").hidden = !(surTelephone && navigator.share);
   reglerLiens();
   $("bouton-autre").addEventListener("click", function () {
-    navigator.share({ title: "Compteur vegan", text: phrasePartage(), url: PAGE }).then(function () { annoncerPartage(""); }, function () {});
+    navigator.share({ title: "Compteur vegan", text: phrasePartage(), url: lienAPartager() }).then(function () { annoncerPartage(""); }, function () {});
   });
 
   var actionEnAttente = null;

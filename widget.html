@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compteur vegan</title>
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src https://cdn.jsdelivr.net; connect-src https://goxyeryjbldmmmtxczqd.supabase.co; base-uri 'none'; form-action 'none'">
+<style>
+@font-face{font-family:"Bricolage Grotesque";src:url("https://cdn.jsdelivr.net/npm/@fontsource-variable/bricolage-grotesque@5.3.2/files/bricolage-grotesque-latin-standard-normal.woff2") format("woff2");font-weight:200 800;font-stretch:75% 100%;font-display:swap}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:transparent}
+a.carte{display:flex;flex-direction:column;justify-content:space-between;height:100%;min-height:150px;padding:12px 16px 10px;background:#1DBF6B;color:#2A1338;font-family:"Bricolage Grotesque",system-ui,sans-serif;text-decoration:none;border:3px solid #2A1338;overflow:hidden}
+a.carte:focus-visible{outline:3px solid #2A1338;outline-offset:-8px}
+.haut{font-weight:800;font-stretch:75%;font-size:16px;line-height:1}
+.nombre{display:block;font-weight:800;font-stretch:75%;font-size:50px;line-height:.9;text-shadow:3px 3px 0 #D21F62;margin:4px 0 4px}
+.phrase{display:block;font-weight:800;font-stretch:75%;font-size:16px;line-height:1.1}
+.bas{display:block;margin-top:6px;padding-top:6px;border-top:2px solid #2A1338;font-size:12.5px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bas strong{font-weight:800}
+</style>
+</head>
+<body>
+<a class="carte" href="https://compteur-vegan.fr/" target="_blank" rel="noopener">
+  <span class="haut">Le compteur vegan</span>
+  <span><span class="nombre" id="nombre">–</span><span class="phrase" id="phrase">vegans, on se compte.</span></span>
+  <span class="bas">Compte-toi sur <strong>compteur-vegan.fr</strong></span>
+</a>
+<script>
+(function () {
+  "use strict";
+  var URL_STATS = "https://goxyeryjbldmmmtxczqd.supabase.co/rest/v1/rpc/compteur_stats";
+  var CLE = "sb_publishable_FLLQrLafsc9KDMsLHfeedA_eqfSLg-Q"; // clé publique, faite pour être visible
+  var INSECABLE = String.fromCharCode(160);
+  var format = new Intl.NumberFormat("fr-FR");
+  function lire() {
+    fetch(URL_STATS, { method: "POST", headers: { apikey: CLE, "Content-Type": "application/json" }, body: "{}" })
+      .then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
+      .then(function (d) {
+        if (!d || typeof d.total !== "number") return;
+        var n = d.total;
+        document.getElementById("nombre").textContent = format.format(n).split(String.fromCharCode(8239)).join(INSECABLE).split(String.fromCharCode(8201)).join(INSECABLE);
+        document.getElementById("phrase").textContent = n === 1 ? "personne a dit «" + INSECABLE + "je suis vegan" + INSECABLE + "»." : "personnes ont dit «" + INSECABLE + "je suis vegan" + INSECABLE + "».";
+      })
+      .catch(function () {});
+  }
+  lire();
+  setInterval(function () { if (document.visibilityState === "visible") lire(); }, 60000);
+})();
+</script>
+</body>
+</html>

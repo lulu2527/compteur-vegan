@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compteur vegan, mode stand</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1DBF6B">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src https://cdn.jsdelivr.net; img-src data:; connect-src https://goxyeryjbldmmmtxczqd.supabase.co; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%231DBF6B'/%3E%3Ctext x='32' y='43' font-size='30' font-weight='800' text-anchor='middle' font-family='Arial,sans-serif' fill='%232A1338'%3E+1%3C/text%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Bricolage Grotesque";src:url("https://cdn.jsdelivr.net/npm/@fontsource-variable/bricolage-grotesque@5.3.2/files/bricolage-grotesque-latin-standard-normal.woff2") format("woff2");font-weight:200 800;font-stretch:75% 100%;font-display:swap}
+:root{--papier:#EEF3E2;--aubergine:#2A1338;--chloro:#1DBF6B;--betterave:#D21F62;--curcuma:#FFD23F}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--chloro);color:var(--aubergine);font-family:"Bricolage Grotesque",system-ui,sans-serif;overflow:hidden}
+.scene{height:100%;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:4vmin;align-items:center;padding:6vmin 7vmin 13vmin}
+.titre{font-weight:800;font-stretch:75%;font-size:5vmin;margin:0 0 2vmin}
+.nombre{font-weight:800;font-stretch:75%;line-height:.82;font-size:min(46vmin,calc(92vw / var(--len,1)));letter-spacing:-.02em;text-shadow:.045em .045em 0 var(--betterave);margin:0;font-variant-numeric:tabular-nums;white-space:nowrap}
+.phrase{font-weight:800;font-stretch:75%;font-size:7vmin;line-height:.98;margin:4vmin 0 0}
+.carte{justify-self:center;text-align:center}
+.qr-cadre{background:var(--papier);padding:2.4vmin;border:.6vmin solid var(--aubergine);box-shadow:1.6vmin 1.6vmin 0 var(--aubergine);width:min(46vmin,34vw);transform:rotate(-2deg)}
+.qr{display:block;width:100%;height:auto}
+.appel{font-weight:800;font-stretch:75%;font-size:6vmin;line-height:1;margin:5vmin 0 1vmin}
+.adresse{font-weight:650;font-size:3.6vmin;margin:0}
+.bande{position:fixed;left:0;right:0;bottom:0;height:9vmin;background:var(--aubergine);color:var(--papier);display:flex;align-items:center;justify-content:space-between;padding:0 7vmin;font-weight:750;font-size:3.2vmin}
+.palier{font-weight:600}
+.plus-un{position:fixed;left:50%;top:50%;width:34vmin;height:34vmin;border-radius:50%;background:var(--curcuma);color:var(--aubergine);display:grid;place-content:center;text-align:center;font-weight:800;font-stretch:75%;font-size:13vmin;line-height:.9;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.4) rotate(-12deg)}
+.plus-un small{display:block;font-size:4vmin;margin-top:1vmin}
+.plus-un.vu{animation:plusun 2.6s cubic-bezier(.2,1.3,.4,1) forwards}
+@keyframes plusun{0%{opacity:0;transform:translate(-50%,-50%) scale(.4) rotate(-12deg)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.08) rotate(6deg)}30%{transform:translate(-50%,-50%) scale(1) rotate(4deg)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-80%) scale(.9) rotate(4deg)}}
+.nombre.saute{animation:saute .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes saute{0%{transform:scale(1)}35%{transform:scale(1.08)}100%{transform:scale(1)}}
+.reglages{position:fixed;top:2vmin;right:2vmin;display:flex;gap:1vmin}
+.reglages button,.reglages a{font:inherit;font-size:max(13px,1.8vmin);font-weight:700;background:var(--papier);color:var(--aubergine);border:2px solid var(--aubergine);padding:.4em .8em;cursor:pointer;text-decoration:none}
+.reglages button:focus-visible,.reglages a:focus-visible{outline:3px solid var(--aubergine);outline-offset:3px}
+body.plein .reglages{opacity:0;transition:opacity .3s}
+body.plein .reglages:hover,body.plein .reglages:focus-within{opacity:1}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+@media (orientation:portrait){
+  .scene{grid-template-columns:minmax(0,1fr);align-content:center;gap:7vmin;padding-bottom:14vmin}
+  .nombre{font-size:min(46vmin,calc(150vw / var(--len,1)))}
+  .qr-cadre{width:min(50vmin,60vw)}
+  .carte{justify-self:start;text-align:left;display:grid;grid-template-columns:auto minmax(0,1fr);gap:5vmin;align-items:center}
+  .appel{margin-top:0}
+}
+@media (prefers-reduced-motion:reduce){.plus-un.vu{animation-duration:2.6s;animation-timing-function:steps(1)}.nombre.saute{animation:none}}
+</style>
+</head>
+<body>
+<main class="scene">
+  <div>
+    <p class="titre">Le compteur vegan</p>
+    <p class="nombre" id="nombre" aria-hidden="true">–</p>
+    <p class="phrase" id="phrase" aria-hidden="true">vegans,<br>on se compte.</p>
+    <p class="sr" id="lu" aria-live="polite">Chargement du compteur vegan.</p>
+  </div>
+  <div class="carte">
+    <div class="qr-cadre"><svg role="img" aria-label="QR code vers compteur-vegan.fr" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 29" class="qr"><path fill="#eef3e2" d="M0 0h29v29h-29z"/><path stroke="#2a1338" d="M2 2.5h7m1 0h1m1 0h4m4 0h7m-25 1h1m5 0h1m1 0h2m2 0h1m3 0h1m1 0h1m5 0h1m-25 1h1m1 0h3m1 0h1m1 0h1m2 0h3m1 0h1m2 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m2 0h1m3 0h1m1 0h2m1 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h1m3 0h1m1 0h3m1 0h1m-25 1h1m5 0h1m2 0h2m3 0h1m1 0h1m1 0h1m5 0h1m-25 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-16 1h1m3 0h1m1 0h1m-16 1h1m2 0h6m1 0h1m3 0h2m1 0h1m2 0h1m1 0h3m-23 1h2m1 0h1m5 0h2m1 0h2m3 0h5m-24 1h2m2 0h4m3 0h1m1 0h1m1 0h2m2 0h1m1 0h1m2 0h1m-25 1h3m1 0h1m3 0h4m2 0h1m6 0h4m-25 1h5m1 0h2m2 0h1m1 0h1m2 0h1m2 0h2m4 0h1m-25 1h1m3 0h2m1 0h2m1 0h1m1 0h5m3 0h1m2 0h1m-24 1h2m1 0h1m1 0h2m6 0h1m1 0h1m1 0h1m2 0h5m-25 1h1m1 0h1m1 0h1m3 0h1m1 0h2m5 0h3m1 0h2m1 0h1m-25 1h1m3 0h3m2 0h1m2 0h2m1 0h6m1 0h2m-16 1h1m1 0h1m1 0h2m2 0h1m3 0h1m1 0h2m-24 1h7m1 0h1m2 0h2m3 0h1m1 0h1m1 0h1m3 0h1m-25 1h1m5 0h1m1 0h1m1 0h7m3 0h1m-21 1h1m1 0h3m1 0h1m1 0h1m6 0h6m-21 1h1m1 0h3m1 0h1m1 0h4m1 0h2m1 0h3m4 0h2m-25 1h1m1 0h3m1 0h1m2 0h5m6 0h5m-25 1h1m5 0h1m2 0h1m5 0h1m1 0h4m1 0h3m-25 1h7m1 0h2m1 0h2m3 0h3m2 0h1m2 0h1"/></svg></div>
+    <div>
+      <p class="appel">Tu es vegan&nbsp;?<br>Scanne, compte-toi.</p>
+      <p class="adresse">compteur-vegan.fr</p>
+    </div>
+  </div>
+</main>
+<div class="bande"><span>1 e-mail = 1 personne</span><span class="palier" id="palier"></span></div>
+<div class="plus-un" id="plus-un" aria-hidden="true"><span id="plus-un-texte">+1</span><small>bienvenue&nbsp;!</small></div>
+<div class="reglages">
+  <button id="bouton-plein" type="button">Plein écran</button>
+  <a href="./">Retour au site</a>
+</div>
+<script>
+(function () {
+  "use strict";
+  var URL_STATS = "https://goxyeryjbldmmmtxczqd.supabase.co/rest/v1/rpc/compteur_stats";
+  var CLE = "sb_publishable_FLLQrLafsc9KDMsLHfeedA_eqfSLg-Q"; // clé publique, faite pour être visible
+  var PALIERS = [10, 25, 50, 100, 250, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000, 250000, 500000, 1000000];
+  var INSECABLE = String.fromCharCode(160);
+  var format = new Intl.NumberFormat("fr-FR");
+  var $ = function (id) { return document.getElementById(id); };
+  var total = null, verrou = null;
+
+  function chiffres(n) {
+    return format.format(n).split(String.fromCharCode(8239)).join(INSECABLE).split(String.fromCharCode(8201)).join(INSECABLE);
+  }
+  function rejouer(el, classe) { el.classList.remove(classe); void el.getBoundingClientRect(); el.classList.add(classe); }
+  function afficher(n) {
+    var avant = total;
+    total = n;
+    var texte = chiffres(n), nb = texte.replace(/[^0-9]/g, "").length;
+    $("nombre").textContent = texte;
+    $("nombre").style.setProperty("--len", String(Math.max(1, nb + (texte.length - nb) * 0.5)));
+    $("phrase").innerHTML = n === 0 ? "pour l'instant.<br>Sois le premier." : (n === 1 ? "personne a dit&nbsp;:" : "personnes ont dit&nbsp;:") + "<br>«&nbsp;je suis vegan&nbsp;».";
+    $("lu").textContent = n === 1 ? "1 personne a dit : je suis vegan." : format.format(n) + " personnes ont dit : je suis vegan.";
+    var but = PALIERS.filter(function (p) { return p > n; })[0] || (Math.floor(n / 1000000) + 1) * 1000000;
+    $("palier").textContent = "Prochain cap" + INSECABLE + ": " + chiffres(but) + " (encore " + chiffres(but - n) + ")";
+    if (avant !== null && n > avant) {
+      $("plus-un-texte").textContent = "+" + chiffres(n - avant);
+      rejouer($("plus-un"), "vu");
+      rejouer($("nombre"), "saute");
+    }
+  }
+  function lire() {
+    return fetch(URL_STATS, { method: "POST", headers: { apikey: CLE, "Content-Type": "application/json" }, body: "{}" })
+      .then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
+      .then(function (d) { if (d && typeof d.total === "number") afficher(d.total); })
+      .catch(function () { if (total === null) { $("nombre").textContent = "?"; $("phrase").innerHTML = "Le compteur<br>ne répond pas."; } });
+  }
+  lire();
+  setInterval(lire, 5000);
+
+  // Garder l'écran allumé tant que la page est visible
+  function garderAllume() {
+    if (!navigator.wakeLock || document.visibilityState !== "visible") return;
+    navigator.wakeLock.request("screen").then(function (v) { verrou = v; }, function () {});
+  }
+  garderAllume();
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") { garderAllume(); lire(); } });
+
+  $("bouton-plein").addEventListener("click", function () {
+    var d = document.documentElement;
+    if (document.fullscreenElement) { document.exitFullscreen(); return; }
+    if (d.requestFullscreen) d.requestFullscreen().catch(function () {});
+  });
+  document.addEventListener("fullscreenchange", function () {
+    document.body.classList.toggle("plein", !!document.fullscreenElement);
+    $("bouton-plein").textContent = document.fullscreenElement ? "Quitter le plein écran" : "Plein écran";
+  });
+  if (!document.documentElement.requestFullscreen) $("bouton-plein").hidden = true;
+})();
+</script>
+</body>
+</html>
