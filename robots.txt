@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://compteur-vegan.fr/sitemap.xml
