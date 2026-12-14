@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="+1. Je suis vegan, compte-moi. Le compteur vegan.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://compteur-vegan.fr/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdn.jsdelivr.net https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; style-src 'unsafe-inline'; font-src https://cdn.jsdelivr.net; img-src 'self' data:; connect-src https://goxyeryjbldmmmtxczqd.supabase.co wss://goxyeryjbldmmmtxczqd.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdn.jsdelivr.net https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; style-src 'unsafe-inline'; font-src https://cdn.jsdelivr.net; img-src 'self' data:; media-src 'self'; connect-src https://goxyeryjbldmmmtxczqd.supabase.co wss://goxyeryjbldmmmtxczqd.supabase.co; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%231DBF6B'/%3E%3Ctext x='32' y='43' font-size='30' font-weight='800' text-anchor='middle' font-family='Arial,sans-serif' fill='%232A1338'%3E+1%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://goxyeryjbldmmmtxczqd.supabase.co" crossorigin>
@@ -211,7 +211,7 @@ a.bouton{text-decoration:none}
 .mentions .cadre::before{content:"";position:absolute;top:0;left:clamp(1.25rem,4vw,3rem);right:clamp(1.25rem,4vw,3rem);border-top:2px solid var(--aubergine)}
 .mentions h2{font-size:clamp(2rem,1.3rem + 3.2vw,3.5rem);margin-bottom:.75em}
 
-.pied{background:var(--chloro);padding-block:2.25rem;font-size:.9375rem}
+.pied{background:var(--chloro);padding-block:2.25rem 6.5rem;font-size:.9375rem}
 .pied p{margin:0 0 .5rem;max-width:44rem}
 .pied p:last-child{margin-bottom:0}
 .pied__nom{font-family:var(--titre);font-weight:800;font-stretch:75%;font-size:1.5rem;line-height:1;margin-bottom:.875rem !important}
@@ -278,6 +278,14 @@ a.bouton{text-decoration:none}
   .compte__nombre.saute,.sceau.tamponne{animation:none}
   .palier__plein{transition:none}
 }
+.musique{position:fixed;right:.75rem;bottom:.75rem;z-index:20}
+.musique__bouton{position:relative;display:grid;gap:.125rem;text-align:left;font:inherit;line-height:1.2;padding:.55rem .95rem .6rem 2.55rem;border:2px solid var(--papier);border-radius:0;background:var(--aubergine);color:var(--papier);cursor:pointer;box-shadow:.25rem .25rem 0 var(--betterave);--focus:var(--curcuma)}
+.musique__bouton:hover{background:var(--betterave)}
+.musique__bouton::before{content:"♪";position:absolute;left:.85rem;top:50%;transform:translateY(-50%);font-size:1.375rem;line-height:1}
+.musique__action{font-weight:750;font-size:.9375rem}
+.musique__titre{font-size:.75rem;font-weight:500}
+.musique--joue .musique__bouton{box-shadow:.25rem .25rem 0 var(--chloro)}
+@media print{.musique{display:none}}
 </style>
 </head>
 <body>
@@ -622,7 +630,7 @@ a.bouton{text-decoration:none}
           <p>Ce site est édité à titre personnel par Lucas Delrue, qui en est le directeur de la publication. Ce n'est ni une entreprise ni une association.</p>
           <p>Pour le joindre&nbsp;: <a href="mailto:vegancompteur@gmail.com">vegancompteur@gmail.com</a>.</p>
           <p>Les pages sont hébergées par GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis, téléphone +1&nbsp;877&nbsp;448&nbsp;4820 (service GitHub Pages).</p>
-          <p>Les photos du dépliant viennent de L214 – Éthique &amp; animaux. L'affiche «&nbsp;Flowchart&nbsp;» est d'Anonymous for the Voiceless. Le site n'a aucun lien officiel avec L214 ni avec Anonymous for the Voiceless.</p>
+          <p>Les photos du dépliant viennent de L214 – Éthique &amp; animaux. L'affiche «&nbsp;Flowchart&nbsp;» est d'Anonymous for the Voiceless. La musique «&nbsp;Antispéciste&nbsp;» est de Res Turner. Le site n'a aucun lien officiel avec L214 ni avec Anonymous for the Voiceless.</p>
         </div>
         <div class="donnees">
           <h3>Tes données, tes droits</h3>
@@ -630,7 +638,7 @@ a.bouton{text-decoration:none}
           <p>Tes informations sont gardées tant que ton compte existe. Si tu demandes un lien sans jamais cliquer dessus, ou si tu te retires du compteur sans supprimer ton compte, ta fiche et ton adresse restent enregistrées jusqu'à la suppression du compte.</p>
           <p>Tu peux demander à voir tes informations, les faire corriger ou effacer, et retirer ton accord à tout moment, en écrivant à <a href="mailto:vegancompteur@gmail.com">vegancompteur@gmail.com</a>. La réponse arrive dans un délai d'un mois. Tu peux aussi supprimer ton compte toi-même, depuis le bulletin en haut de la page. Si la réponse ne te convient pas, tu peux saisir la CNIL, sur <a href="https://www.cnil.fr/" target="_blank" rel="noopener noreferrer">cnil.fr<span class="sr"> (nouvel onglet)</span></a>.</p>
           <p>Prestataires techniques&nbsp;: Supabase pour la base de données, à Paris&nbsp;; Brevo pour l'envoi des liens par e-mail&nbsp;; GitHub Pages pour les pages&nbsp;; jsDelivr pour la police d'écriture et une bibliothèque&nbsp;; Cloudflare Turnstile pour la vérification anti-robot. GitHub, Supabase et Cloudflare sont des sociétés américaines&nbsp;: ton adresse IP peut être traitée hors de l'Union européenne.</p>
-          <p>Le site ne dépose aucun cookie publicitaire. Il garde seulement, dans ton navigateur, de quoi te laisser connecté.</p>
+          <p>Le site ne dépose aucun cookie publicitaire. Il garde seulement, dans ton navigateur, de quoi te laisser connecté et, si tu as coupé la musique, ce choix.</p>
         </div>
       </div>
     </div>
@@ -645,6 +653,68 @@ a.bouton{text-decoration:none}
     <p id="pied-code" hidden>Le code de cette page est public&nbsp;: <a id="pied-code-lien" href="#" target="_blank" rel="noopener noreferrer">le lire sur GitHub</a>.</p>
   </div>
 </footer>
+
+<div class="musique" id="musique" hidden>
+  <button class="musique__bouton" id="bouton-musique" type="button">
+    <span class="musique__action" id="musique-action">Écouter la musique</span>
+    <span class="musique__titre">«&nbsp;Antispéciste&nbsp;», Res Turner</span>
+  </button>
+  <audio id="musique-audio" src="Res%20Turner%20Antispeciste.mp3" preload="none" loop></audio>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var boite = document.getElementById("musique");
+  var bouton = document.getElementById("bouton-musique");
+  var action = document.getElementById("musique-action");
+  var audio = document.getElementById("musique-audio");
+  if (!boite || !bouton || !audio || typeof audio.play !== "function") return;
+
+  // Le choix « couper » est gardé sur l'appareil, pour ne pas relancer la musique à chaque visite.
+  var CLE = "compteur-vegan-musique";
+  var coupee = false;
+  try { coupee = localStorage.getItem(CLE) === "coupee"; } catch (e) {}
+  function retenir(couper) {
+    try { if (couper) localStorage.setItem(CLE, "coupee"); else localStorage.removeItem(CLE); } catch (e) {}
+  }
+
+  var GESTES = ["pointerdown", "keydown", "touchend"];
+  function attendre(oui) {
+    GESTES.forEach(function (nom) {
+      if (oui) document.addEventListener(nom, auPremierGeste, true);
+      else document.removeEventListener(nom, auPremierGeste, true);
+    });
+  }
+  function maj() {
+    var joue = !audio.paused;
+    action.textContent = joue ? "Couper la musique" : "Écouter la musique";
+    boite.classList.toggle("musique--joue", joue);
+  }
+  function lancer() {
+    var essai = audio.play();
+    if (essai && typeof essai.catch === "function") essai.catch(maj);
+  }
+  // Les navigateurs refusent le son tant que la personne n'a pas touché la page :
+  // la musique part au premier clic, appui ou touche.
+  function auPremierGeste(e) {
+    if (bouton.contains(e.target)) return;
+    if (!coupee && audio.paused) lancer();
+  }
+
+  audio.volume = 0.6;
+  audio.addEventListener("play", function () { attendre(false); maj(); });
+  audio.addEventListener("pause", maj);
+  bouton.addEventListener("click", function () {
+    if (audio.paused) { coupee = false; retenir(false); lancer(); }
+    else { coupee = true; retenir(true); attendre(false); audio.pause(); }
+  });
+
+  boite.hidden = false;
+  maj();
+  if (!coupee) { attendre(true); lancer(); }
+})();
+</script>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
 <script>
