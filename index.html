@@ -1173,7 +1173,7 @@ a.bouton{text-decoration:none}
   /* ---------- État de la personne ---------- */
 
   function lireEngagement() {
-    return sb.from("pledges").select("created_at, prenom, nom, date_naissance, numero, code, vegan_depuis, departement, phrase, phrase_publique, phrase_validee").maybeSingle().then(function (r) {
+    return sb.from("pledges").select("created_at, prenom, nom, date_naissance, code, vegan_depuis, departement, phrase, phrase_publique, phrase_validee").maybeSingle().then(function (r) {
       if (r.error) throw r.error;
       engagement = r.data || null;
       return engagement;
