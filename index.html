@@ -269,6 +269,7 @@ a.bouton{text-decoration:none}
 @media (min-width:62rem){
   .affiche{--fit:calc((min(100vw,74rem) - 35rem) / .44)}
   .affiche__grille{grid-template-columns:minmax(0,1.25fr) minmax(21rem,25rem)}
+  .affiche__compte{align-self:start;position:sticky;top:1.5rem}
   .compte__nombre{font-size:max(5rem,min(19rem,calc(var(--fit) / var(--len,1))))}
   .fonctionnement__grille{grid-template-columns:repeat(2,minmax(0,1fr))}
   .bulletin{margin-bottom:.5rem}
@@ -391,6 +392,32 @@ a.bouton{text-decoration:none}
 @media (min-width:48rem){
   .agir__liste{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
+/* ---------- Version 16 ---------- */
+.depuis{border:0;margin:0 0 .75rem;padding:0;min-width:0}
+.depuis legend{padding:0;font-weight:650;margin-bottom:.375rem}
+.depuis .champs{margin-bottom:0}
+.abattus__grille{display:grid;grid-template-columns:minmax(0,1fr);gap:2.25rem}
+.abattus__monde{border-top:2px solid rgba(255,255,255,.55);padding-top:1.5rem}
+.abattus__monde p{margin:0}
+.abattus__petit{font-weight:650;font-size:1.25rem;line-height:1.35;max-width:24rem}
+.abattus__gros{font-family:var(--titre);font-weight:800;font-stretch:75%;font-size:clamp(3.25rem,1.6rem + 6vw,6.5rem);line-height:.92;letter-spacing:-.01em;color:var(--curcuma);font-variant-numeric:tabular-nums lining-nums;margin:.25rem 0 .375rem !important}
+.abattus__monde .source{margin-top:1rem !important}
+.chiffres-cles .chapo{margin-bottom:2.5rem}
+.cles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:0 3rem;border-top:2px solid var(--aubergine)}
+.cle{border-bottom:2px solid var(--aubergine);padding:1.5rem 0 1.75rem}
+.cle p{margin:0}
+.cle__nombre{font-family:var(--titre);font-weight:800;font-stretch:75%;font-size:clamp(2.75rem,1.9rem + 3.2vw,4.25rem);line-height:.92;letter-spacing:-.01em;color:var(--betterave);text-wrap:balance}
+.cle__texte{font-weight:600;font-size:1.125rem;line-height:1.4;margin-top:.75rem !important;max-width:24rem}
+.cle__source{font-size:.875rem;line-height:1.45;margin-top:.75rem !important;max-width:24rem}
+@media (min-width:48rem){
+  .cles{grid-template-columns:repeat(2,minmax(0,1fr));border-top:0}
+  .cle{border-top:2px solid var(--aubergine);border-bottom:0}
+}
+@media (min-width:62rem){
+  .abattus__grille{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:end;gap:3.5rem}
+  .abattus__monde{border-top:0;border-left:2px solid rgba(255,255,255,.55);padding:0 0 0 2.5rem}
+  .cles{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
 .musique{position:fixed;right:.75rem;bottom:.75rem;z-index:20}
 .musique__bouton{position:relative;display:grid;gap:.125rem;text-align:left;font:inherit;line-height:1.2;padding:.55rem .95rem .6rem 2.55rem;border:2px solid var(--papier);border-radius:0;background:var(--aubergine);color:var(--papier);cursor:pointer;box-shadow:.25rem .25rem 0 var(--betterave);--focus:var(--curcuma)}
 .musique__bouton:hover{background:var(--betterave)}
@@ -461,17 +488,18 @@ a.bouton{text-decoration:none}
               <label for="naissance">Date de naissance</label>
               <input id="naissance" name="naissance" type="date" autocomplete="bday" min="1900-01-01" required>
             </div>
+          <fieldset class="depuis">
+            <legend>Vegan depuis <span class="facultatif">(facultatif)</span></legend>
+            <div class="champs">
+              <div><label class="sr" for="mois">Mois</label><select id="mois" class="choix-mois"><option value="">Mois</option></select></div>
+              <div><label class="sr" for="depuis">Année</label><select id="depuis" class="choix-annee"><option value="">Année</option></select></div>
+            </div>
+          </fieldset>
           <details class="plus" id="plus">
             <summary>Aller plus loin <span class="facultatif">(facultatif)</span></summary>
-            <div class="champs">
-              <div>
-                <label for="depuis">Vegan depuis</label>
-                <input id="depuis" type="text" inputmode="numeric" maxlength="4" placeholder="2019" autocomplete="off">
-              </div>
-              <div>
-                <label for="pays">Pays</label>
-                <select id="pays" class="choix-pays" data-suffixe=""><option value="">Non précisé</option></select>
-              </div>
+            <div class="champ">
+              <label for="pays">Pays</label>
+              <select id="pays" class="choix-pays" data-suffixe=""><option value="">Non précisé</option></select>
             </div>
             <div class="champ" id="champ-dep">
               <label for="dep">Département</label>
@@ -525,17 +553,18 @@ a.bouton{text-decoration:none}
             <label for="naissance-2">Date de naissance</label>
             <input id="naissance-2" name="naissance" type="date" autocomplete="bday" min="1900-01-01" required>
           </div>
+          <fieldset class="depuis">
+            <legend>Vegan depuis <span class="facultatif">(facultatif)</span></legend>
+            <div class="champs">
+              <div><label class="sr" for="mois-2">Mois</label><select id="mois-2" class="choix-mois"><option value="">Mois</option></select></div>
+              <div><label class="sr" for="depuis-2">Année</label><select id="depuis-2" class="choix-annee"><option value="">Année</option></select></div>
+            </div>
+          </fieldset>
           <details class="plus" id="plus-2">
             <summary>Aller plus loin <span class="facultatif">(facultatif)</span></summary>
-            <div class="champs">
-              <div>
-                <label for="depuis-2">Vegan depuis</label>
-                <input id="depuis-2" type="text" inputmode="numeric" maxlength="4" placeholder="2019" autocomplete="off">
-              </div>
-              <div>
-                <label for="pays-2">Pays</label>
-                <select id="pays-2" class="choix-pays" data-suffixe="-2"><option value="">Non précisé</option></select>
-              </div>
+            <div class="champ">
+              <label for="pays-2">Pays</label>
+              <select id="pays-2" class="choix-pays" data-suffixe="-2"><option value="">Non précisé</option></select>
             </div>
             <div class="champ" id="champ-dep-2">
               <label for="dep-2">Département</label>
@@ -602,15 +631,16 @@ a.bouton{text-decoration:none}
           <form class="completer" id="completer" novalidate>
           <details class="plus" id="plus-3">
             <summary>Compléter ma fiche <span class="facultatif">(facultatif)</span></summary>
-            <div class="champs">
-              <div>
-                <label for="depuis-3">Vegan depuis</label>
-                <input id="depuis-3" type="text" inputmode="numeric" maxlength="4" placeholder="2019" autocomplete="off">
+            <fieldset class="depuis">
+              <legend>Vegan depuis <span class="facultatif">(facultatif)</span></legend>
+              <div class="champs">
+                <div><label class="sr" for="mois-3">Mois</label><select id="mois-3" class="choix-mois"><option value="">Mois</option></select></div>
+                <div><label class="sr" for="depuis-3">Année</label><select id="depuis-3" class="choix-annee"><option value="">Année</option></select></div>
               </div>
-              <div>
-                <label for="pays-3">Pays</label>
-                <select id="pays-3" class="choix-pays" data-suffixe="-3"><option value="">Non précisé</option></select>
-              </div>
+            </fieldset>
+            <div class="champ">
+              <label for="pays-3">Pays</label>
+              <select id="pays-3" class="choix-pays" data-suffixe="-3"><option value="">Non précisé</option></select>
             </div>
             <div class="champ" id="champ-dep-3">
               <label for="dep-3">Département</label>
@@ -658,11 +688,74 @@ a.bouton{text-decoration:none}
 
 <main>
   <section class="abattus" id="abattus" aria-label="Pendant ta visite">
-    <div class="cadre">
+    <div class="cadre abattus__grille">
+      <div>
       <p class="abattus__phrase">Depuis que tu es sur cette page, <span class="abattus__nombre" id="abattus-nombre">0</span> animaux terrestres ont été abattus en France.</p>
       <p class="source">Environ 35 par seconde&nbsp;: plus de 3&nbsp;millions par jour, d'après <a href="https://visuels.l214.com/brochures/2023/brochure-presentation-l214.pdf" target="_blank" rel="noopener noreferrer">L214<span class="sr"> (nouvel onglet)</span></a>. Sans compter les poissons.</p>
+      </div>
+      <div class="abattus__monde">
+        <p class="abattus__petit">Dans le monde, au même moment&nbsp;:</p>
+        <p class="abattus__gros" id="abattus-monde">0</p>
+        <p class="abattus__petit">animaux terrestres abattus pour leur viande.</p>
+        <p class="source">83&nbsp;milliards en 2022, environ 2&nbsp;600 par seconde, d'après la FAO (<a href="https://ourworldindata.org/data-insights/billions-of-chickens-ducks-and-pigs-are-slaughtered-for-meat-every-year" target="_blank" rel="noopener noreferrer">Our World in Data<span class="sr"> (nouvel onglet)</span></a>).</p>
+      </div>
     </div>
   </section>
+
+  <section class="bloc chiffres-cles" id="chiffres">
+    <div class="cadre">
+      <h2>Les chiffres, avec leurs sources</h2>
+      <p class="chapo">Ce que coûte ce qu'on mange, aux animaux et à la planète. Chaque chiffre renvoie à sa source.</p>
+      <ul class="cles">
+        <li class="cle">
+          <p class="cle__nombre">83&nbsp;milliards</p>
+          <p class="cle__texte">d'animaux terrestres abattus pour leur viande dans le monde en 2022, surtout des poulets, des canards et des cochons.</p>
+          <p class="cle__source">Source&nbsp;: <a href="https://ourworldindata.org/data-insights/billions-of-chickens-ducks-and-pigs-are-slaughtered-for-meat-every-year" target="_blank" rel="noopener noreferrer">Our World in Data, d'après la FAO</a></p>
+        </li>
+        <li class="cle">
+          <p class="cle__nombre">1&nbsp;100 à 2&nbsp;200&nbsp;milliards</p>
+          <p class="cle__texte">de poissons sauvages pêchés chaque année dans le monde, en moyenne de 2000 à 2019.</p>
+          <p class="cle__source">Source&nbsp;: <a href="https://www.cambridge.org/core/journals/animal-welfare/article/estimating-global-numbers-of-fishes-caught-from-the-wild-annually-from-2000-to-2019/83F1B933E8691F3A552636620E8C7A01" target="_blank" rel="noopener noreferrer">Mood et Brooke, Animal Welfare, 2024</a></p>
+        </li>
+        <li class="cle">
+          <p class="cle__nombre">74&nbsp;%</p>
+          <p class="cle__texte">des animaux d'élevage terrestres dans le monde vivent en élevage intensif, selon une estimation.</p>
+          <p class="cle__source">Source&nbsp;: <a href="https://ourworldindata.org/how-many-animals-are-factory-farmed" target="_blank" rel="noopener noreferrer">Our World in Data, 2023</a></p>
+        </li>
+        <li class="cle">
+          <p class="cle__nombre">800&nbsp;millions</p>
+          <p class="cle__texte">de poulets élevés et tués chaque année en France. 83&nbsp;% le sont en élevage intensif.</p>
+          <p class="cle__source">Source&nbsp;: <a href="https://visuels.l214.com/sites/800millions/depliant/depliant-le-poulet-on-peut-s-en-passer.pdf" target="_blank" rel="noopener noreferrer">L214, «&nbsp;Le poulet, on peut s'en passer&nbsp;»</a></p>
+        </li>
+        <li class="cle">
+          <p class="cle__nombre">35&nbsp;jours</p>
+          <p class="cle__texte">l'âge auquel un poulet de chair standard est abattu en France. Il pèse alors environ 1,8&nbsp;kg.</p>
+          <p class="cle__source">Source&nbsp;: <a href="https://agriculture.gouv.fr/telecharger/94024" target="_blank" rel="noopener noreferrer">ministère de l'Agriculture</a></p>
+        </li>
+        <li class="cle">
+          <p class="cle__nombre">12&nbsp;%</p>
+          <p class="cle__texte">des émissions de gaz à effet de serre d'origine humaine viennent de l'élevage.</p>
+          <p class="cle__source">Source&nbsp;: <a href="https://www.fao.org/newsroom/detail/new-fao-report-maps-pathways-towards-lower-livestock-emissions/" target="_blank" rel="noopener noreferrer">FAO, 2023</a></p>
+        </li>
+        <li class="cle">
+          <p class="cle__nombre">83&nbsp;%</p>
+          <p class="cle__texte">des terres agricoles servent à la viande et au lait, pour 18&nbsp;% des calories et 37&nbsp;% des protéines. Sans eux, il en faudrait 75&nbsp;% de moins pour nourrir le monde.</p>
+          <p class="cle__source">Source&nbsp;: <a href="https://www.leap.ox.ac.uk/article/reducing-foods-environmental-impacts" target="_blank" rel="noopener noreferrer">université d'Oxford, d'après Poore et Nemecek, Science, 2018</a></p>
+        </li>
+        <li class="cle">
+          <p class="cle__nombre">73&nbsp;%</p>
+          <p class="cle__texte">des antibiotiques vendus dans le monde servent aux animaux d'élevage, et non à soigner des humains.</p>
+          <p class="cle__source">Source&nbsp;: <a href="https://eu.boell.org/en/2021/09/07/antibiotics-useless-medicines" target="_blank" rel="noopener noreferrer">Fondation Heinrich Böll, Atlas de la viande, 2021</a></p>
+        </li>
+        <li class="cle">
+          <p class="cle__nombre">3&nbsp;fois moins</p>
+          <p class="cle__texte">d'impact sur l'environnement pour une alimentation vegan, comparée à celle des gros mangeurs de viande.</p>
+          <p class="cle__source">Source&nbsp;: <a href="https://futureoffood.ox.ac.uk/node/3460416" target="_blank" rel="noopener noreferrer">université d'Oxford, Scarborough et al., Nature Food, 2023</a></p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
 
   <section class="bloc ensemble" id="ensemble">
     <div class="cadre">
@@ -674,11 +767,19 @@ a.bouton{text-decoration:none}
           <dd>animaux terrestres épargnés chaque année, environ</dd>
         </div>
         <div class="chiffre">
+          <dt id="chiffre-epargnes">–</dt>
+          <dd id="chiffre-epargnes-texte">animaux épargnés au total, depuis que chacun est vegan</dd>
+        </div>
+        <div class="chiffre">
           <dt id="chiffre-annees">–</dt>
           <dd id="chiffre-annees-texte">années vegans cumulées</dd>
         </div>
+        <div class="chiffre">
+          <dt id="chiffre-defis">–</dt>
+          <dd id="chiffre-defis-texte">personnes font le défi 30&nbsp;jours en ce moment</dd>
+        </div>
       </dl>
-      <p class="source">Estimation&nbsp;: en France, plus de 3&nbsp;millions d'animaux terrestres sont abattus chaque jour (<a href="https://visuels.l214.com/brochures/2023/brochure-presentation-l214.pdf" target="_blank" rel="noopener noreferrer">L214</a>), pour environ 68&nbsp;millions d'habitants (<a href="https://www.insee.fr/fr/statistiques/serie/001641586" target="_blank" rel="noopener noreferrer">Insee</a>)&nbsp;: environ 16 animaux par personne et par an, sans compter les poissons. Les années ne comptent que les personnes qui ont donné la leur.</p>
+      <p class="source">Estimation&nbsp;: en France, plus de 3&nbsp;millions d'animaux terrestres sont abattus chaque jour (<a href="https://visuels.l214.com/brochures/2023/brochure-presentation-l214.pdf" target="_blank" rel="noopener noreferrer">L214</a>), pour environ 68&nbsp;millions d'habitants (<a href="https://www.insee.fr/fr/statistiques/serie/001641586" target="_blank" rel="noopener noreferrer">Insee</a>)&nbsp;: environ 16 animaux par personne et par an, sans compter les poissons. Le total épargné et les années ne comptent que les personnes qui ont dit depuis quand elles sont vegans, à partir du mois donné, ou du milieu de l'année.</p>
 
       <h3>Comment le compteur grandit</h3>
       <figure class="courbe" id="courbe" aria-describedby="courbe-texte"></figure>
@@ -965,7 +1066,7 @@ a.bouton{text-decoration:none}
           <h3>Ce que le site garde sur toi</h3>
           <p>Ton prénom, ta date de naissance, ton adresse e-mail, la date de ton entrée dans le compteur, et ton nom si tu le donnes. Ces informations vont dans une base privée, visible seulement par le responsable du site. Le compteur n'affiche qu'un total&nbsp;: aucun nom, aucune adresse.</p>
           <p>Elles servent à compter chaque personne une seule fois et à connaître l'âge des inscrits, publié seulement par tranche et à partir de 5 personnes. Elles ne sont ni publiées, ni partagées, ni revendues, et tu ne reçois aucun autre e-mail que les liens de connexion que tu demandes. Pas de publicité, pas de traceur publicitaire.</p>
-          <p>Si tu les remplis, le site garde aussi l'année où tu es devenu vegan, ton pays, ton département et ta phrase «&nbsp;Pourquoi je suis vegan&nbsp;». Ils ne servent qu'aux chiffres collectifs de la section «&nbsp;Ensemble&nbsp;»&nbsp;: un département ou un pays n'apparaît qu'à partir de 5 personnes. Ta phrase n'est publiée, avec ton prénom et ton âge, que si tu coches la case, et seulement après relecture.</p>
+          <p>Si tu les remplis, le site garde aussi le mois et l'année où tu es devenu vegan, ton pays, ton département et ta phrase «&nbsp;Pourquoi je suis vegan&nbsp;». Ils ne servent qu'aux chiffres collectifs de la section «&nbsp;Ensemble&nbsp;»&nbsp;: un département ou un pays n'apparaît qu'à partir de 5 personnes. Ta phrase n'est publiée, avec ton prénom et ton âge, que si tu coches la case, et seulement après relecture.</p>
           <p>Le site retient enfin ton lien personnel, et le lien personnel par lequel tu es arrivé s'il y en a un, pour dire à cette personne combien de gens elle a fait entrer. Elle voit un nombre, jamais ton nom. Ton prénom n'apparaît dans le classement des parrains que si tu coches la case dans ton bulletin, et tu peux la décocher quand tu veux.</p>
           <p>Pour le défi 30&nbsp;jours, le site garde ton prénom, ton adresse e-mail et la date de début du défi. Ils servent à te montrer où tu en es et à compter les personnes qui font le défi. Si tu entres ensuite dans le compteur, le site retient seulement que tu es venu par le défi.</p>
           <p>Trois personnes au plus sont comptées par connexion internet. Pour le vérifier, le site garde une empreinte brouillée de ton adresse IP, jamais l'adresse elle-même. L'inscription est ouverte à partir de 15&nbsp;ans.</p>
@@ -1118,6 +1219,7 @@ a.bouton{text-decoration:none}
   var CLE_PARRAIN = "compteur-vegan-parrain";
   var CLE_DEFI = "compteur-vegan-defi";
   var JOURS_DEFI = 30;
+  var MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
   var PAYS = [["FR","France"],["BE","Belgique"],["CH","Suisse"],["LU","Luxembourg"],["MC","Monaco"],["CA","Canada"],["XX","Un autre pays"]];
   var NOM_PAYS = {};
   PAYS.forEach(function (p) { NOM_PAYS[p[0]] = p[1]; });
@@ -1154,6 +1256,24 @@ a.bouton{text-decoration:none}
     });
     choix.addEventListener("change", function () { reglerDep(choix.getAttribute("data-suffixe") || ""); });
   });
+  // Les listes du mois et de l'année où l'on est devenu vegan
+  document.querySelectorAll(".choix-mois").forEach(function (choix) {
+    MOIS.forEach(function (m, i) {
+      var o = document.createElement("option");
+      o.value = String(i + 1); o.textContent = m.charAt(0).toUpperCase() + m.slice(1);
+      choix.appendChild(o);
+    });
+  });
+  document.querySelectorAll(".choix-annee").forEach(function (choix) {
+    for (var a = new Date().getFullYear(); a >= 1940; a--) {
+      var o = document.createElement("option");
+      o.value = String(a); o.textContent = String(a);
+      choix.appendChild(o);
+    }
+  });
+  function depuisEnMots(an, mois) {
+    return (mois >= 1 && mois <= 12 ? MOIS[mois - 1] + " " : "") + an;
+  }
   function reglerDep(suffixe) {
     var pays = $("pays" + suffixe).value;
     $("champ-dep" + suffixe).hidden = !!pays && pays !== "FR";
@@ -1265,10 +1385,12 @@ a.bouton{text-decoration:none}
   /* ---------- Pendant la visite : les animaux abattus en France ---------- */
   // Plus de 3 millions par jour (L214) : environ 35 par seconde. Le compte part de l'ouverture de la page.
   (function () {
-    var el = $("abattus-nombre"), debut = Date.now(), PAR_SECONDE = 3000000 / 86400, dernier = -1;
+    var el = $("abattus-nombre"), monde = $("abattus-monde"), debut = Date.now(), PAR_SECONDE = 3000000 / 86400, dernier = -1;
+    var MONDE_PAR_SECONDE = 83000000000 / 365 / 86400; // 83 milliards en 2022 (FAO, Our World in Data)
     function maj() {
-      var n = Math.floor((Date.now() - debut) / 1000 * PAR_SECONDE);
+      var s = (Date.now() - debut) / 1000, n = Math.floor(s * PAR_SECONDE);
       if (n !== dernier) { dernier = n; el.textContent = chiffres(n); }
+      monde.textContent = chiffres(Math.floor(s * MONDE_PAR_SECONDE));
     }
     maj();
     setInterval(maj, mouvementReduit ? 1000 : 120);
@@ -1320,6 +1442,13 @@ a.bouton{text-decoration:none}
     $("chiffre-annees-texte").textContent = avec > 0
       ? "années vegans cumulées, d'après " + chiffres(avec) + (avec === 1 ? " personne" : " personnes")
       : "années vegans cumulées" + INSECABLE + ": indique ton année dans ton bulletin pour lancer ce compte";
+    $("chiffre-epargnes").textContent = avec > 0 ? chiffres(d.epargnes || 0) : "–";
+    $("chiffre-epargnes-texte").textContent = avec > 0
+      ? "animaux épargnés au total, depuis que chacun est vegan"
+      : "animaux épargnés au total" + INSECABLE + ": dis depuis quand tu es vegan pour lancer ce compte";
+    var defis = typeof d.defis === "number" ? d.defis : 0;
+    $("chiffre-defis").textContent = chiffres(defis);
+    $("chiffre-defis-texte").textContent = (defis === 1 ? "personne fait" : "personnes font") + " le défi 30" + INSECABLE + "jours en ce moment";
     derniersDeps = d.departements && typeof d.departements === "object" ? d.departements : {};
     colorerCarte();
     ecrirePays(d.pays && typeof d.pays === "object" ? d.pays : {});
@@ -1520,7 +1649,7 @@ a.bouton{text-decoration:none}
     try { localStorage.removeItem(CLE_DEFI); } catch (e) {}
   }
   function lireEngagement() {
-    return sb.from("pledges").select("created_at, prenom, nom, date_naissance, code, vegan_depuis, departement, pays, phrase, phrase_publique, phrase_validee, classement_public").maybeSingle().then(function (r) {
+    return sb.from("pledges").select("created_at, prenom, nom, date_naissance, code, vegan_depuis, vegan_depuis_mois, departement, pays, phrase, phrase_publique, phrase_validee, classement_public").maybeSingle().then(function (r) {
       if (r.error) throw r.error;
       engagement = r.data || null;
       return engagement;
@@ -1559,18 +1688,28 @@ a.bouton{text-decoration:none}
   }
   // Les champs facultatifs : année, département, phrase (et l'accord pour la publier)
   function lirePlus(suffixe, naissance) {
-    var an = $("depuis" + suffixe).value.trim(), dep = $("dep" + suffixe).value, pays = $("pays" + suffixe).value;
+    var an = $("depuis" + suffixe).value.trim(), mois = +$("mois" + suffixe).value || null, dep = $("dep" + suffixe).value, pays = $("pays" + suffixe).value;
     var phrase = $("raison" + suffixe).value.split(String.fromCharCode(10)).join(" ").trim();
-    var v = { vegan_depuis: null, pays: pays && NOM_PAYS[pays] ? pays : null, departement: (!pays || pays === "FR") && dep && NOM_DEP[dep] ? dep : null, phrase: phrase || null, phrase_publique: !!phrase && $("publier" + suffixe).checked };
+    var v = { vegan_depuis: null, vegan_depuis_mois: null, pays: pays && NOM_PAYS[pays] ? pays : null, departement: (!pays || pays === "FR") && dep && NOM_DEP[dep] ? dep : null, phrase: phrase || null, phrase_publique: !!phrase && $("publier" + suffixe).checked };
     if (an) {
       var annee = +an, mini = naissance ? +naissance.slice(0, 4) : 1940;
       if (!/^[0-9]{4}$/.test(an) || annee > new Date().getFullYear() || annee < mini) return { erreur: "Vérifie l'année où tu es devenu vegan" + INSECABLE + ": 4 chiffres, entre ta naissance et aujourd'hui." };
       v.vegan_depuis = annee;
+      if (mois) {
+        var auj = new Date(), naiss = naissance ? naissance.slice(0, 7) : "";
+        var choisi = annee + "-" + (mois < 10 ? "0" : "") + mois;
+        if (annee === auj.getFullYear() && mois > auj.getMonth() + 1) return { erreur: "Le mois où tu es devenu vegan ne peut pas être dans le futur." };
+        if (naiss && choisi < naiss) return { erreur: "Vérifie depuis quand tu es vegan" + INSECABLE + ": c'est avant ta naissance." };
+        v.vegan_depuis_mois = mois;
+      }
+    } else if (mois) {
+      return { erreur: "Choisis aussi l'année où tu es devenu vegan." };
     }
     return { valeurs: v };
   }
   function remplirPlus(suffixe, f) {
     $("depuis" + suffixe).value = f.vegan_depuis ? String(f.vegan_depuis) : "";
+    $("mois" + suffixe).value = f.vegan_depuis && f.vegan_depuis_mois ? String(f.vegan_depuis_mois) : "";
     $("pays" + suffixe).value = f.pays && NOM_PAYS[f.pays] ? f.pays : "";
     reglerDep(suffixe);
     $("dep" + suffixe).value = f.departement && NOM_DEP[f.departement] ? f.departement : "";
@@ -1585,6 +1724,7 @@ a.bouton{text-decoration:none}
     return {
       prenom: meta.prenom, nom: typeof meta.nom === "string" ? meta.nom : "", naissance: meta.date_naissance,
       vegan_depuis: depuis >= 1940 && depuis <= new Date().getFullYear() ? depuis : null,
+      vegan_depuis_mois: depuis >= 1940 && +meta.vegan_depuis_mois >= 1 && +meta.vegan_depuis_mois <= 12 ? +meta.vegan_depuis_mois : null,
       departement: typeof meta.departement === "string" && NOM_DEP[meta.departement] ? meta.departement : null,
       pays: typeof meta.pays === "string" && NOM_PAYS[meta.pays] ? meta.pays : null,
       phrase: typeof meta.phrase === "string" && meta.phrase.trim() ? meta.phrase.trim().slice(0, 140) : null,
@@ -1598,7 +1738,7 @@ a.bouton{text-decoration:none}
     if (!$("prenom-2").value) $("prenom-2").value = fiche.prenom;
     if (!$("nom-2").value) $("nom-2").value = fiche.nom;
     if (!$("naissance-2").value) $("naissance-2").value = fiche.naissance;
-    if (!$("depuis-2").value && !$("dep-2").value && !$("pays-2").value && !$("raison-2").value) remplirPlus("-2", fiche);
+    if (!$("depuis-2").value && !$("mois-2").value && !$("dep-2").value && !$("pays-2").value && !$("raison-2").value) remplirPlus("-2", fiche);
   }
   function messageInscription(e) {
     var texte = (e && e.message) || "";
@@ -1683,14 +1823,16 @@ a.bouton{text-decoration:none}
     if (!an) return null;
     var annee = new Date().getFullYear(), AN_MS = 365.25 * 86400000, maintenant = Date.now();
     // Sans le mois, on compte à partir du milieu de l'année (ou de la moitié des jours passés cette année).
-    var duree = an < annee ? (maintenant - new Date(an, 6, 1).getTime()) / AN_MS : (maintenant - new Date(an, 0, 1).getTime()) / AN_MS / 2;
+    var mois = engagement.vegan_depuis_mois;
+    var duree = mois ? (maintenant - new Date(an, mois - 1, 1).getTime()) / AN_MS
+      : an < annee ? (maintenant - new Date(an, 6, 1).getTime()) / AN_MS : (maintenant - new Date(an, 0, 1).getTime()) / AN_MS / 2;
     return Math.max(1, Math.round(duree * ANIMAUX_PAR_AN));
   }
   function ecrireImpact() {
     var el = $("impact"), n = animauxEpargnes();
     el.textContent = n === null
       ? "Chaque année, tu épargnes environ " + ANIMAUX_PAR_AN + " animaux terrestres. Indique depuis quand tu es vegan dans ta fiche pour voir ton total."
-      : "Depuis " + engagement.vegan_depuis + ", tu as épargné environ " + chiffres(n) + (n === 1 ? " animal terrestre." : " animaux terrestres.");
+      : "Depuis " + depuisEnMots(engagement.vegan_depuis, engagement.vegan_depuis_mois) + ", tu as épargné environ " + chiffres(n) + (n === 1 ? " animal terrestre." : " animaux terrestres.");
     el.hidden = false;
   }
   function badgeDe(n) {
@@ -1804,7 +1946,7 @@ a.bouton{text-decoration:none}
 
   var toileCarte = $("carte-toile"), fichierCarte = null, cartePour = null;
   function cleCarte() {
-    return engagement ? [engagement.prenom, engagement.vegan_depuis || "", filleuls === null ? "" : filleuls].join("|") : "";
+    return engagement ? [engagement.prenom, engagement.vegan_depuis || "", engagement.vegan_depuis_mois || "", filleuls === null ? "" : filleuls].join("|") : "";
   }
   function dessinerCarte() {
     var c = toileCarte.getContext("2d"), L = 1080, marge = 84;
@@ -1830,7 +1972,7 @@ a.bouton{text-decoration:none}
     c.fillStyle = aubergine; c.fillText(prenom, marge, base);
 
     var an = engagement && engagement.vegan_depuis;
-    var ligne = an ? "vegan depuis " + an + "." : "est vegan.";
+    var ligne = an ? "vegan depuis " + depuisEnMots(an, engagement.vegan_depuis_mois) + "." : "est vegan.";
     var corps = ajuster(ligne, 130, L - 2 * marge, 800, true);
     c.fillText(ligne, marge, base + 40 + corps);
     var n = animauxEpargnes();
@@ -1878,7 +2020,7 @@ a.bouton{text-decoration:none}
       : Promise.resolve();
     return polices.then(function () {
       dessinerCarte();
-      toileCarte.setAttribute("aria-label", "Ta carte vegan" + INSECABLE + ": " + (engagement.prenom || "") + ", " + (engagement.vegan_depuis ? "vegan depuis " + engagement.vegan_depuis : "vegan") + ".");
+      toileCarte.setAttribute("aria-label", "Ta carte vegan" + INSECABLE + ": " + (engagement.prenom || "") + ", " + (engagement.vegan_depuis ? "vegan depuis " + depuisEnMots(engagement.vegan_depuis, engagement.vegan_depuis_mois) : "vegan") + ".");
       return new Promise(function (fini) {
         toileCarte.toBlob(function (b) {
           if (!b) { fini(null); return; }
@@ -1925,7 +2067,7 @@ a.bouton{text-decoration:none}
   function seCompter(fiche) {
     return sb.rpc("se_compter", {
       p_prenom: fiche.prenom, p_nom: fiche.nom, p_date_naissance: fiche.naissance,
-      p_parrain: parrainGarde(), p_vegan_depuis: fiche.vegan_depuis || null, p_departement: fiche.departement || null,
+      p_parrain: parrainGarde(), p_vegan_depuis: fiche.vegan_depuis || null, p_vegan_depuis_mois: fiche.vegan_depuis_mois || null, p_departement: fiche.departement || null,
       p_phrase: fiche.phrase || null, p_phrase_publique: !!fiche.phrase_publique, p_pays: fiche.pays || null
     }).then(function (r) {
       if (r.error) throw r.error;
@@ -2100,6 +2242,7 @@ a.bouton{text-decoration:none}
       if (lu.erreur) { erreur("formulaire-erreur", lu.erreur); return; }
       donnees = { prenom: lu.fiche.prenom, nom: lu.fiche.nom, date_naissance: lu.fiche.naissance, accord_le: new Date().toISOString() };
       if (lu.fiche.vegan_depuis) donnees.vegan_depuis = lu.fiche.vegan_depuis;
+      if (lu.fiche.vegan_depuis_mois) donnees.vegan_depuis_mois = lu.fiche.vegan_depuis_mois;
       if (lu.fiche.departement) donnees.departement = lu.fiche.departement;
       if (lu.fiche.pays) donnees.pays = lu.fiche.pays;
       if (lu.fiche.phrase) { donnees.phrase = lu.fiche.phrase; donnees.phrase_publique = lu.fiche.phrase_publique; }
@@ -2175,7 +2318,7 @@ a.bouton{text-decoration:none}
     occupe(bouton, true, "Un instant…");
     sb.rpc("se_compter", {
       p_prenom: fiche.prenom, p_nom: fiche.nom, p_date_naissance: fiche.naissance,
-      p_vegan_depuis: fiche.vegan_depuis, p_departement: fiche.departement,
+      p_vegan_depuis: fiche.vegan_depuis, p_vegan_depuis_mois: fiche.vegan_depuis_mois, p_departement: fiche.departement,
       p_phrase: fiche.phrase, p_phrase_publique: fiche.phrase_publique, p_pays: fiche.pays
     }).then(function (r) {
       if (r.error) throw r.error;
