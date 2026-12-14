@@ -286,8 +286,6 @@ a.bouton{text-decoration:none}
 .bulletin textarea{resize:vertical;min-height:4.75rem;line-height:1.4}
 .plus .accord{margin-top:.625rem !important}
 .plus .aide{margin:.375rem 0 .875rem !important}
-.numero{font-family:var(--titre);font-weight:800;font-stretch:75%;font-size:1.625rem;line-height:1;margin:0 0 .875rem !important}
-.numero strong{font-size:3rem;color:var(--betterave);letter-spacing:-.01em}
 .parrain,.completer{margin-top:1.375rem;padding-top:1.125rem;border-top:2px solid var(--aubergine)}
 .parrain h3{font-family:var(--titre);font-weight:800;font-stretch:75%;font-size:1.625rem;line-height:1;margin:0 0 .75rem}
 .parrain__lien{font-weight:650;overflow-wrap:anywhere;background:#fff;border:2px solid var(--aubergine);padding:.55rem .75rem;margin:.5rem 0 0 !important}
@@ -305,7 +303,7 @@ a.bouton{text-decoration:none}
 .chiffre dd{margin:.5rem 0 0;font-size:1.25rem;line-height:1.35;font-weight:600;max-width:22rem}
 .ensemble .source{max-width:44rem;margin-top:1.5rem;opacity:.9}
 .ensemble a{color:inherit}
-.carte{max-width:42rem;margin:0}
+.carte{max-width:42rem;margin:0;aspect-ratio:578/544}
 .carte svg{display:block;width:100%;height:auto}
 .dep{fill:var(--papier);stroke:var(--aubergine);stroke-width:.45}
 .dep[data-n="1"]{fill:#A9E9C4}
@@ -335,6 +333,63 @@ a.bouton{text-decoration:none}
 @media (min-width:48rem){
   .chiffres{grid-template-columns:repeat(2,minmax(0,1fr))}
   .phrases{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* ---------- Version 15 ---------- */
+.abattus{background:var(--betterave);color:#fff;padding-block:clamp(2.25rem,6vw,3.75rem);--focus:var(--curcuma)}
+.abattus__phrase{font-family:var(--titre);font-weight:800;font-stretch:75%;font-size:clamp(1.875rem,1.1rem + 3.4vw,3.5rem);line-height:1.02;letter-spacing:-.01em;margin:0;max-width:22ch;text-wrap:balance}
+.abattus__nombre{display:inline-block;min-width:2.5ch;padding:0 .12em;background:var(--curcuma);color:var(--aubergine);font-variant-numeric:tabular-nums lining-nums;text-align:center}
+.abattus .source{margin-top:1.125rem;max-width:44rem}
+.abattus a{color:inherit}
+.courbe{margin:0;max-width:46rem}
+.courbe svg{display:block;width:100%;height:auto;overflow:visible}
+.courbe__ligne{fill:none;stroke:var(--chloro);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round}
+.courbe__aire{fill:var(--chloro);opacity:.2}
+.courbe__axe{stroke:var(--papier);stroke-opacity:.35;stroke-width:1}
+.courbe__point{fill:var(--curcuma)}
+.courbe__etiq{font-family:var(--texte);font-size:14px;font-weight:600;fill:var(--papier)}
+.ages{list-style:none;margin:0;padding:0;display:grid;gap:.625rem;max-width:36rem}
+.ages li{display:grid;grid-template-columns:8rem minmax(0,1fr) 6rem;gap:.75rem;align-items:center}
+.ages__barre{height:1rem;background:rgba(238,243,226,.14)}
+.ages__barre span{display:block;height:100%;background:var(--curcuma)}
+.ages__n{text-align:right;font-weight:650;font-variant-numeric:tabular-nums}
+.ages__n--peu{font-weight:450;opacity:.8}
+.sous-titre{font-weight:750;font-size:1.25rem;margin:2.25rem 0 0}
+.classement{list-style:none;counter-reset:rang;margin:0;padding:0;display:grid;gap:.375rem;max-width:30rem}
+.classement li{counter-increment:rang;display:flex;gap:1rem;align-items:baseline;border-bottom:1px solid rgba(238,243,226,.35);padding-bottom:.375rem}
+.classement li::before{content:counter(rang);font-family:var(--titre);font-weight:800;font-stretch:75%;font-size:1.5rem;line-height:1;color:var(--curcuma);min-width:1.5rem}
+.classement li span{flex:1}
+.impact{font-weight:650;border-left:.375rem solid var(--chloro);padding-left:.75rem}
+.parrain__badge{font-weight:600}
+.badge{display:inline-block;background:var(--curcuma);border:2px solid var(--aubergine);font-weight:800;padding:0 .5rem;margin-right:.375rem}
+.carte-vegan__apercu{display:block;width:100%;max-width:17rem;height:auto;aspect-ratio:1;border:2px solid var(--aubergine);box-shadow:.375rem .375rem 0 var(--aubergine);margin:.25rem 0 .5rem}
+.carte-vegan .bouton{margin-top:.75rem}
+.jour{font-family:var(--titre);font-weight:800;font-stretch:75%;font-size:1.625rem;line-height:1;margin:0 0 .75rem !important}
+.jour strong{font-size:3.25rem;color:var(--betterave);letter-spacing:-.01em}
+.defi-barre{margin:0 0 .875rem}
+.pourquoi__objections{max-width:24rem;margin-top:2.5rem}
+.commencer__doute{font-weight:600;margin:1.75rem 0 0;max-width:38rem}
+.commencer__doute a{font-weight:750}
+.defi{margin-top:3.25rem}
+.defi h3{font-family:var(--titre);font-weight:800;font-stretch:75%;font-size:2.375rem;line-height:1;margin:0 0 .75rem;padding-right:4.5rem}
+.defi .bouton{max-width:none}
+.defi__chiffres{font-weight:650}
+.bloc--filet{padding-top:0}
+.bloc--filet > .cadre{position:relative;padding-top:clamp(3.5rem,9vw,7rem)}
+.bloc--filet > .cadre::before{content:"";position:absolute;top:0;left:clamp(1.25rem,4vw,3rem);right:clamp(1.25rem,4vw,3rem);border-top:2px solid var(--aubergine)}
+.agir .chapo{margin-bottom:1.75rem}
+.agir__choix{max-width:24rem}
+.agir__choix label{display:block;font-weight:650;margin-bottom:.375rem}
+.agir select{display:block;width:100%;font:inherit;font-weight:500;padding:.75rem .9rem;border:2px solid var(--aubergine);border-radius:0;background:#fff;color:var(--aubergine)}
+.agir__liste{list-style:none;margin:2.25rem 0 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:1.5rem}
+.agir__liste li{border:2px solid var(--aubergine);background:#fff;padding:1.125rem 1.25rem 1.25rem;box-shadow:.375rem .375rem 0 var(--aubergine)}
+.agir__liste h3{font-size:1.25rem;line-height:1.25;font-weight:750;margin:0 0 .375rem}
+.agir__liste p{margin:0 0 .75rem}
+.agir__liste a,.agir__local a{font-weight:700}
+.agir__local{margin-top:2.25rem;max-width:40rem}
+.agir__local h3{font-size:1.25rem;line-height:1.25;font-weight:750;margin:0 0 .5rem}
+.agir__local ul{margin:0 0 .5rem;padding-left:1.25rem}
+@media (min-width:48rem){
+  .agir__liste{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 .musique{position:fixed;right:.75rem;bottom:.75rem;z-index:20}
 .musique__bouton{position:relative;display:grid;gap:.125rem;text-align:left;font:inherit;line-height:1.2;padding:.55rem .95rem .6rem 2.55rem;border:2px solid var(--papier);border-radius:0;background:var(--aubergine);color:var(--papier);cursor:pointer;box-shadow:.25rem .25rem 0 var(--betterave);--focus:var(--curcuma)}
@@ -414,11 +469,15 @@ a.bouton{text-decoration:none}
                 <input id="depuis" type="text" inputmode="numeric" maxlength="4" placeholder="2019" autocomplete="off">
               </div>
               <div>
-                <label for="dep">Département</label>
-                <select id="dep" class="choix-dep"><option value="">Aucun</option></select>
+                <label for="pays">Pays</label>
+                <select id="pays" class="choix-pays" data-suffixe=""><option value="">Non précisé</option></select>
               </div>
             </div>
-            <p class="aide">Sur la carte, un département n’apparaît qu’à partir de 5 personnes.</p>
+            <div class="champ" id="champ-dep">
+              <label for="dep">Département</label>
+              <select id="dep" class="choix-dep"><option value="">Aucun</option></select>
+            </div>
+            <p class="aide">Sur la carte et dans la liste des pays, rien n’apparaît avant 5 personnes.</p>
             <label for="raison">Pourquoi je suis vegan, en une phrase</label>
             <textarea id="raison" maxlength="140" rows="2"></textarea>
             <label class="accord"><input id="publier" type="checkbox"><span>J'accepte que cette phrase soit publiée sur le site avec mon prénom et mon âge, après relecture.</span></label>
@@ -474,11 +533,15 @@ a.bouton{text-decoration:none}
                 <input id="depuis-2" type="text" inputmode="numeric" maxlength="4" placeholder="2019" autocomplete="off">
               </div>
               <div>
-                <label for="dep-2">Département</label>
-                <select id="dep-2" class="choix-dep"><option value="">Aucun</option></select>
+                <label for="pays-2">Pays</label>
+                <select id="pays-2" class="choix-pays" data-suffixe="-2"><option value="">Non précisé</option></select>
               </div>
             </div>
-            <p class="aide">Sur la carte, un département n’apparaît qu’à partir de 5 personnes.</p>
+            <div class="champ" id="champ-dep-2">
+              <label for="dep-2">Département</label>
+              <select id="dep-2" class="choix-dep"><option value="">Aucun</option></select>
+            </div>
+            <p class="aide">Sur la carte et dans la liste des pays, rien n’apparaît avant 5 personnes.</p>
             <label for="raison-2">Pourquoi je suis vegan, en une phrase</label>
             <textarea id="raison-2" maxlength="140" rows="2"></textarea>
             <label class="accord"><input id="publier-2" type="checkbox"><span>J'accepte que cette phrase soit publiée sur le site avec mon prénom et mon âge, après relecture.</span></label>
@@ -487,21 +550,54 @@ a.bouton{text-decoration:none}
           <p class="erreur" id="verifie-erreur" role="alert" hidden></p>
           <button class="bouton" id="bouton-compter" type="submit">Je suis vegan, compte-moi</button>
           <ul class="actions">
+            <li id="ligne-retour-defi" hidden><button class="lien" id="bouton-retour-defi" type="button">Revenir à mon défi</button></li>
             <li><button class="lien" id="bouton-deconnexion-1" type="button">Me déconnecter</button></li>
           </ul>
         </form>
 
+        <div id="etat-defi" hidden>
+          <h2 id="defi-titre">Ton défi 30&nbsp;jours</h2>
+          <p class="jour" id="defi-jour-ligne">Jour&nbsp;<strong id="defi-jour">1</strong> sur 30</p>
+          <div class="palier__barre defi-barre" aria-hidden="true"><span class="palier__plein" id="defi-plein"></span></div>
+          <p id="defi-texte"></p>
+          <button class="bouton" id="bouton-defi-vegan" type="button">Je suis vegan, compte-moi</button>
+          <div class="suite">
+            <h3>Pendant le défi</h3>
+            <ul>
+              <li><a href="https://vegan-pratique.fr/veggie-challenge/" target="_blank" rel="noopener noreferrer">Le Veggie Challenge de L214</a>&nbsp;: un e-mail par jour, des recettes.</li>
+              <li><a href="https://vegan-pratique.fr/" target="_blank" rel="noopener noreferrer">Les recettes de Vegan Pratique</a>, pour chaque repas.</li>
+              <li><a href="objections.html">Les objections courantes</a>, et ce qu'on y répond.</li>
+              <li>Pense à la vitamine B12, à prendre en complément.</li>
+            </ul>
+          </div>
+          <ul class="actions">
+            <li><button class="lien" id="bouton-defi-arreter" type="button">Arrêter le défi</button></li>
+            <li><button class="lien" id="bouton-deconnexion-3" type="button">Me déconnecter</button></li>
+          </ul>
+          <p class="erreur" id="defi-erreur" role="alert" hidden></p>
+        </div>
+
         <div id="etat-compte" hidden>
           <h2>Tu es dans le compteur</h2>
-          <p class="numero" id="compte-numero" hidden>Vegan n°&nbsp;<strong id="numero"></strong></p>
           <p>Depuis le <span id="compte-date"></span>, avec <strong class="mon-email"></strong>. Merci d'être là<span id="compte-prenom"></span>.</p>
+          <p class="impact" id="impact" hidden></p>
           <button class="bouton" id="bouton-partager" type="button">Partager sur Instagram</button>
+          <details class="plus carte-vegan" id="carte-vegan">
+            <summary>Ma carte vegan, à partager</summary>
+            <canvas class="carte-vegan__apercu" id="carte-toile" width="1080" height="1080" role="img" aria-label="Ta carte vegan"></canvas>
+            <button class="bouton" id="bouton-carte" type="button">Partager ma carte</button>
+            <button class="bouton bouton--discret" id="bouton-carte-image" type="button">Télécharger ma carte</button>
+            <p class="partage__statut" id="carte-statut" role="status"></p>
+          </details>
           <div class="parrain" id="parrain" hidden>
             <h3>Ton lien personnel</h3>
             <p>Envoie-le à tes proches&nbsp;: chaque personne qui entre dans le compteur par ce lien compte pour toi.</p>
             <p class="parrain__lien" id="parrain-lien"></p>
             <button class="bouton bouton--discret" id="bouton-copier-parrain" type="button">Copier mon lien</button>
             <p class="parrain__filleuls" id="parrain-filleuls" role="status"></p>
+            <p class="parrain__badge" id="parrain-badge" hidden></p>
+            <label class="accord"><input id="classement-oui" type="checkbox"><span>Afficher mon prénom dans le classement des parrains, avec le nombre de personnes venues par mon lien.</span></label>
+            <p class="partage__statut" id="classement-statut" role="status"></p>
           </div>
           <form class="completer" id="completer" novalidate>
           <details class="plus" id="plus-3">
@@ -512,11 +608,15 @@ a.bouton{text-decoration:none}
                 <input id="depuis-3" type="text" inputmode="numeric" maxlength="4" placeholder="2019" autocomplete="off">
               </div>
               <div>
-                <label for="dep-3">Département</label>
-                <select id="dep-3" class="choix-dep"><option value="">Aucun</option></select>
+                <label for="pays-3">Pays</label>
+                <select id="pays-3" class="choix-pays" data-suffixe="-3"><option value="">Non précisé</option></select>
               </div>
             </div>
-            <p class="aide">Sur la carte, un département n’apparaît qu’à partir de 5 personnes.</p>
+            <div class="champ" id="champ-dep-3">
+              <label for="dep-3">Département</label>
+              <select id="dep-3" class="choix-dep"><option value="">Aucun</option></select>
+            </div>
+            <p class="aide">Sur la carte et dans la liste des pays, rien n’apparaît avant 5 personnes.</p>
             <label for="raison-3">Pourquoi je suis vegan, en une phrase</label>
             <textarea id="raison-3" maxlength="140" rows="2"></textarea>
             <label class="accord"><input id="publier-3" type="checkbox"><span>J'accepte que cette phrase soit publiée sur le site avec mon prénom et mon âge, après relecture.</span></label>
@@ -532,7 +632,8 @@ a.bouton{text-decoration:none}
               <li><a href="#partager">Envoie le lien à un proche</a>, par message.</li>
               <li><a href="#depliant">Fais passer le dépliant</a>, à lire ou à imprimer.</li>
               <li><a href="https://vegan-pratique.fr/veggie-challenge" target="_blank" rel="noopener noreferrer">Propose le Veggie Challenge</a> à un proche&nbsp;: 21&nbsp;jours, gratuit.</li>
-              <li><a href="https://jointhecube.com" target="_blank" rel="noopener noreferrer">Rejoins un Cube of Truth</a> près de chez toi.</li>
+              <li><a href="#defi">Propose le défi 30&nbsp;jours</a> à un proche qui hésite.</li>
+              <li><a href="#agir">Agis près de chez toi</a>, avec L214 ou dans un Cube of Truth.</li>
               <li><a href="https://cubeoftruth.com/av" target="_blank" rel="noopener noreferrer">Regarde ou montre <cite>Dominion</cite></a>, le documentaire sur l'élevage.</li>
             </ul>
           </div>
@@ -556,6 +657,13 @@ a.bouton{text-decoration:none}
 </header>
 
 <main>
+  <section class="abattus" id="abattus" aria-label="Pendant ta visite">
+    <div class="cadre">
+      <p class="abattus__phrase">Depuis que tu es sur cette page, <span class="abattus__nombre" id="abattus-nombre">0</span> animaux terrestres ont été abattus en France.</p>
+      <p class="source">Environ 35 par seconde&nbsp;: plus de 3&nbsp;millions par jour, d'après <a href="https://visuels.l214.com/brochures/2023/brochure-presentation-l214.pdf" target="_blank" rel="noopener noreferrer">L214<span class="sr"> (nouvel onglet)</span></a>. Sans compter les poissons.</p>
+    </div>
+  </section>
+
   <section class="bloc ensemble" id="ensemble">
     <div class="cadre">
       <h2>Ce que le compteur dit de nous</h2>
@@ -572,10 +680,25 @@ a.bouton{text-decoration:none}
       </dl>
       <p class="source">Estimation&nbsp;: en France, plus de 3&nbsp;millions d'animaux terrestres sont abattus chaque jour (<a href="https://visuels.l214.com/brochures/2023/brochure-presentation-l214.pdf" target="_blank" rel="noopener noreferrer">L214</a>), pour environ 68&nbsp;millions d'habitants (<a href="https://www.insee.fr/fr/statistiques/serie/001641586" target="_blank" rel="noopener noreferrer">Insee</a>)&nbsp;: environ 16 animaux par personne et par an, sans compter les poissons. Les années ne comptent que les personnes qui ont donné la leur.</p>
 
+      <h3>Comment le compteur grandit</h3>
+      <figure class="courbe" id="courbe" aria-describedby="courbe-texte"></figure>
+      <p class="aide" id="courbe-texte">Le total à la fin de chaque semaine, depuis la première inscription.</p>
+
+      <h3>L'âge des personnes comptées</h3>
+      <ul class="ages" id="ages" hidden></ul>
+      <p class="aide" id="ages-texte">Une tranche d'âge s'affiche dès qu'elle compte 5 personnes.</p>
+
       <h3>Où sont les vegans comptés</h3>
       <figure class="carte" id="carte" aria-describedby="carte-texte"></figure>
       <p class="aide" id="carte-texte">Un département se colore dès que 5 personnes y sont comptées.</p>
       <ol class="carte__liste" id="carte-liste" hidden></ol>
+      <p class="sous-titre">Par pays</p>
+      <ol class="carte__liste" id="pays-liste" hidden></ol>
+      <p class="aide" id="pays-texte">Un pays s'affiche dès que 5 personnes y sont comptées.</p>
+
+      <h3>Les meilleurs parrains</h3>
+      <ol class="classement" id="classement" hidden></ol>
+      <p class="aide" id="classement-texte">Personne n'apparaît encore ici. Une fois dans le compteur, envoie ton lien personnel et coche la case du classement dans ton bulletin.</p>
 
       <h3>Pourquoi nous sommes vegans</h3>
       <div class="principe">
@@ -627,6 +750,7 @@ a.bouton{text-decoration:none}
           </dd>
         </div>
       </dl>
+      <a class="bouton pourquoi__objections" href="objections.html">Les objections courantes, et nos réponses</a>
     </div>
   </section>
 
@@ -674,12 +798,70 @@ a.bouton{text-decoration:none}
           </dd>
         </div>
       </dl>
+      <p class="commencer__doute">Un doute, une question&nbsp;? <a href="objections.html">Les objections courantes, et nos réponses</a>.</p>
+      <div class="bulletin defi" id="defi">
+        <h3>Le défi 30&nbsp;jours</h3>
+        <p>Trente jours vegan, pour voir. Le site compte les jours avec toi et, à la fin, te pose une seule question&nbsp;: alors, tu es vegan&nbsp;?</p>
+        <p class="defi__chiffres" id="defi-chiffres" hidden></p>
+        <form id="defi-formulaire" novalidate>
+          <label for="defi-prenom">Prénom</label>
+          <input id="defi-prenom" type="text" autocomplete="given-name" maxlength="60" required>
+          <div id="defi-champ-email">
+            <label for="defi-email" style="margin-top:.75rem">Adresse e-mail</label>
+            <input id="defi-email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="prenom@exemple.fr" required>
+          </div>
+          <label class="accord"><input id="defi-accord" type="checkbox" required><span>J'ai au moins 15&nbsp;ans, et j'accepte que mon prénom, mon adresse e-mail et la date de début du défi soient gardés dans une base privée, comme expliqué dans <a href="#fonctionnement">Tes données</a>.</span></label>
+          <p class="erreur" id="defi-form-erreur" role="alert" hidden></p>
+          <div class="robot" id="robot-defi"></div>
+          <button class="bouton" id="bouton-defi" type="submit">Je commence le défi</button>
+          <p class="aide" id="defi-aide">Tu reçois un lien par e-mail. Un clic dessus et ton défi commence. Tu ne seras pas compté comme vegan.</p>
+        </form>
+        <div id="defi-envoye" hidden>
+          <p>Un lien est parti vers <strong id="defi-envoye-email"></strong>. Clique dessus pour commencer ton défi.</p>
+          <p class="aide">Rien reçu au bout de deux minutes&nbsp;? Regarde dans les indésirables.</p>
+          <ul class="actions"><li><button class="lien" id="bouton-defi-autre" type="button">Utiliser une autre adresse</button></li></ul>
+        </div>
+        <p id="defi-connecte" hidden></p>
+      </div>
       <p class="commencer__retour">Et le jour où tu y es, reviens te compter.</p>
       <a class="bouton" href="#compteur">Revenir au compteur</a>
     </div>
   </section>
 
-  <section class="bloc depliant" id="depliant">
+  <section class="bloc agir" id="agir">
+    <div class="cadre">
+      <h2>Agir près de chez toi</h2>
+      <p class="chapo">Trois réseaux pour passer à l'action, et les groupes de ton département que le site connaît.</p>
+      <div class="agir__choix">
+        <label for="agir-dep">Ton département</label>
+        <select id="agir-dep" class="choix-dep"><option value="">Choisis</option></select>
+      </div>
+      <ul class="agir__liste">
+        <li>
+          <h3>Les équipes de L214</h3>
+          <p>Plus de 40 équipes de bénévoles en France&nbsp;: stands, tractages, actions de rue.</p>
+          <a href="https://www.l214.com/agir-localement-pour-les-animaux/" target="_blank" rel="noopener noreferrer">Trouver l'équipe la plus proche<span class="sr"> (nouvel onglet)</span></a>
+        </li>
+        <li>
+          <h3>Anonymous for the Voiceless</h3>
+          <p>La carte des groupes locaux, en France et dans le monde. Chacun organise ses Cubes of Truth.</p>
+          <a href="https://anonymousforthevoiceless.org/join" target="_blank" rel="noopener noreferrer">Ouvrir la carte des groupes<span class="sr"> (nouvel onglet)</span></a>
+        </li>
+        <li>
+          <h3>Les prochains Cubes of Truth</h3>
+          <p>Les dates et les lieux des prochains Cubes, ville par ville.</p>
+          <a href="https://jointhecube.com" target="_blank" rel="noopener noreferrer">Voir les prochains Cubes<span class="sr"> (nouvel onglet)</span></a>
+        </li>
+      </ul>
+      <div class="agir__local" id="agir-local" aria-live="polite" hidden>
+        <h3 id="agir-local-titre"></h3>
+        <ul id="agir-groupes" hidden></ul>
+        <p id="agir-local-texte"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloc bloc--filet depliant" id="depliant">
     <div class="cadre">
       <h2>À imprimer et à faire passer</h2>
       <p class="chapo">Un dépliant, une affiche et une étiquette. Lis-les ici, télécharge-les, fais-les passer.</p>
@@ -710,7 +892,7 @@ a.bouton{text-decoration:none}
       <div class="piece" id="flowchart">
         <h3>Le flowchart d'Anonymous for the Voiceless</h3>
         <div class="etiquette__grille">
-          <a class="etiquette__feuille etiquette__feuille--blanche" href="2026-11-16%20Non-Vegans.png" target="_blank" rel="noopener"><img src="2026-11-16%20Non-Vegans.png" width="4066" height="5750" loading="lazy" decoding="async" alt="Affiche «&nbsp;Flowchart destiné aux non-vegan, version courte&nbsp;»&nbsp;: treize questions numérotées, de «&nbsp;Qu'est-ce que ça vous fait que les humains exploitent les autres animaux&nbsp;?&nbsp;» à «&nbsp;Alors, vegan dès maintenant&nbsp;?&nbsp;», avec la définition du véganisme et les suites à proposer. Logo d'Anonymous for the Voiceless."><span class="sr"> (agrandir, nouvel onglet)</span></a>
+          <a class="etiquette__feuille etiquette__feuille--blanche" href="2026-11-16%20Non-Vegans.png" target="_blank" rel="noopener"><img src="flowchart-apercu.jpg" width="1000" height="1414" loading="lazy" decoding="async" alt="Affiche «&nbsp;Flowchart destiné aux non-vegan, version courte&nbsp;»&nbsp;: treize questions numérotées, de «&nbsp;Qu'est-ce que ça vous fait que les humains exploitent les autres animaux&nbsp;?&nbsp;» à «&nbsp;Alors, vegan dès maintenant&nbsp;?&nbsp;», avec la définition du véganisme et les suites à proposer. Logo d'Anonymous for the Voiceless."><span class="sr"> (agrandir, nouvel onglet)</span></a>
           <div>
             <p class="chapo">Les treize questions qu'utilisent les bénévoles d'Anonymous for the Voiceless pour parler avec une personne pas encore vegan, devant un Cube of Truth ou ailleurs.</p>
             <a class="bouton" href="2026-11-16%20Non-Vegans.png" download="flowchart-anonymous-for-the-voiceless.png">Télécharger l'affiche (PNG)</a>
@@ -721,7 +903,7 @@ a.bouton{text-decoration:none}
       <div class="etiquette" id="etiquette">
         <h3>L'étiquette à poser sur les barquettes de viande</h3>
         <div class="etiquette__grille">
-          <a class="etiquette__feuille" href="etiquette-souffrance-animale.png" target="_blank" rel="noopener"><img src="etiquette-souffrance-animale.png" width="2400" height="3200" loading="lazy" decoding="async" alt="Étiquette vert fluo. En haut, un cadre de visée. En bas, en lettres noires&nbsp;: «&nbsp;Produit nécessitant la souffrance d'un animal&nbsp;»."><span class="sr"> (agrandir, nouvel onglet)</span></a>
+          <a class="etiquette__feuille" href="etiquette-souffrance-animale.png" target="_blank" rel="noopener"><img src="etiquette-apercu.png" width="600" height="800" loading="lazy" decoding="async" alt="Étiquette vert fluo. En haut, un cadre de visée. En bas, en lettres noires&nbsp;: «&nbsp;Produit nécessitant la souffrance d'un animal&nbsp;»."><span class="sr"> (agrandir, nouvel onglet)</span></a>
           <div>
             <p class="chapo">«&nbsp;Produit nécessitant la souffrance d'un animal.&nbsp;» Une image à fond transparent, à imprimer en autocollant.</p>
             <a class="bouton" href="etiquette-souffrance-animale.png" download>Télécharger l'étiquette (PNG)</a>
@@ -782,9 +964,10 @@ a.bouton{text-decoration:none}
         <div class="donnees">
           <h3>Ce que le site garde sur toi</h3>
           <p>Ton prénom, ta date de naissance, ton adresse e-mail, la date de ton entrée dans le compteur, et ton nom si tu le donnes. Ces informations vont dans une base privée, visible seulement par le responsable du site. Le compteur n'affiche qu'un total&nbsp;: aucun nom, aucune adresse.</p>
-          <p>Elles servent à compter chaque personne une seule fois et à connaître l'âge des inscrits. Elles ne sont ni publiées, ni partagées, ni revendues, et tu ne reçois aucun autre e-mail que les liens de connexion que tu demandes. Pas de publicité, pas de traceur publicitaire.</p>
-          <p>Si tu les remplis, le site garde aussi l'année où tu es devenu vegan, ton département et ta phrase «&nbsp;Pourquoi je suis vegan&nbsp;». Ils ne servent qu'aux chiffres collectifs de la section «&nbsp;Ensemble&nbsp;»&nbsp;: un département n'apparaît sur la carte qu'à partir de 5 personnes. Ta phrase n'est publiée, avec ton prénom et ton âge, que si tu coches la case, et seulement après relecture.</p>
-          <p>Le site retient enfin ton numéro d'arrivée, ton lien personnel, et le lien personnel par lequel tu es arrivé s'il y en a un, pour dire à cette personne combien de gens elle a fait entrer. Elle voit un nombre, jamais ton nom.</p>
+          <p>Elles servent à compter chaque personne une seule fois et à connaître l'âge des inscrits, publié seulement par tranche et à partir de 5 personnes. Elles ne sont ni publiées, ni partagées, ni revendues, et tu ne reçois aucun autre e-mail que les liens de connexion que tu demandes. Pas de publicité, pas de traceur publicitaire.</p>
+          <p>Si tu les remplis, le site garde aussi l'année où tu es devenu vegan, ton pays, ton département et ta phrase «&nbsp;Pourquoi je suis vegan&nbsp;». Ils ne servent qu'aux chiffres collectifs de la section «&nbsp;Ensemble&nbsp;»&nbsp;: un département ou un pays n'apparaît qu'à partir de 5 personnes. Ta phrase n'est publiée, avec ton prénom et ton âge, que si tu coches la case, et seulement après relecture.</p>
+          <p>Le site retient enfin ton lien personnel, et le lien personnel par lequel tu es arrivé s'il y en a un, pour dire à cette personne combien de gens elle a fait entrer. Elle voit un nombre, jamais ton nom. Ton prénom n'apparaît dans le classement des parrains que si tu coches la case dans ton bulletin, et tu peux la décocher quand tu veux.</p>
+          <p>Pour le défi 30&nbsp;jours, le site garde ton prénom, ton adresse e-mail et la date de début du défi. Ils servent à te montrer où tu en es et à compter les personnes qui font le défi. Si tu entres ensuite dans le compteur, le site retient seulement que tu es venu par le défi.</p>
           <p>Trois personnes au plus sont comptées par connexion internet. Pour le vérifier, le site garde une empreinte brouillée de ton adresse IP, jamais l'adresse elle-même. L'inscription est ouverte à partir de 15&nbsp;ans.</p>
           <p>Quand tu commences à remplir le bulletin, la page charge Turnstile, un service de Cloudflare qui vérifie que la demande de lien ne vient pas d'un robot. Cloudflare reçoit pour cela ton adresse IP et des informations techniques sur ton navigateur.</p>
           <p>Tu peux te retirer du compteur ou supprimer ton compte quand tu veux, depuis le bulletin en haut de cette page. La suppression efface toutes ces informations.</p>
@@ -807,11 +990,11 @@ a.bouton{text-decoration:none}
         </div>
         <div class="donnees">
           <h3>Tes données, tes droits</h3>
-          <p>Lucas Delrue est le responsable du fichier des inscrits. Ce fichier sert à compter chaque personne une seule fois, à connaître l'âge des inscrits et à calculer les chiffres collectifs du site, avec les champs facultatifs que tu choisis de remplir. Il repose sur ton accord, donné en cochant la case du bulletin.</p>
+          <p>Lucas Delrue est le responsable du fichier des inscrits. Ce fichier sert à compter chaque personne une seule fois, à connaître l'âge des inscrits, à suivre le défi 30&nbsp;jours et à calculer les chiffres collectifs du site, avec les champs facultatifs que tu choisis de remplir. Il repose sur ton accord, donné en cochant la case du bulletin.</p>
           <p>Tes informations sont gardées tant que ton compte existe. Si tu demandes un lien sans jamais cliquer dessus, ou si tu te retires du compteur sans supprimer ton compte, ta fiche et ton adresse restent enregistrées jusqu'à la suppression du compte.</p>
           <p>Tu peux demander à voir tes informations, les faire corriger ou effacer, et retirer ton accord à tout moment, en écrivant à <a href="mailto:vegancompteur@gmail.com">vegancompteur@gmail.com</a>. La réponse arrive dans un délai d'un mois. Tu peux aussi supprimer ton compte toi-même, depuis le bulletin en haut de la page. Si la réponse ne te convient pas, tu peux saisir la CNIL, sur <a href="https://www.cnil.fr/" target="_blank" rel="noopener noreferrer">cnil.fr<span class="sr"> (nouvel onglet)</span></a>.</p>
           <p>Prestataires techniques&nbsp;: Supabase pour la base de données, à Paris&nbsp;; Brevo pour l'envoi des liens par e-mail&nbsp;; GitHub Pages pour les pages&nbsp;; jsDelivr pour la police d'écriture et une bibliothèque&nbsp;; Cloudflare Turnstile pour la vérification anti-robot. GitHub, Supabase et Cloudflare sont des sociétés américaines&nbsp;: ton adresse IP peut être traitée hors de l'Union européenne.</p>
-          <p>Le site ne dépose aucun cookie publicitaire. Il garde seulement, dans ton navigateur, de quoi te laisser connecté, le lien personnel par lequel tu es arrivé s'il y en a un et, si tu as coupé la musique, ce choix.</p>
+          <p>Le site ne dépose aucun cookie publicitaire. Il garde seulement, dans ton navigateur, de quoi te laisser connecté, le lien personnel par lequel tu es arrivé s'il y en a un, le prénom donné pour un défi pas encore commencé et, si tu as coupé la musique, ce choix.</p>
         </div>
       </div>
     </div>
@@ -832,7 +1015,7 @@ a.bouton{text-decoration:none}
     <span class="musique__action" id="musique-action">Écouter la musique</span>
     <span class="musique__titre">«&nbsp;Antispéciste&nbsp;», Res Turner</span>
   </button>
-  <audio id="musique-audio" src="Res%20Turner%20Antispeciste.mp3" preload="none" loop></audio>
+  <audio id="musique-audio" src="antispeciste.mp3" preload="none" loop></audio>
 </div>
 
 <script>
@@ -907,7 +1090,7 @@ a.bouton{text-decoration:none}
 
   var $ = function (id) { return document.getElementById(id); };
   var nombreEl = $("nombre"), phraseEl = $("phrase"), compteLu = $("compte-lu");
-  var etats = ["etat-attente", "etat-formulaire", "etat-envoye", "etat-verifie", "etat-compte"];
+  var etats = ["etat-attente", "etat-formulaire", "etat-envoye", "etat-verifie", "etat-defi", "etat-compte"];
   var info = $("bulletin-info");
   var format = new Intl.NumberFormat("fr-FR");
   var mouvementReduit = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -915,6 +1098,8 @@ a.bouton{text-decoration:none}
   var total = null;          // dernier total connu
   var session = null;        // session Supabase
   var engagement = null;     // ligne "pledges" de la personne connectée
+  var defi = null;           // ligne "defis" : le défi 30 jours en cours
+  var versFiche = false;     // la personne du défi a choisi de se compter
   var emailEnAttente = null; // adresse à laquelle un lien vient d'être envoyé
   var autoTente = false;
   var modeReconnexion = false; // le premier formulaire sert aussi à se reconnecter
@@ -931,6 +1116,14 @@ a.bouton{text-decoration:none}
   var ANIMAUX_PAR_AN = 16; // 3 millions par jour x 365, pour environ 68 millions d'habitants
   var CODE = /^[a-z0-9]{6}$/;
   var CLE_PARRAIN = "compteur-vegan-parrain";
+  var CLE_DEFI = "compteur-vegan-defi";
+  var JOURS_DEFI = 30;
+  var PAYS = [["FR","France"],["BE","Belgique"],["CH","Suisse"],["LU","Luxembourg"],["MC","Monaco"],["CA","Canada"],["XX","Un autre pays"]];
+  var NOM_PAYS = {};
+  PAYS.forEach(function (p) { NOM_PAYS[p[0]] = p[1]; });
+  var BADGES = [[5, "Ambassadeur"], [20, "Phare"]];
+  // Groupes locaux connus, par département : "49": [["Nom du groupe", "https://lien"]]
+  var GROUPES_LOCAUX = {};
 
   // Arrivé par un lien personnel (?p=code) : on retient le code pour l'inscription.
   (function () {
@@ -951,6 +1144,20 @@ a.bouton{text-decoration:none}
       choix.appendChild(o);
     });
   });
+
+  // Les listes de pays ; le département ne se demande que pour la France
+  document.querySelectorAll(".choix-pays").forEach(function (choix) {
+    PAYS.forEach(function (p) {
+      var o = document.createElement("option");
+      o.value = p[0]; o.textContent = p[1];
+      choix.appendChild(o);
+    });
+    choix.addEventListener("change", function () { reglerDep(choix.getAttribute("data-suffixe") || ""); });
+  });
+  function reglerDep(suffixe) {
+    var pays = $("pays" + suffixe).value;
+    $("champ-dep" + suffixe).hidden = !!pays && pays !== "FR";
+  }
 
   /* ---------- Affichage ---------- */
 
@@ -975,7 +1182,7 @@ a.bouton{text-decoration:none}
     document.querySelectorAll(".mon-email").forEach(function (el) { el.textContent = adresse; });
   }
   function sceau(ligne1, ligne2, tamponner) {
-    var gros = ligne1.length <= 5; // « +1 » ou « n°37 » se lisent de loin
+    var gros = ligne1.length <= 5; // « +1 » ou « J12 » se lisent de loin
     $("sceau-1").textContent = ligne1; $("sceau-2").textContent = ligne2;
     $("sceau-1").setAttribute("font-size", gros ? (ligne1.length <= 3 ? "34" : "26") : "19");
     $("sceau-1").setAttribute("y", gros ? "50" : "46");
@@ -1055,6 +1262,18 @@ a.bouton{text-decoration:none}
     $("palier").hidden = false;
   }
 
+  /* ---------- Pendant la visite : les animaux abattus en France ---------- */
+  // Plus de 3 millions par jour (L214) : environ 35 par seconde. Le compte part de l'ouverture de la page.
+  (function () {
+    var el = $("abattus-nombre"), debut = Date.now(), PAR_SECONDE = 3000000 / 86400, dernier = -1;
+    function maj() {
+      var n = Math.floor((Date.now() - debut) / 1000 * PAR_SECONDE);
+      if (n !== dernier) { dernier = n; el.textContent = chiffres(n); }
+    }
+    maj();
+    setInterval(maj, mouvementReduit ? 1000 : 120);
+  })();
+
   /* ---------- Sans la bibliothèque, pas de compteur ---------- */
 
   if (!window.supabase || !window.supabase.createClient) {
@@ -1103,6 +1322,8 @@ a.bouton{text-decoration:none}
       : "années vegans cumulées" + INSECABLE + ": indique ton année dans ton bulletin pour lancer ce compte";
     derniersDeps = d.departements && typeof d.departements === "object" ? d.departements : {};
     colorerCarte();
+    ecrirePays(d.pays && typeof d.pays === "object" ? d.pays : {});
+    ecrireDefis(d);
   }
   function chargerCarte() {
     if (!carteChargee) carteChargee = fetch("carte-departements.svg").then(function (r) {
@@ -1142,6 +1363,118 @@ a.bouton{text-decoration:none}
       ? "Aucun département n'a encore 5 personnes comptées. Indique le tien dans ton bulletin" + INSECABLE + ": il se colore à partir de 5."
       : "Un département se colore dès que 5 personnes y sont comptées. Plus la couleur est vive, plus elles sont nombreuses.";
   }
+  function ecrirePays(pays) {
+    var liste = $("pays-liste"), cles = Object.keys(pays).filter(function (k) { return NOM_PAYS[k]; });
+    liste.textContent = "";
+    cles.sort(function (a, b) { return pays[b] - pays[a]; }).forEach(function (k) {
+      var li = document.createElement("li"), nom = document.createElement("span"), n = document.createElement("strong");
+      nom.textContent = k === "XX" ? "Autres pays" : NOM_PAYS[k];
+      n.textContent = chiffres(pays[k]);
+      li.appendChild(nom); li.appendChild(n); liste.appendChild(li);
+    });
+    liste.hidden = cles.length === 0;
+    $("pays-texte").textContent = cles.length === 0
+      ? "Aucun pays n'a encore 5 personnes qui l'ont indiqué. Indique le tien dans ton bulletin" + INSECABLE + ": il s'affiche à partir de 5."
+      : "Seuls les pays indiqués par au moins 5 personnes s'affichent.";
+  }
+  function ecrireDefis(d) {
+    var el = $("defi-chiffres"), n = typeof d.defis === "number" ? d.defis : 0, r = typeof d.defis_reussis === "number" ? d.defis_reussis : 0;
+    if (n === 0 && r === 0) { el.hidden = true; return; }
+    var texte = n === 0 ? "" : (n === 1 ? "1 personne fait le défi en ce moment." : chiffres(n) + " personnes font le défi en ce moment.");
+    if (r > 0) texte += (texte ? " " : "") + (r === 1 ? "1 personne l'a fini en entrant dans le compteur." : chiffres(r) + " personnes l'ont fini en entrant dans le compteur.");
+    el.textContent = texte;
+    el.hidden = false;
+  }
+
+  /* ---------- Évolution : la courbe des semaines et les âges ---------- */
+
+  var SVG_NS = "http://www.w3.org/2000/svg";
+  function svgEl(nom, attrs, parent) {
+    var e = document.createElementNS(SVG_NS, nom);
+    Object.keys(attrs).forEach(function (k) { e.setAttribute(k, attrs[k]); });
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function dateCourte(iso) {
+    return new Date(iso + "T12:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "short" });
+  }
+  function dessinerCourbe(semaines) {
+    var fig = $("courbe");
+    fig.textContent = "";
+    var pts = semaines.filter(function (s) { return s && typeof s.total === "number" && typeof s.debut === "string"; });
+    if (pts.length === 0) { fig.hidden = true; return; }
+    fig.hidden = false;
+    if (pts.length === 1) pts = [pts[0], pts[0]];
+    var W = 640, H = 250, G = 46, D = 14, HAUT = 16, BAS = 34;
+    var max = 0;
+    pts.forEach(function (s) { if (s.total > max) max = s.total; });
+    var echelle = max < 10 ? 10 : prochainPalier(max - 1);
+    var x = function (i) { return G + i * (W - G - D) / (pts.length - 1); };
+    var y = function (v) { return HAUT + (H - HAUT - BAS) * (1 - v / echelle); };
+    var svg = svgEl("svg", { viewBox: "0 0 " + W + " " + H, role: "img" }, fig);
+    var dernier = pts[pts.length - 1];
+    svgEl("title", {}, svg).textContent = "Courbe du compteur" + INSECABLE + ": " + chiffres(dernier.total) + (dernier.total === 1 ? " personne" : " personnes") + " cette semaine.";
+    [0, echelle / 2, echelle].forEach(function (v) {
+      svgEl("line", { "class": "courbe__axe", x1: G, x2: W - D, y1: y(v), y2: y(v) }, svg);
+      var t = svgEl("text", { "class": "courbe__etiq", x: G - 10, y: y(v) + 5, "text-anchor": "end" }, svg);
+      t.textContent = chiffres(Math.round(v));
+    });
+    var ligne = pts.map(function (s, i) { return (i ? "L" : "M") + x(i).toFixed(1) + " " + y(s.total).toFixed(1); }).join(" ");
+    svgEl("path", { "class": "courbe__aire", d: ligne + " L" + x(pts.length - 1).toFixed(1) + " " + y(0) + " L" + x(0) + " " + y(0) + " Z" }, svg);
+    svgEl("path", { "class": "courbe__ligne", d: ligne }, svg);
+    svgEl("circle", { "class": "courbe__point", cx: x(pts.length - 1), cy: y(dernier.total), r: 6 }, svg);
+    var t1 = svgEl("text", { "class": "courbe__etiq", x: G, y: H - 8, "text-anchor": "start" }, svg);
+    t1.textContent = dateCourte(pts[0].debut);
+    var t2 = svgEl("text", { "class": "courbe__etiq", x: W - D, y: H - 8, "text-anchor": "end" }, svg);
+    t2.textContent = "cette semaine";
+    $("courbe-texte").textContent = "Le total à la fin de chaque semaine, depuis la semaine du " + dateCourte(pts[0].debut) + ".";
+  }
+  var TRANCHES = [["15-17", "15 à 17 ans"], ["18-24", "18 à 24 ans"], ["25-34", "25 à 34 ans"], ["35-44", "35 à 44 ans"], ["45-54", "45 à 54 ans"], ["55-64", "55 à 64 ans"], ["65+", "65 ans et plus"]];
+  function ecrireAges(ages) {
+    var liste = $("ages"), max = 0, vues = 0;
+    TRANCHES.forEach(function (t) { var n = ages[t[0]]; if (typeof n === "number") { vues++; if (n > max) max = n; } });
+    liste.textContent = "";
+    liste.hidden = vues === 0;
+    $("ages-texte").textContent = vues === 0
+      ? "Une tranche d'âge s'affiche dès qu'elle compte 5 personnes. Aucune n'y est encore."
+      : "Une tranche d'âge s'affiche dès qu'elle compte 5 personnes.";
+    if (!vues) return;
+    TRANCHES.forEach(function (t) {
+      var n = ages[t[0]], li = document.createElement("li"), nom = document.createElement("span"), barre = document.createElement("span"), plein = document.createElement("span"), compte = document.createElement("span");
+      nom.textContent = t[1];
+      barre.className = "ages__barre"; barre.setAttribute("aria-hidden", "true");
+      plein.style.width = typeof n === "number" ? Math.max(2, Math.round(n / max * 100)) + "%" : "0";
+      barre.appendChild(plein);
+      compte.className = typeof n === "number" ? "ages__n" : "ages__n ages__n--peu";
+      compte.textContent = typeof n === "number" ? chiffres(n) : "moins de 5";
+      li.appendChild(nom); li.appendChild(barre); li.appendChild(compte); liste.appendChild(li);
+    });
+  }
+  function lireEvolution() {
+    return sb.rpc("evolution").then(function (r) {
+      var d = r.data;
+      if (r.error || !d) return;
+      dessinerCourbe(Array.isArray(d.semaines) ? d.semaines : []);
+      ecrireAges(d.ages && typeof d.ages === "object" ? d.ages : {});
+    }, function () {});
+  }
+  function lireClassement() {
+    return sb.rpc("classement").then(function (r) {
+      var liste = $("classement"), lignes = Array.isArray(r.data) ? r.data : [];
+      liste.textContent = "";
+      lignes.forEach(function (l) {
+        if (!l || typeof l.prenom !== "string" || typeof l.filleuls !== "number") return;
+        var li = document.createElement("li"), nom = document.createElement("span"), n = document.createElement("strong");
+        nom.textContent = l.prenom;
+        n.textContent = chiffres(l.filleuls) + (l.filleuls === 1 ? " personne" : " personnes");
+        li.appendChild(nom); li.appendChild(n); liste.appendChild(li);
+      });
+      liste.hidden = liste.children.length === 0;
+      $("classement-texte").textContent = liste.hidden
+        ? "Personne n'apparaît encore ici. Une fois dans le compteur, envoie ton lien personnel et coche la case du classement dans ton bulletin."
+        : "Le nombre de personnes entrées dans le compteur par le lien de chacun. N'y figurent que celles et ceux qui l'ont accepté.";
+    }, function () {});
+  }
   function lirePhrases() {
     return sb.rpc("phrases").then(function (r) {
       var liste = $("phrases"), lignes = Array.isArray(r.data) ? r.data : [];
@@ -1165,6 +1498,8 @@ a.bouton{text-decoration:none}
     chargerCarte();
   }
   lirePhrases();
+  lireEvolution();
+  lireClassement();
 
   lireTotal();
   setInterval(function () { if (document.visibilityState === "visible") lireTotal(); }, 30000);
@@ -1172,8 +1507,20 @@ a.bouton{text-decoration:none}
 
   /* ---------- État de la personne ---------- */
 
+  function lireDefi() {
+    return sb.from("defis").select("created_at, prenom").maybeSingle().then(function (r) {
+      defi = r.error ? null : (r.data || null);
+      return defi;
+    }, function () { defi = null; return null; });
+  }
+  function defiDemande() {
+    try { var p = localStorage.getItem(CLE_DEFI); return p && p.trim() ? p.trim().slice(0, 60) : null; } catch (e) { return null; }
+  }
+  function oublierDefiDemande() {
+    try { localStorage.removeItem(CLE_DEFI); } catch (e) {}
+  }
   function lireEngagement() {
-    return sb.from("pledges").select("created_at, prenom, nom, date_naissance, code, vegan_depuis, departement, phrase, phrase_publique, phrase_validee").maybeSingle().then(function (r) {
+    return sb.from("pledges").select("created_at, prenom, nom, date_naissance, code, vegan_depuis, departement, pays, phrase, phrase_publique, phrase_validee, classement_public").maybeSingle().then(function (r) {
       if (r.error) throw r.error;
       engagement = r.data || null;
       return engagement;
@@ -1212,9 +1559,9 @@ a.bouton{text-decoration:none}
   }
   // Les champs facultatifs : année, département, phrase (et l'accord pour la publier)
   function lirePlus(suffixe, naissance) {
-    var an = $("depuis" + suffixe).value.trim(), dep = $("dep" + suffixe).value;
+    var an = $("depuis" + suffixe).value.trim(), dep = $("dep" + suffixe).value, pays = $("pays" + suffixe).value;
     var phrase = $("raison" + suffixe).value.split(String.fromCharCode(10)).join(" ").trim();
-    var v = { vegan_depuis: null, departement: dep && NOM_DEP[dep] ? dep : null, phrase: phrase || null, phrase_publique: !!phrase && $("publier" + suffixe).checked };
+    var v = { vegan_depuis: null, pays: pays && NOM_PAYS[pays] ? pays : null, departement: (!pays || pays === "FR") && dep && NOM_DEP[dep] ? dep : null, phrase: phrase || null, phrase_publique: !!phrase && $("publier" + suffixe).checked };
     if (an) {
       var annee = +an, mini = naissance ? +naissance.slice(0, 4) : 1940;
       if (!/^[0-9]{4}$/.test(an) || annee > new Date().getFullYear() || annee < mini) return { erreur: "Vérifie l'année où tu es devenu vegan" + INSECABLE + ": 4 chiffres, entre ta naissance et aujourd'hui." };
@@ -1224,6 +1571,8 @@ a.bouton{text-decoration:none}
   }
   function remplirPlus(suffixe, f) {
     $("depuis" + suffixe).value = f.vegan_depuis ? String(f.vegan_depuis) : "";
+    $("pays" + suffixe).value = f.pays && NOM_PAYS[f.pays] ? f.pays : "";
+    reglerDep(suffixe);
     $("dep" + suffixe).value = f.departement && NOM_DEP[f.departement] ? f.departement : "";
     $("raison" + suffixe).value = f.phrase || "";
     $("publier" + suffixe).checked = !!f.phrase_publique;
@@ -1237,22 +1586,25 @@ a.bouton{text-decoration:none}
       prenom: meta.prenom, nom: typeof meta.nom === "string" ? meta.nom : "", naissance: meta.date_naissance,
       vegan_depuis: depuis >= 1940 && depuis <= new Date().getFullYear() ? depuis : null,
       departement: typeof meta.departement === "string" && NOM_DEP[meta.departement] ? meta.departement : null,
+      pays: typeof meta.pays === "string" && NOM_PAYS[meta.pays] ? meta.pays : null,
       phrase: typeof meta.phrase === "string" && meta.phrase.trim() ? meta.phrase.trim().slice(0, 140) : null,
       phrase_publique: meta.phrase_publique === true
     };
   }
   function preremplir() {
     var fiche = ficheDepuis(session && session.user ? session.user.user_metadata : null);
+    if (!fiche && defi && defi.prenom && !$("prenom-2").value) $("prenom-2").value = defi.prenom;
     if (!fiche) return;
     if (!$("prenom-2").value) $("prenom-2").value = fiche.prenom;
     if (!$("nom-2").value) $("nom-2").value = fiche.nom;
     if (!$("naissance-2").value) $("naissance-2").value = fiche.naissance;
-    if (!$("depuis-2").value && !$("dep-2").value && !$("raison-2").value) remplirPlus("-2", fiche);
+    if (!$("depuis-2").value && !$("dep-2").value && !$("pays-2").value && !$("raison-2").value) remplirPlus("-2", fiche);
   }
   function messageInscription(e) {
     var texte = (e && e.message) || "";
     if (texte.indexOf("connexion_deja_comptee") >= 0) return "Trois personnes sont déjà comptées depuis cette connexion internet, c'est le maximum. Pour te compter aussi, passe par une autre connexion, par exemple la 4G de ton téléphone.";
     if (texte.indexOf("age_minimum") >= 0) return "L'inscription est ouverte à partir de " + AGE_MINIMUM + " ans.";
+    if (texte.indexOf("deja_compte") >= 0) return "Tu es déjà dans le compteur" + INSECABLE + ": le défi est pour les personnes qui ne sont pas encore vegans.";
     if (texte.indexOf("donnees_invalides") >= 0) return "Vérifie ton prénom, ta date de naissance et, si tu l'as remplie, l'année où tu es devenu vegan.";
     return "Ça n'a pas marché. Réessaie dans un instant.";
   }
@@ -1261,6 +1613,7 @@ a.bouton{text-decoration:none}
     ecrireEmail();
     preparerImage();
     reglerLiens();
+    majDefiBloc();
     if (!session) {
       $("etat-verifie").reset();
       sceau("1 e-mail", "= 1 personne", false);
@@ -1279,20 +1632,25 @@ a.bouton{text-decoration:none}
       $("compte-date").textContent = new Date(engagement.created_at).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
       $("compte-prenom").textContent = ", " + engagement.prenom;
       $("confirmation").hidden = true; $("compte-actions").hidden = false;
-      var numero = typeof engagement.numero === "number" ? engagement.numero : null;
-      $("numero").textContent = numero ? chiffres(numero) : "";
-      $("compte-numero").hidden = !numero;
-      sceau(numero && numero < 100000 ? "n°" + numero : "+1", "c'est toi", !!celebrer);
+      sceau("+1", "c'est toi", !!celebrer);
+      ecrireImpact();
       afficherParrain();
+      if ($("carte-vegan").open) preparerCarte();
+      if (engagement.departement && !$("agir-dep").value) { $("agir-dep").value = engagement.departement; ecrireAgir(); }
       if (!$("completer").contains(document.activeElement)) remplirPlus("-3", engagement);
       etatPhrase();
       montrer("etat-compte");
+    } else if (defi && !versFiche) {
+      afficherDefi(celebrer);
+      montrer("etat-defi");
     } else {
       // adresse vérifiée, fiche à remplir (ou à compléter pour une inscription d'avant la fiche)
-      $("verifie-titre").textContent = engagement ? "Complète ta fiche" : "Adresse vérifiée";
+      $("verifie-titre").textContent = engagement ? "Complète ta fiche" : defi ? "Entre dans le compteur" : "Adresse vérifiée";
       $("verifie-suite").textContent = engagement
         ? "Tu es déjà dans le compteur. Il manque ton prénom et ta date de naissance."
+        : defi ? "Remplis ta fiche" + INSECABLE + ": ton défi devient une place dans le compteur."
         : "Complète ta fiche pour entrer dans le compteur.";
+      $("ligne-retour-defi").hidden = !defi;
       $("bouton-compter").textContent = engagement ? "Enregistrer ma fiche" : "Je suis vegan, compte-moi";
       preremplir();
       sceau("1 e-mail", "= 1 personne", false);
@@ -1311,8 +1669,250 @@ a.bouton{text-decoration:none}
         : n === 0 ? "Personne n'est encore entré par ton lien."
         : n === 1 ? "1 personne est entrée dans le compteur grâce à toi."
         : chiffres(n) + " personnes sont entrées dans le compteur grâce à toi.";
+      filleuls = n;
+      ecrireBadge(n);
+      if ($("carte-vegan").open) preparerCarte();
     }, function () {});
+    $("classement-oui").checked = !!engagement.classement_public;
   }
+  /* ---------- Ton impact, ton badge ---------- */
+
+  var filleuls = null;
+  function animauxEpargnes() {
+    var an = engagement && engagement.vegan_depuis;
+    if (!an) return null;
+    var annee = new Date().getFullYear(), AN_MS = 365.25 * 86400000, maintenant = Date.now();
+    // Sans le mois, on compte à partir du milieu de l'année (ou de la moitié des jours passés cette année).
+    var duree = an < annee ? (maintenant - new Date(an, 6, 1).getTime()) / AN_MS : (maintenant - new Date(an, 0, 1).getTime()) / AN_MS / 2;
+    return Math.max(1, Math.round(duree * ANIMAUX_PAR_AN));
+  }
+  function ecrireImpact() {
+    var el = $("impact"), n = animauxEpargnes();
+    el.textContent = n === null
+      ? "Chaque année, tu épargnes environ " + ANIMAUX_PAR_AN + " animaux terrestres. Indique depuis quand tu es vegan dans ta fiche pour voir ton total."
+      : "Depuis " + engagement.vegan_depuis + ", tu as épargné environ " + chiffres(n) + (n === 1 ? " animal terrestre." : " animaux terrestres.");
+    el.hidden = false;
+  }
+  function badgeDe(n) {
+    var badge = null;
+    BADGES.forEach(function (b) { if (n >= b[0]) badge = b; });
+    return badge;
+  }
+  function ecrireBadge(n) {
+    var el = $("parrain-badge");
+    el.textContent = "";
+    if (typeof n !== "number") { el.hidden = true; return; }
+    var badge = badgeDe(n), suivant = null;
+    BADGES.forEach(function (b) { if (!suivant && n < b[0]) suivant = b; });
+    if (badge) {
+      var b = document.createElement("span");
+      b.className = "badge"; b.textContent = badge[1];
+      el.appendChild(b);
+      el.appendChild(document.createTextNode("Ton badge de parrain. "));
+    }
+    el.appendChild(document.createTextNode(suivant
+      ? "Encore " + chiffres(suivant[0] - n) + (suivant[0] - n === 1 ? " personne" : " personnes") + " par ton lien pour devenir " + suivant[1] + "."
+      : "C'est le plus haut badge. Merci."));
+    el.hidden = false;
+  }
+  $("classement-oui").addEventListener("change", function () {
+    var oui = $("classement-oui").checked, statut = $("classement-statut");
+    statut.textContent = "";
+    sb.rpc("regler_classement", { p_oui: oui }).then(function (r) {
+      if (r.error) throw r.error;
+      if (engagement) engagement.classement_public = oui;
+      statut.textContent = oui ? "C'est noté" + INSECABLE + ": ton prénom peut apparaître dans le classement." : "C'est noté" + INSECABLE + ": ton prénom n'apparaît plus dans le classement.";
+      lireClassement();
+    }).catch(function () {
+      $("classement-oui").checked = !oui;
+      statut.textContent = "Ça n'a pas marché. Réessaie dans un instant.";
+    });
+  });
+
+  /* ---------- Le défi 30 jours ---------- */
+
+  function jourDuDefi() {
+    if (!defi) return 0;
+    var debut = new Date(defi.created_at); debut.setHours(0, 0, 0, 0);
+    var auj = new Date(); auj.setHours(0, 0, 0, 0);
+    return Math.max(1, Math.round((auj - debut) / 86400000) + 1);
+  }
+  function afficherDefi(celebrer) {
+    var j = jourDuDefi(), fini = j >= JOURS_DEFI, reste = JOURS_DEFI - j;
+    var date = new Date(defi.created_at).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+    $("defi-titre").textContent = fini ? "30 jours. Alors, tu es vegan" + INSECABLE + "?" : "Ton défi 30" + INSECABLE + "jours";
+    $("defi-jour").textContent = String(Math.min(j, JOURS_DEFI));
+    $("defi-plein").style.width = Math.round(Math.min(j, JOURS_DEFI) / JOURS_DEFI * 1000) / 10 + "%";
+    $("defi-texte").textContent = fini
+      ? "Tu as commencé le " + date + (defi.prenom ? ", " + defi.prenom : "") + ". Trente jours sont passés. Si tu continues, entre dans le compteur" + INSECABLE + ": c'est la fin du défi."
+      : "Commencé le " + date + (defi.prenom ? ", " + defi.prenom : "") + ". " + (reste === 1 ? "Encore 1 jour." : "Encore " + reste + " jours.") + " Le jour où tu te sens vegan, compte-toi.";
+    $("bouton-defi-vegan").textContent = fini ? "Oui, je suis vegan, compte-moi" : "Je suis vegan, compte-moi";
+    sceau(fini ? "30/30" : "J" + Math.min(j, JOURS_DEFI), fini ? "bravo" : "du défi", !!celebrer);
+  }
+  function majDefiBloc() {
+    var bloc = $("defi-connecte"), connecte = !!session;
+    var libre = connecte && !engagement && !defi; // connecté, sans défi ni inscription : il peut commencer d'ici
+    $("defi-formulaire").hidden = connecte && !libre;
+    $("defi-champ-email").hidden = libre;
+    $("defi-aide").textContent = libre
+      ? "Tu es connecté avec " + (session.user.email || "ton adresse") + INSECABLE + ": le défi commence tout de suite."
+      : "Tu reçois un lien par e-mail. Un clic dessus et ton défi commence. Tu ne seras pas compté comme vegan.";
+    if (connecte) $("defi-envoye").hidden = true;
+    bloc.hidden = !connecte || libre;
+    bloc.textContent = "";
+    if (!connecte || libre) return;
+    var lien = document.createElement("a");
+    if (engagement) {
+      bloc.appendChild(document.createTextNode("Tu es dans le compteur. Ce défi est pour tes proches qui hésitent" + INSECABLE + ": "));
+      lien.href = "#partager"; lien.textContent = "envoie-leur le lien du site";
+    } else {
+      var j = jourDuDefi();
+      bloc.appendChild(document.createTextNode(j >= JOURS_DEFI ? "Ton défi est fini" + INSECABLE + ": 30 jours sur 30. " : "Ton défi est en cours" + INSECABLE + ": jour " + j + " sur 30. "));
+      lien.href = "#bulletin"; lien.textContent = "Voir mon défi";
+    }
+    bloc.appendChild(lien);
+    bloc.appendChild(document.createTextNode("."));
+  }
+
+  /* ---------- Agir près de chez toi ---------- */
+
+  function ecrireAgir() {
+    var dep = $("agir-dep").value, boite = $("agir-local");
+    if (!dep || !NOM_DEP[dep]) { boite.hidden = true; return; }
+    var liste = $("agir-groupes"), groupes = Array.isArray(GROUPES_LOCAUX[dep]) ? GROUPES_LOCAUX[dep] : [], texte = $("agir-local-texte");
+    liste.textContent = ""; texte.textContent = "";
+    groupes.forEach(function (g) {
+      if (!Array.isArray(g) || typeof g[0] !== "string" || !/^https:[/][/]/.test(g[1] || "")) return;
+      var li = document.createElement("li"), a = document.createElement("a");
+      a.href = g[1]; a.textContent = g[0]; a.target = "_blank"; a.rel = "noopener noreferrer";
+      li.appendChild(a); liste.appendChild(li);
+    });
+    liste.hidden = liste.children.length === 0;
+    $("agir-local-titre").textContent = NOM_DEP[dep] + " (" + dep + ")";
+    var mail = document.createElement("a");
+    mail.href = "mailto:vegancompteur@gmail.com"; mail.textContent = "vegancompteur@gmail.com";
+    texte.appendChild(document.createTextNode(liste.hidden
+      ? "Aucun groupe n'est encore listé ici pour ce département. Les trois liens ci-dessus couvrent toute la France. Tu tiens ou connais un groupe local" + INSECABLE + "? Écris à "
+      : "Un groupe manque" + INSECABLE + "? Écris à "));
+    texte.appendChild(mail);
+    texte.appendChild(document.createTextNode(" pour l'ajouter."));
+    boite.hidden = false;
+  }
+  $("agir-dep").addEventListener("change", ecrireAgir);
+
+  /* ---------- Ta carte vegan : une image carrée, 1080 x 1080 ---------- */
+
+  var toileCarte = $("carte-toile"), fichierCarte = null, cartePour = null;
+  function cleCarte() {
+    return engagement ? [engagement.prenom, engagement.vegan_depuis || "", filleuls === null ? "" : filleuls].join("|") : "";
+  }
+  function dessinerCarte() {
+    var c = toileCarte.getContext("2d"), L = 1080, marge = 84;
+    var aubergine = "#2A1338", chloro = "#1DBF6B", betterave = "#D21F62", curcuma = "#FFD23F", papier = "#EEF3E2";
+    var police = function (taille, graisse, etroite) {
+      c.font = graisse + (etroite ? " condensed " : " ") + taille + "px 'Bricolage Grotesque', 'Arial Narrow', Arial, sans-serif";
+    };
+    var ajuster = function (texte, taille, largeur, graisse, etroite) {
+      police(taille, graisse, etroite);
+      var l = c.measureText(texte).width;
+      if (l > largeur) { taille = Math.floor(taille * largeur / l); police(taille, graisse, etroite); }
+      return taille;
+    };
+    c.fillStyle = chloro; c.fillRect(0, 0, L, L);
+    c.textBaseline = "alphabetic"; c.textAlign = "left";
+    police(54, 800, true); c.fillStyle = aubergine;
+    c.fillText("Compteur vegan", marge, 140);
+
+    var prenom = (engagement && engagement.prenom ? engagement.prenom : "").split(" ")[0];
+    var taille = ajuster(prenom, 260, L - 2 * marge - 40, 800, true);
+    var base = 230 + Math.round(taille * 0.78);
+    c.fillStyle = betterave; c.fillText(prenom, marge + taille * 0.045, base + taille * 0.04);
+    c.fillStyle = aubergine; c.fillText(prenom, marge, base);
+
+    var an = engagement && engagement.vegan_depuis;
+    var ligne = an ? "vegan depuis " + an + "." : "est vegan.";
+    var corps = ajuster(ligne, 130, L - 2 * marge, 800, true);
+    c.fillText(ligne, marge, base + 40 + corps);
+    var n = animauxEpargnes();
+    if (n !== null) {
+      var impact = "Environ " + chiffres(n) + " animaux épargnés.";
+      ajuster(impact, 56, L - 2 * marge, 650, false);
+      c.fillText(impact, marge, base + 40 + corps + 92);
+    }
+
+    // la bande du bas
+    c.fillStyle = aubergine; c.fillRect(0, L - 170, L, 170);
+    c.fillStyle = papier;
+    police(76, 800, true); c.fillText("Et toi" + INSECABLE + "?", marge, L - 66);
+    var adresse = (location.host + location.pathname).split("/").filter(Boolean).join("/");
+    c.textAlign = "right";
+    ajuster(adresse, 44, 560, 650, false); c.fillText(adresse, L - marge, L - 72);
+
+    // le sceau : le badge de parrain, ou « +1 »
+    var badge = typeof filleuls === "number" ? badgeDe(filleuls) : null;
+    var points = document.querySelector("#sceau polygon").getAttribute("points").trim().split(" ");
+    c.save();
+    c.translate(L - marge - 90, 150); c.rotate(9 * Math.PI / 180); c.scale(2.7, 2.7);
+    c.beginPath();
+    points.forEach(function (p, i) {
+      var xy = p.split(",");
+      if (i) c.lineTo(xy[0] - 50, xy[1] - 50); else c.moveTo(xy[0] - 50, xy[1] - 50);
+    });
+    c.closePath(); c.fillStyle = curcuma; c.fill();
+    c.fillStyle = aubergine; c.textAlign = "center";
+    if (badge) {
+      police(badge[1].length > 6 ? 15 : 22, 800, true); c.fillText(badge[1], 0, 0);
+      police(13, 800, true); c.fillText("parrain", 0, 17);
+    } else {
+      police(34, 800, true); c.fillText("+1", 0, 0);
+      police(15, 800, true); c.fillText("c'est moi", 0, 18);
+    }
+    c.restore();
+  }
+  function preparerCarte() {
+    if (!engagement) return Promise.resolve(null);
+    var cle = cleCarte();
+    if (fichierCarte && cartePour === cle) return Promise.resolve(fichierCarte);
+    var polices = document.fonts && document.fonts.load
+      ? document.fonts.load("800 condensed 100px 'Bricolage Grotesque'").catch(function () {})
+      : Promise.resolve();
+    return polices.then(function () {
+      dessinerCarte();
+      toileCarte.setAttribute("aria-label", "Ta carte vegan" + INSECABLE + ": " + (engagement.prenom || "") + ", " + (engagement.vegan_depuis ? "vegan depuis " + engagement.vegan_depuis : "vegan") + ".");
+      return new Promise(function (fini) {
+        toileCarte.toBlob(function (b) {
+          if (!b) { fini(null); return; }
+          try { fichierCarte = new File([b], "ma-carte-vegan.png", { type: "image/png" }); } catch (e) { fichierCarte = b; }
+          cartePour = cle;
+          fini(fichierCarte);
+        }, "image/png");
+      });
+    });
+  }
+  function telechargerCarte(fichier) {
+    var lien = document.createElement("a"), adresse = URL.createObjectURL(fichier);
+    lien.href = adresse; lien.download = "ma-carte-vegan.png";
+    document.body.appendChild(lien); lien.click(); lien.remove();
+    setTimeout(function () { URL.revokeObjectURL(adresse); }, 20000);
+    $("carte-statut").textContent = "Carte enregistrée. Publie-la où tu veux.";
+  }
+  $("carte-vegan").addEventListener("toggle", function () { if ($("carte-vegan").open) preparerCarte(); });
+  $("bouton-carte").addEventListener("click", function () {
+    var pret = fichierCarte && cartePour === cleCarte() ? fichierCarte : null;
+    var appareil = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/i.test(navigator.userAgent));
+    if (pret && appareil && window.File && pret instanceof File && navigator.canShare && navigator.canShare({ files: [pret] })) {
+      navigator.share({ files: [pret] }).then(function () { $("carte-statut").textContent = ""; }, function (e) {
+        if (e && e.name === "AbortError") return;
+        telechargerCarte(pret);
+      });
+      return;
+    }
+    preparerCarte().then(function (f) { if (f) telechargerCarte(f); else $("carte-statut").textContent = "La carte n'est pas prête. Réessaie dans un instant."; });
+  });
+  $("bouton-carte-image").addEventListener("click", function () {
+    preparerCarte().then(function (f) { if (f) telechargerCarte(f); else $("carte-statut").textContent = "La carte n'est pas prête. Réessaie dans un instant."; });
+  });
+
   function etatPhrase() {
     var el = $("phrase-etat"), e = engagement || {};
     el.hidden = !e.phrase;
@@ -1326,12 +1926,15 @@ a.bouton{text-decoration:none}
     return sb.rpc("se_compter", {
       p_prenom: fiche.prenom, p_nom: fiche.nom, p_date_naissance: fiche.naissance,
       p_parrain: parrainGarde(), p_vegan_depuis: fiche.vegan_depuis || null, p_departement: fiche.departement || null,
-      p_phrase: fiche.phrase || null, p_phrase_publique: !!fiche.phrase_publique
+      p_phrase: fiche.phrase || null, p_phrase_publique: !!fiche.phrase_publique, p_pays: fiche.pays || null
     }).then(function (r) {
       if (r.error) throw r.error;
-      return lireEngagement();
-    }).then(function () {
-      dire("");
+      var venaitDuDefi = !!defi;
+      defi = null; versFiche = false; oublierDefiDemande();
+      return lireEngagement().then(function () { return venaitDuDefi; });
+    }).then(function (venaitDuDefi) {
+      dire(venaitDuDefi ? "Défi réussi. Bienvenue dans le compteur." : "");
+      lireEvolution();
       afficherEtat(true);
       return lireTotal();
     });
@@ -1340,9 +1943,31 @@ a.bouton{text-decoration:none}
   function synchroniser(nouvellesTentatives) {
     if (!session) { engagement = null; afficherEtat(); return; }
     lireEngagement().then(function () {
+      return engagement ? (defi = null) : lireDefi();
+    }).then(function () {
       if (location.hash === "#" || location.hash === "") history.replaceState(null, "", location.pathname + location.search);
       // Compte tout neuf : la fiche vient d'être remplie, le clic sur le lien vaut déclaration.
       var fiche = !engagement && typeLien === "signup" && !autoTente ? ficheDepuis(session.user.user_metadata) : null;
+      // Le défi 30 jours : demandé sur cet appareil, ou dans le lien d'inscription
+      var meta = session.user.user_metadata || {};
+      var prenomDefi = !engagement && !defi && !fiche && !autoTente
+        ? (defiDemande() || (typeLien === "signup" && meta.defi === true && typeof meta.prenom === "string" ? meta.prenom.trim().slice(0, 60) : null))
+        : null;
+      if (prenomDefi) {
+        autoTente = true;
+        return sb.rpc("commencer_defi", { p_prenom: prenomDefi }).then(function (r) {
+          if (r.error) throw r.error;
+          oublierDefiDemande();
+          return lireDefi();
+        }).then(function () {
+          afficherEtat(true);
+          lireTotal();
+        }).catch(function (e) {
+          oublierDefiDemande();
+          afficherEtat();
+          dire(messageInscription(e).indexOf("déjà dans le compteur") >= 0 ? messageInscription(e) : "Le défi n'a pas pu commencer. Recharge la page et réessaie.");
+        });
+      }
       if (fiche) {
         autoTente = true;
         return seCompter(fiche).catch(function (e) {
@@ -1416,6 +2041,8 @@ a.bouton{text-decoration:none}
     var f = robot.boites.robot, r = robot.boites["robot-2"];
     var envoi = $("bouton-envoyer");
     if (!envoi.dataset.libelle || !envoi.disabled || envoi.textContent !== "Envoi du lien…") envoi.disabled = !!(f && !f.jeton);
+    var d = robot.boites["robot-defi"], bd = $("bouton-defi");
+    if (bd.textContent !== "Envoi du lien…" && bd.textContent !== "Un instant…") bd.disabled = !!(d && !d.jeton && !session);
     var renvoi = $("bouton-renvoyer");
     renvoi.disabled = !!(minuterieEnCours || (r && !r.jeton));
   }
@@ -1466,6 +2093,7 @@ a.bouton{text-decoration:none}
   $("etat-formulaire").addEventListener("submit", function (ev) {
     ev.preventDefault();
     var champ = $("email"), adresse = champ.value.trim(), bouton = $("bouton-envoyer"), donnees = null;
+    if (!modeReconnexion) oublierDefiDemande();
     erreur("formulaire-erreur", ""); dire("");
     if (!modeReconnexion) {
       var lu = lireFiche("");
@@ -1473,6 +2101,7 @@ a.bouton{text-decoration:none}
       donnees = { prenom: lu.fiche.prenom, nom: lu.fiche.nom, date_naissance: lu.fiche.naissance, accord_le: new Date().toISOString() };
       if (lu.fiche.vegan_depuis) donnees.vegan_depuis = lu.fiche.vegan_depuis;
       if (lu.fiche.departement) donnees.departement = lu.fiche.departement;
+      if (lu.fiche.pays) donnees.pays = lu.fiche.pays;
       if (lu.fiche.phrase) { donnees.phrase = lu.fiche.phrase; donnees.phrase_publique = lu.fiche.phrase_publique; }
       if (parrainGarde()) donnees.parrain = parrainGarde();
     }
@@ -1547,7 +2176,7 @@ a.bouton{text-decoration:none}
     sb.rpc("se_compter", {
       p_prenom: fiche.prenom, p_nom: fiche.nom, p_date_naissance: fiche.naissance,
       p_vegan_depuis: fiche.vegan_depuis, p_departement: fiche.departement,
-      p_phrase: fiche.phrase, p_phrase_publique: fiche.phrase_publique
+      p_phrase: fiche.phrase, p_phrase_publique: fiche.phrase_publique, p_pays: fiche.pays
     }).then(function (r) {
       if (r.error) throw r.error;
       return lireEngagement();
@@ -1566,7 +2195,7 @@ a.bouton{text-decoration:none}
   var fichierImage = null, imagePour = null;
   var surTelephone = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/i.test(navigator.userAgent));
 
-  function cleImage() { return total + "|" + (engagement ? "moi" + (engagement.numero || "") : "tous"); }
+  function cleImage() { return total + "|" + (engagement ? "moi" : "tous"); }
 
   function dessinerImage() {
     var c = toile.getContext("2d"), L = 1080, marge = 90;
@@ -1624,11 +2253,7 @@ a.bouton{text-decoration:none}
     });
     c.closePath(); c.fillStyle = curcuma; c.fill();
     c.fillStyle = aubergine; c.textAlign = "center";
-    if (engagement && typeof engagement.numero === "number" && engagement.numero < 100000) {
-      var etiquette = "n°" + engagement.numero;
-      police(etiquette.length <= 3 ? 34 : etiquette.length <= 5 ? 28 : 22, 800, true); c.fillText(etiquette, 0, 1);
-      police(15, 800, true); c.fillText("c'est moi", 0, 19);
-    } else if (engagement) {
+    if (engagement) {
       police(34, 800, true); c.fillText("+1", 0, 0);
       police(15, 800, true); c.fillText("c'est moi", 0, 18);
     } else {
@@ -1775,9 +2400,89 @@ a.bouton{text-decoration:none}
     }).then(function () { occupe(bouton, false); actionEnAttente = null; });
   });
 
-  function seDeconnecter() { dire(""); sb.auth.signOut({ scope: "local" }); }
+  function seDeconnecter() { dire(""); defi = null; versFiche = false; sb.auth.signOut({ scope: "local" }); }
   $("bouton-deconnexion-1").addEventListener("click", seDeconnecter);
   $("bouton-deconnexion-2").addEventListener("click", seDeconnecter);
+  $("bouton-deconnexion-3").addEventListener("click", seDeconnecter);
+
+  /* ---------- Le défi 30 jours : s'inscrire, avancer, finir ---------- */
+
+  $("defi-formulaire").addEventListener("focusin", function () { if (!session) monterRobot("robot-defi"); });
+  $("defi-formulaire").addEventListener("input", function () { erreur("defi-form-erreur", ""); });
+  $("defi-formulaire").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var prenom = $("defi-prenom").value.split(String.fromCharCode(10)).join(" ").trim().slice(0, 60);
+    var champ = $("defi-email"), adresse = champ.value.trim(), bouton = $("bouton-defi");
+    var libre = !!session && !engagement && !defi;
+    erreur("defi-form-erreur", "");
+    if (!prenom) { erreur("defi-form-erreur", "Écris ton prénom."); $("defi-prenom").focus(); return; }
+    if (!libre && (!adresse || !champ.checkValidity())) { erreur("defi-form-erreur", "Écris une adresse e-mail complète, par exemple prenom@exemple.fr."); champ.focus(); return; }
+    if (!$("defi-accord").checked) { erreur("defi-form-erreur", "Coche la case pour commencer le défi."); return; }
+    if (libre) {
+      occupe(bouton, true, "Un instant…");
+      sb.rpc("commencer_defi", { p_prenom: prenom }).then(function (r) {
+        if (r.error) throw r.error;
+        return lireDefi();
+      }).then(function () {
+        afficherEtat(true);
+        lireTotal();
+        $("bulletin").scrollIntoView({ behavior: mouvementReduit ? "auto" : "smooth", block: "start" });
+      }).catch(function (e) {
+        erreur("defi-form-erreur", messageInscription(e));
+      }).then(function () { occupe(bouton, false); majBoutons(); });
+      return;
+    }
+    if (robot.boites["robot-defi"] && !robot.boites["robot-defi"].jeton) { erreur("defi-form-erreur", "Attends que la vérification anti-robot soit passée, juste au-dessus du bouton."); return; }
+    occupe(bouton, true, "Envoi du lien…");
+    try { localStorage.setItem(CLE_DEFI, prenom); } catch (e) {}
+    envoyerLien(adresse, { defi: true, prenom: prenom, accord_le: new Date().toISOString() }, "robot-defi").then(function () {
+      $("defi-envoye-email").textContent = adresse;
+      $("defi-formulaire").hidden = true;
+      $("defi-envoye").hidden = false;
+    }).catch(function (e) {
+      oublierDefiDemande();
+      erreur("defi-form-erreur", messageEnvoi(e));
+    }).then(function () { occupe(bouton, false); majBoutons(); });
+  });
+  $("bouton-defi-autre").addEventListener("click", function () {
+    oublierDefiDemande();
+    $("defi-envoye").hidden = true;
+    $("defi-formulaire").hidden = false;
+    $("defi-email").focus();
+  });
+
+  $("bouton-defi-vegan").addEventListener("click", function () {
+    versFiche = true;
+    afficherEtat();
+    $("prenom-2").focus();
+  });
+  $("bouton-retour-defi").addEventListener("click", function () {
+    versFiche = false;
+    erreur("verifie-erreur", "");
+    afficherEtat();
+  });
+  $("bouton-defi-arreter").addEventListener("click", function () {
+    var bouton = $("bouton-defi-arreter");
+    if (!session || !defi) return;
+    if (bouton.dataset.confirmer !== "oui") {
+      bouton.dataset.confirmer = "oui";
+      bouton.textContent = "Oui, arrêter mon défi";
+      return;
+    }
+    bouton.disabled = true;
+    sb.from("defis").delete().eq("user_id", session.user.id).then(function (r) {
+      if (r.error) throw r.error;
+      defi = null;
+      return sb.auth.signOut({ scope: "local" });
+    }).then(function () {
+      dire("Ton défi est arrêté. Tu peux le reprendre quand tu veux.");
+      lireTotal();
+    }).catch(function () {
+      erreur("defi-erreur", "Ça n'a pas marché. Réessaie dans un instant.");
+    }).then(function () {
+      bouton.disabled = false; bouton.dataset.confirmer = ""; bouton.textContent = "Arrêter le défi";
+    });
+  });
 
   /* ---------- Dépliant : les photos ne se chargent que sur demande ---------- */
 
