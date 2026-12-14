@@ -168,7 +168,7 @@ a.bouton{text-decoration:none}
 .sceau text{font-family:var(--titre);font-weight:800;font-stretch:75%;fill:var(--aubergine);text-anchor:middle}
 .bulletin .porte{margin:1.125rem 0 0;padding-top:1.125rem;border-top:2px solid var(--aubergine)}
 .porte .bouton{margin-top:0;font-size:1.0625rem;text-wrap:balance}
-.robot--visible{margin-top:.875rem}
+.robot:not(:empty){margin-top:.875rem;min-height:65px}
 
 /* ---------- Blocs ---------- */
 .bloc{padding-block:clamp(3.5rem,9vw,7rem)}
@@ -357,11 +357,11 @@ a.bouton{text-decoration:none}
           <h2>Regarde ta boîte mail</h2>
           <p>Un lien est parti vers <strong id="envoye-email"></strong>. <span id="envoye-suite">Clique dessus pour entrer dans le compteur.</span></p>
           <p class="aide">Rien reçu au bout de deux minutes&nbsp;? Regarde dans les indésirables.</p>
+          <div class="robot" id="robot-2"></div>
           <ul class="actions">
             <li><button class="lien" id="bouton-renvoyer" type="button" disabled>Renvoyer le lien</button></li>
             <li><button class="lien" id="bouton-changer" type="button">Utiliser une autre adresse</button></li>
           </ul>
-          <div class="robot" id="robot-2"></div>
           <p class="erreur" id="envoye-erreur" role="alert" hidden></p>
         </div>
 
@@ -987,85 +987,85 @@ a.bouton{text-decoration:none}
     if (code === "email_address_not_authorized") return "L'envoi des e-mails n'est pas encore ouvert à tout le monde sur ce site. Reviens très bientôt.";
     if (code === "over_email_send_rate_limit" || (e && e.status === 429)) return "Trop de liens demandés pour l'instant. Réessaie dans quelques minutes.";
     if (code === "email_address_invalid" || code === "validation_failed") return "Cette adresse ne passe pas. Vérifie qu'elle est bien écrite.";
-    if (code === "captcha_failed" || code.indexOf("robot_") === 0) return "La vérification anti-robot n'est pas passée. Recharge la page et réessaie. Si tu as un bloqueur de publicité, coupe-le pour ce site.";
+    if (code === "captcha_failed" || code.indexOf("robot_") === 0) return "La vérification anti-robot n'est pas passée. Recharge la page et réessaie. Si tu as un bloqueur de publicité, coupe-le pour ce site." + (robot.code ? " (Code Cloudflare" + INSECABLE + ": " + robot.code + ")" : "");
     return "Le lien n'a pas pu partir. Vérifie ta connexion et réessaie.";
   }
   function envoyerLien(adresse, donnees, boiteRobot) {
     var options = { emailRedirectTo: PAGE, shouldCreateUser: true };
     if (donnees) options.data = donnees;
     dernierEnvoi = { adresse: adresse, donnees: donnees || null };
-    return jetonRobot(boiteRobot).then(function (jeton) {
-      if (jeton) options.captchaToken = jeton;
-      return sb.auth.signInWithOtp({ email: adresse, options: options });
-    }).then(function (r) { if (r.error) throw r.error; });
+    var jeton = prendreJeton(boiteRobot);
+    if (jeton) options.captchaToken = jeton;
+    return sb.auth.signInWithOtp({ email: adresse, options: options }).then(function (r) { if (r.error) throw r.error; });
   }
 
-  /* ---------- Anti-robot : Turnstile (Cloudflare), invisible sauf en cas de doute ---------- */
+  /* ---------- Anti-robot : Turnstile (Cloudflare), à passer avant d'envoyer ---------- */
+  // Dès qu'on commence à remplir le bulletin, la vérification s'affiche au-dessus du bouton.
+  // Le bouton reste grisé tant qu'elle n'est pas passée. Chaque jeton ne sert qu'une fois.
 
-  var robot = { ids: {}, attente: null, charge: null };
-  // Le script de Cloudflare ne se charge que lorsque quelqu'un commence à remplir le bulletin.
+  var robot = { boites: {}, charge: null, pret: false, code: null };
   function chargerRobot() {
     if (!CLE_ROBOT) return Promise.resolve();
     if (!robot.charge) robot.charge = new Promise(function (fini) {
       var s = document.createElement("script");
       s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
-      s.async = true; s.onload = fini; s.onerror = fini;
+      s.async = true;
+      s.onload = function () { robot.pret = !!(window.turnstile && window.turnstile.render); fini(); };
+      s.onerror = fini;
       document.head.appendChild(s);
       setTimeout(fini, 8000);
     });
     return robot.charge;
   }
-  $("bulletin").addEventListener("focusin", function () { if (!session) chargerRobot(); });
-  function finRobot(jeton, echec) {
-    var a = robot.attente;
-    robot.attente = null;
-    if (!a) return;
-    clearTimeout(a.delai);
-    if (echec) a.ko(echec); else a.ok(jeton);
+  function majBoutons() {
+    var f = robot.boites.robot, r = robot.boites["robot-2"];
+    var envoi = $("bouton-envoyer");
+    if (!envoi.dataset.libelle || !envoi.disabled || envoi.textContent !== "Envoi du lien…") envoi.disabled = !!(f && !f.jeton);
+    var renvoi = $("bouton-renvoyer");
+    renvoi.disabled = !!(minuterieEnCours || (r && !r.jeton));
   }
-  // Promet un jeton neuf pour chaque demande de lien. Si le script de Cloudflare n'est pas là, la demande part sans jeton.
-  // La case de vérification, quand Cloudflare en demande une, s'affiche dans la boîte de l'écran en cours.
-  function jetonRobot(boiteId) {
-    return chargerRobot().then(function () { return demanderJeton(boiteId); });
-  }
-  function demanderJeton(boiteId) {
-    var t = window.turnstile, boite = $(boiteId);
-    if (!CLE_ROBOT || !t || !t.render) return null;
-    return new Promise(function (ok, ko) {
-      finRobot(null, { code: "robot_remplace" });
-      robot.attente = { ok: ok, ko: ko, delai: setTimeout(function () { finRobot(null, { code: "robot_delai" }); }, 60000) };
+  function monterRobot(boiteId) {
+    return chargerRobot().then(function () {
+      var t = window.turnstile, boite = $(boiteId);
+      if (!CLE_ROBOT || !robot.pret || !t || robot.boites[boiteId]) return;
+      var etat = { id: null, jeton: null };
+      robot.boites[boiteId] = etat;
       try {
-        if (!(boiteId in robot.ids)) {
-          robot.ids[boiteId] = t.render("#" + boiteId, {
-            sitekey: CLE_ROBOT, language: "fr", theme: "light", appearance: "interaction-only", execution: "execute",
-            size: boite.clientWidth && boite.clientWidth < 300 ? "compact" : "flexible",
-            callback: function (jeton) { finRobot(jeton); },
-            "error-callback": function () { finRobot(null, { code: "robot_erreur" }); return true; },
-            "timeout-callback": function () { finRobot(null, { code: "robot_delai" }); },
-            "before-interactive-callback": function () {
-              boite.classList.add("robot--visible");
-              dire("Coche la case de vérification pour continuer.");
-              boite.scrollIntoView({ block: "nearest" });
-            },
-            "after-interactive-callback": function () { boite.classList.remove("robot--visible"); dire(""); }
-          });
-        } else {
-          t.reset(robot.ids[boiteId]);
-        }
-        t.execute("#" + boiteId);
-      } catch (e) { finRobot(null, { code: "robot_erreur" }); }
+        etat.id = t.render("#" + boiteId, {
+          sitekey: CLE_ROBOT, language: "fr", theme: "light", appearance: "always",
+          size: boite.clientWidth && boite.clientWidth < 300 ? "compact" : "flexible",
+          callback: function (jeton) { etat.jeton = jeton; robot.code = null; majBoutons(); },
+          "expired-callback": function () { etat.jeton = null; majBoutons(); },
+          "timeout-callback": function () { etat.jeton = null; majBoutons(); try { t.reset(etat.id); } catch (e) {} },
+          "error-callback": function (code) { etat.jeton = null; robot.code = String(code || ""); majBoutons(); }
+        });
+      } catch (e) { delete robot.boites[boiteId]; }
+      majBoutons();
     });
   }
+  function prendreJeton(boiteId) {
+    var etat = robot.boites[boiteId];
+    if (!etat) return null;
+    var jeton = etat.jeton;
+    etat.jeton = null;
+    try { window.turnstile.reset(etat.id); } catch (e) {}
+    majBoutons();
+    return jeton;
+  }
+  $("etat-formulaire").addEventListener("focusin", function () { if (!session) monterRobot("robot"); });
+
+  var minuterieEnCours = false;
   function lancerMinuterie() {
     var bouton = $("bouton-renvoyer"), reste = 60;
     clearInterval(minuterie);
-    bouton.disabled = true;
+    minuterieEnCours = true; majBoutons();
     bouton.textContent = "Renvoyer le lien (dans " + reste + " s)";
     minuterie = setInterval(function () {
       reste -= 1;
-      if (reste <= 0) { clearInterval(minuterie); bouton.disabled = false; bouton.textContent = "Renvoyer le lien"; }
+      if (reste <= 0) { clearInterval(minuterie); minuterieEnCours = false; bouton.textContent = "Renvoyer le lien"; majBoutons(); }
       else bouton.textContent = "Renvoyer le lien (dans " + reste + " s)";
     }, 1000);
+    monterRobot("robot-2");
   }
 
   $("etat-formulaire").addEventListener("submit", function (ev) {
@@ -1082,6 +1082,7 @@ a.bouton{text-decoration:none}
       champ.focus(); return;
     }
     if (!modeReconnexion && !$("accord").checked) { erreur("formulaire-erreur", ACCORD_MANQUANT); return; }
+    if (robot.boites.robot && !robot.boites.robot.jeton) { erreur("formulaire-erreur", "Attends que la vérification anti-robot soit passée, juste au-dessus du bouton."); return; }
     occupe(bouton, true, "Envoi du lien…");
     envoyerLien(adresse, donnees, "robot").then(function () {
       emailEnAttente = adresse;
@@ -1090,7 +1091,7 @@ a.bouton{text-decoration:none}
       lancerMinuterie();
     }).catch(function (e) {
       erreur("formulaire-erreur", messageEnvoi(e));
-    }).then(function () { occupe(bouton, false); reglerFormulaire(); });
+    }).then(function () { occupe(bouton, false); reglerFormulaire(); majBoutons(); });
   });
 
   $("bouton-renvoyer").addEventListener("click", function () {
@@ -1099,7 +1100,7 @@ a.bouton{text-decoration:none}
     $("bouton-renvoyer").disabled = true;
     envoyerLien(dernierEnvoi.adresse, dernierEnvoi.donnees, "robot-2").then(lancerMinuterie).catch(function (e) {
       erreur("envoye-erreur", messageEnvoi(e));
-      $("bouton-renvoyer").disabled = false;
+      majBoutons();
     });
   });
 
