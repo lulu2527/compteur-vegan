@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Compteur vegan : combien sommes-nous ?</title>
-<meta name="description" content="Tu es vegan ? Compte-toi. Une adresse e-mail vérifiée, une personne, un compteur public.">
+<meta name="description" content="Tu es vegan ? Compte-toi : une adresse e-mail vérifiée, une personne. Pas encore vegan ? Trois premiers pas pour commencer.">
 <meta name="theme-color" content="#1DBF6B">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="Compteur vegan : combien sommes-nous ?">
-<meta property="og:description" content="Tu es vegan ? Compte-toi. Une adresse e-mail vérifiée, une personne, un compteur public.">
+<meta property="og:description" content="Tu es vegan ? Compte-toi : une adresse e-mail vérifiée, une personne. Pas encore vegan ? Trois premiers pas pour commencer.">
 <meta property="og:url" content="https://compteur-vegan.fr/">
 <meta property="og:image" content="https://compteur-vegan.fr/apercu.png">
 <meta property="og:image:width" content="1200">
@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="+1. Je suis vegan, compte-moi. Le compteur vegan.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://compteur-vegan.fr/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'unsafe-inline'; font-src https://cdn.jsdelivr.net; img-src 'self' data:; connect-src https://goxyeryjbldmmmtxczqd.supabase.co wss://goxyeryjbldmmmtxczqd.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdn.jsdelivr.net https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; style-src 'unsafe-inline'; font-src https://cdn.jsdelivr.net; img-src 'self' data:; connect-src https://goxyeryjbldmmmtxczqd.supabase.co wss://goxyeryjbldmmmtxczqd.supabase.co; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%231DBF6B'/%3E%3Ctext x='32' y='43' font-size='30' font-weight='800' text-anchor='middle' font-family='Arial,sans-serif' fill='%232A1338'%3E+1%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://goxyeryjbldmmmtxczqd.supabase.co" crossorigin>
@@ -106,6 +106,12 @@ a:hover{text-decoration-thickness:3px}
   letter-spacing:-.012em;
 }
 
+.palier{margin-top:clamp(1.5rem,3.5vw,2.25rem);max-width:31rem}
+.palier__barre{height:1.125rem;border:2px solid var(--aubergine);background:var(--papier)}
+.palier__plein{display:block;height:100%;width:0;background:var(--aubergine);transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.palier__texte{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem .625rem;margin:.625rem 0 0;font-weight:650;line-height:1.4}
+.palier__semaine{padding:0 .5rem;background:var(--curcuma);font-weight:750;white-space:nowrap}
+
 /* ---------- Bulletin (formulaire) ---------- */
 .bulletin{
   position:relative;
@@ -142,6 +148,7 @@ a:hover{text-decoration-thickness:3px}
 .bouton:disabled{opacity:.65;cursor:progress}
 .bouton--discret{background:transparent;color:var(--aubergine)}
 .bouton--discret:hover{background:var(--aubergine);border-color:var(--aubergine);color:var(--papier)}
+a.bouton{text-decoration:none}
 .lien{background:none;border:0;padding:0;font:inherit;font-weight:600;color:inherit;cursor:pointer;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
 .lien:hover{text-decoration-thickness:3px}
 .lien:disabled{opacity:.6;cursor:default;text-decoration:none}
@@ -159,6 +166,9 @@ a:hover{text-decoration-thickness:3px}
 .sceau.tamponne{animation:tampon .45s cubic-bezier(.2,1.5,.4,1)}
 @keyframes tampon{0%{transform:rotate(-14deg) scale(1.9);opacity:0}60%{opacity:1}100%{transform:rotate(9deg) scale(1)}}
 .sceau text{font-family:var(--titre);font-weight:800;font-stretch:75%;fill:var(--aubergine);text-anchor:middle}
+.bulletin .porte{margin:1.125rem 0 0;padding-top:1.125rem;border-top:2px solid var(--aubergine)}
+.porte .bouton{margin-top:0;font-size:1.0625rem;text-wrap:balance}
+.robot--visible{margin-top:.875rem}
 
 /* ---------- Blocs ---------- */
 .bloc{padding-block:clamp(3.5rem,9vw,7rem)}
@@ -183,6 +193,11 @@ a:hover{text-decoration-thickness:3px}
 .bouton-lien{display:inline-block;background:var(--papier);color:var(--aubergine);font-weight:750;padding:.85rem 1.15rem;text-decoration:none;border:2px solid var(--papier);overflow-wrap:anywhere}
 .bouton-lien:hover{background:var(--curcuma);border-color:var(--curcuma)}
 
+.commencer{background:var(--chloro)}
+.commencer .raison dd a{font-weight:650}
+.commencer__retour{font-size:1.25rem;line-height:1.45;font-weight:650;margin:2.75rem 0 0}
+.commencer .bouton{max-width:24rem;margin-top:1.25rem}
+
 .fonctionnement__grille{display:grid;grid-template-columns:minmax(0,1fr);gap:2.5rem 4rem}
 .etapes{list-style:none;margin:0;padding:0;counter-reset:etape;border-bottom:2px solid var(--aubergine);align-self:start}
 .etapes li{counter-increment:etape;display:grid;grid-template-columns:2.75rem minmax(0,1fr);gap:1rem;align-items:start;padding-block:1.125rem;border-top:2px solid var(--aubergine)}
@@ -190,6 +205,11 @@ a:hover{text-decoration-thickness:3px}
 .etapes strong{display:block;font-size:1.25rem;line-height:1.25;font-weight:750}
 .donnees h3{font-size:1.25rem;line-height:1.25;font-weight:750;margin:0 0 .75rem}
 .donnees p{margin:0 0 1rem;max-width:36rem}
+.donnees a{font-weight:650}
+.mentions{padding-top:0}
+.mentions .cadre{position:relative;padding-top:clamp(3.5rem,9vw,7rem)}
+.mentions .cadre::before{content:"";position:absolute;top:0;left:clamp(1.25rem,4vw,3rem);right:clamp(1.25rem,4vw,3rem);border-top:2px solid var(--aubergine)}
+.mentions h2{font-size:clamp(2rem,1.3rem + 3.2vw,3.5rem);margin-bottom:.75em}
 
 .pied{background:var(--chloro);padding-block:2.25rem;font-size:.9375rem}
 .pied p{margin:0 0 .5rem;max-width:44rem}
@@ -203,6 +223,8 @@ a:hover{text-decoration-thickness:3px}
 .partage .actions{font-size:1rem}
 .partage__statut{font-weight:650;margin:1rem 0 0;min-height:1.55em}
 .partage .aide{max-width:34rem}
+.partage h3{font-size:1.25rem;line-height:1.25;font-weight:750;margin:2.25rem 0 0}
+.partage h3 + .actions{margin-top:.75rem}
 .partage__apercu{display:block;justify-self:start;width:16rem;max-width:100%;height:auto;aspect-ratio:9/16;border:2px solid var(--aubergine);box-shadow:.5rem .5rem 0 var(--aubergine);transform:rotate(2deg);background:var(--chloro)}
 
 .depliant .chapo{margin-bottom:1.5rem}
@@ -218,8 +240,10 @@ a:hover{text-decoration-thickness:3px}
 .face__voile p{margin:0;font-weight:650;max-width:18rem}
 .face__voile .bouton{width:auto;margin:0;padding-inline:1.5rem;background:var(--curcuma);border-color:var(--curcuma);color:var(--aubergine)}
 .face__voile .bouton:hover{background:var(--papier);border-color:var(--papier);color:var(--aubergine)}
-.etiquette{margin-top:clamp(3.5rem,8vw,5.5rem);padding-top:clamp(2.5rem,6vw,4rem);border-top:2px solid var(--aubergine)}
-.etiquette h3{font-family:var(--titre);font-weight:800;font-stretch:75%;font-size:clamp(2rem,1.3rem + 3.2vw,3.5rem);line-height:.96;letter-spacing:-.01em;margin:0 0 1.75rem}
+.faces--a5{max-width:46rem}
+.faces--a5 .face__feuille{aspect-ratio:1118/1588}
+.etiquette,.piece{margin-top:clamp(3.5rem,8vw,5.5rem);padding-top:clamp(2.5rem,6vw,4rem);border-top:2px solid var(--aubergine)}
+.etiquette h3,.piece h3,.piece__titre{font-family:var(--titre);font-weight:800;font-stretch:75%;font-size:clamp(2rem,1.3rem + 3.2vw,3.5rem);line-height:.96;letter-spacing:-.01em;margin:0 0 1.75rem}
 .etiquette__grille{display:grid;grid-template-columns:minmax(0,1fr);gap:2.25rem 3.5rem;align-items:start}
 .etiquette__feuille{display:block;box-sizing:border-box;width:min(100%,19rem);padding:1.5rem;border:2px solid var(--aubergine);box-shadow:.5rem .5rem 0 var(--aubergine);background:var(--aubergine);transform:rotate(-1deg)}
 .etiquette__feuille img{display:block;width:100%;height:auto}
@@ -251,6 +275,7 @@ a:hover{text-decoration-thickness:3px}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .compte__nombre.saute,.sceau.tamponne{animation:none}
+  .palier__plein{transition:none}
 }
 </style>
 </head>
@@ -271,11 +296,17 @@ a:hover{text-decoration-thickness:3px}
     </nav>
 
     <div class="affiche__grille">
+      <div class="affiche__compte">
       <h1 class="compte" id="compteur">
         <span class="compte__nombre" id="nombre" aria-hidden="true">–</span>
         <span class="compte__phrase" id="phrase" aria-hidden="true">vegans,<br>on se compte.</span>
         <span class="sr" id="compte-lu" aria-live="polite">Chargement du compteur vegan.</span>
       </h1>
+        <div class="palier" id="palier" hidden>
+          <div class="palier__barre" aria-hidden="true"><span class="palier__plein" id="palier-plein"></span></div>
+          <p class="palier__texte"><span id="palier-texte"></span><span class="palier__semaine" id="palier-semaine" hidden></span></p>
+        </div>
+      </div>
 
       <section class="bulletin" id="bulletin" aria-label="Te compter">
         <svg class="sceau" id="sceau" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
@@ -313,11 +344,13 @@ a:hover{text-decoration-thickness:3px}
           <input id="email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="prenom@exemple.fr" required aria-describedby="email-aide">
           <label class="accord" id="formulaire-accord"><input id="accord" type="checkbox" required><span>J'accepte que mon prénom, ma date de naissance, mon adresse e-mail et mon nom, si je le donne, soient gardés dans une base privée, comme expliqué dans <a href="#fonctionnement">Tes données</a>.</span></label>
           <p class="erreur" id="formulaire-erreur" role="alert" hidden></p>
+          <div class="robot" id="robot"></div>
           <button class="bouton" id="bouton-envoyer" type="submit">Je suis vegan, compte-moi</button>
           <p class="aide" id="email-aide">Tu reçois un lien de vérification. Un clic dessus et tu es dans le compteur.</p>
           <ul class="actions">
             <li><button class="lien" id="bouton-mode" type="button">Déjà dans le compteur&nbsp;? Me reconnecter</button></li>
           </ul>
+          <p class="porte"><a class="bouton bouton--discret" href="#commencer">Pas encore vegan&nbsp;? Commence ici</a></p>
         </form>
 
         <div id="etat-envoye" hidden>
@@ -328,6 +361,7 @@ a:hover{text-decoration-thickness:3px}
             <li><button class="lien" id="bouton-renvoyer" type="button" disabled>Renvoyer le lien</button></li>
             <li><button class="lien" id="bouton-changer" type="button">Utiliser une autre adresse</button></li>
           </ul>
+          <div class="robot" id="robot-2"></div>
           <p class="erreur" id="envoye-erreur" role="alert" hidden></p>
         </div>
 
@@ -363,6 +397,7 @@ a:hover{text-decoration-thickness:3px}
           <div class="suite">
             <h3>Et maintenant&nbsp;?</h3>
             <ul>
+              <li><a href="#partager">Envoie le lien à un proche</a>, par message.</li>
               <li><a href="#depliant">Fais passer le dépliant</a>, à lire ou à imprimer.</li>
               <li><a href="https://vegan-pratique.fr/veggie-challenge" target="_blank" rel="noopener noreferrer">Propose le Veggie Challenge</a> à un proche&nbsp;: 21&nbsp;jours, gratuit.</li>
               <li><a href="https://jointhecube.com" target="_blank" rel="noopener noreferrer">Rejoins un Cube of Truth</a> près de chez toi.</li>
@@ -448,11 +483,41 @@ a:hover{text-decoration-thickness:3px}
     </div>
   </section>
 
+  <section class="bloc commencer" id="commencer">
+    <div class="cadre">
+      <h2>Pas encore vegan&nbsp;? Commence ici</h2>
+      <p class="chapo">Personne ne change en un jour. Trois premiers pas, dans l'ordre que tu veux.</p>
+      <dl class="raisons">
+        <div class="raison">
+          <dt>Regarde</dt>
+          <dd><cite>Dominion</cite>, un documentaire de 2018 sur ce que vivent les animaux d'élevage. Deux heures, en accès libre. Ses images sont dures.
+            <span class="source"><a href="https://cubeoftruth.com/av" target="_blank" rel="noopener noreferrer">Voir <cite>Dominion</cite><span class="sr"> (nouvel onglet)</span></a></span>
+          </dd>
+        </div>
+        <div class="raison">
+          <dt>Essaie</dt>
+          <dd>Le Veggie Challenge de L214&nbsp;: un e-mail chaque matin pendant 21&nbsp;jours, avec des recettes, des astuces et des repères de nutrition. C'est gratuit.
+            <span class="source"><a href="https://vegan-pratique.fr/veggie-challenge/" target="_blank" rel="noopener noreferrer">S'inscrire au Veggie Challenge<span class="sr"> (nouvel onglet)</span></a></span>
+          </dd>
+        </div>
+        <div class="raison">
+          <dt>Remplace</dt>
+          <dd>Un repas à la fois&nbsp;: lait végétal, légumineuses, tofu. Les recettes et les conseils sont sur Vegan Pratique, le site pratique de L214. Pense à la vitamine B12, à prendre en complément.
+            <span class="source"><a href="https://vegan-pratique.fr/" target="_blank" rel="noopener noreferrer">Aller sur vegan-pratique.fr<span class="sr"> (nouvel onglet)</span></a></span>
+          </dd>
+        </div>
+      </dl>
+      <p class="commencer__retour">Et le jour où tu y es, reviens te compter.</p>
+      <a class="bouton" href="#compteur">Revenir au compteur</a>
+    </div>
+  </section>
+
   <section class="bloc depliant" id="depliant">
     <div class="cadre">
-      <h2>Le dépliant, à lire et à imprimer</h2>
-      <p class="chapo">Le même que sur papier. Lis-le ici, télécharge-le, fais-le passer.</p>
-      <p class="alerte">L'intérieur et le PDF montrent des photos d'abattoir et d'élevage prises par L214.</p>
+      <h2>À imprimer et à faire passer</h2>
+      <p class="chapo">Un dépliant, un flyer et une étiquette. Lis-les ici, télécharge-les, fais-les passer.</p>
+      <p class="alerte">L'intérieur du dépliant, le recto du flyer et leurs PDF montrent des photos d'abattoir et d'élevage prises par L214.</p>
+      <h3 class="piece__titre">Le dépliant 3&nbsp;volets</h3>
       <div class="faces">
         <figure class="face">
           <figcaption>Extérieur</figcaption>
@@ -475,6 +540,30 @@ a:hover{text-decoration-thickness:3px}
         <li><a class="lien" href="depliant-vegan.pdf" target="_blank" rel="noopener">Ouvrir le PDF dans un nouvel onglet</a></li>
       </ul>
       <p class="aide">Pour l'imprimer&nbsp;: A4 paysage, recto verso en retournant sur les bords courts, puis pli en trois. Photos&nbsp;: L214 – Éthique &amp; animaux.</p>
+      <div class="piece" id="flyer">
+        <h3>Le flyer A5, recto verso</h3>
+        <div class="faces faces--a5">
+          <figure class="face">
+            <figcaption>Recto</figcaption>
+            <div class="face__feuille">
+              <div class="face__voile" id="recto-voile">
+                <p>Images difficiles à regarder.</p>
+                <button class="bouton" id="bouton-recto" type="button">Afficher le recto</button>
+              </div>
+              <a id="recto-lien" href="flyer-recto.jpg" target="_blank" rel="noopener" hidden><img id="recto-image" width="1118" height="1588" decoding="async" alt="Recto du flyer&nbsp;: «&nbsp;Vérité&nbsp;». Viande, œufs, lait&nbsp;: trois photos de L214 et les pratiques courantes de chaque filière. 3&nbsp;millions d'animaux tués chaque jour dans les abattoirs français."><span class="sr"> (agrandir, nouvel onglet)</span></a>
+            </div>
+          </figure>
+          <figure class="face">
+            <figcaption>Verso</figcaption>
+            <a class="face__feuille" href="flyer-verso.jpg" target="_blank" rel="noopener"><img src="flyer-verso.jpg" width="1118" height="1588" loading="lazy" decoding="async" alt="Verso du flyer&nbsp;: trois questions, les raisons de devenir végane et trois QR codes, vers Dominion, le Veggie Challenge et le compteur."><span class="sr"> (agrandir, nouvel onglet)</span></a>
+          </figure>
+        </div>
+        <a class="bouton" href="flyer-a5.pdf" download>Télécharger le flyer (PDF, 0,4&nbsp;Mo)</a>
+        <ul class="actions">
+          <li><a class="lien" href="flyer-a5.pdf" target="_blank" rel="noopener">Ouvrir le PDF dans un nouvel onglet</a></li>
+        </ul>
+        <p class="aide">Pour l'imprimer&nbsp;: format A5, recto verso en retournant sur les bords longs. Photos&nbsp;: L214 – Éthique &amp; animaux.</p>
+      </div>
       <div class="etiquette" id="etiquette">
         <h3>L'étiquette à poser sur les barquettes de viande</h3>
         <div class="etiquette__grille">
@@ -496,14 +585,19 @@ a:hover{text-decoration-thickness:3px}
     <div class="cadre partage__grille">
       <div>
         <h2>Partage le compteur</h2>
-        <p class="chapo">Une image au format story, avec le total du moment, prête pour Instagram.</p>
+        <p class="chapo">Une image au format story pour Instagram, avec le total du moment, ou le lien du site à envoyer à un proche.</p>
         <button class="bouton" id="bouton-instagram" type="button">Partager sur Instagram</button>
         <button class="bouton" id="bouton-image" type="button">Télécharger l'image</button>
+        <p class="aide">Sur téléphone, choisis Instagram dans le menu de partage. Sur ordinateur, l'image se télécharge&nbsp;: envoie-la sur ton téléphone pour la publier. Dans ta story, ajoute le sticker «&nbsp;Lien&nbsp;» vers le site.</p>
+        <h3>Envoyer le lien</h3>
         <ul class="actions">
+          <li><a class="lien" id="lien-whatsapp" href="https://wa.me/?text=https%3A%2F%2Fcompteur-vegan.fr%2F" target="_blank" rel="noopener noreferrer">Par WhatsApp<span class="sr"> (nouvel onglet)</span></a></li>
+          <li id="ligne-messenger" hidden><a class="lien" id="lien-messenger" href="#partager">Par Messenger</a></li>
+          <li id="ligne-sms" hidden><a class="lien" id="lien-sms" href="#partager">Par SMS</a></li>
+          <li id="ligne-autre" hidden><button class="lien" id="bouton-autre" type="button">Par une autre application</button></li>
           <li><button class="lien" id="bouton-lien" type="button">Copier le lien du site</button></li>
         </ul>
         <p class="partage__statut" id="partage-statut" role="status"></p>
-        <p class="aide">Sur téléphone, choisis Instagram dans le menu de partage. Sur ordinateur, l'image se télécharge&nbsp;: envoie-la sur ton téléphone pour la publier. Dans ta story, ajoute le sticker «&nbsp;Lien&nbsp;» vers le site.</p>
       </div>
       <canvas class="partage__apercu" id="partage-toile" width="1080" height="1920" role="img" aria-label="Aperçu de l'image à partager"></canvas>
     </div>
@@ -521,10 +615,34 @@ a:hover{text-decoration-thickness:3px}
         <div class="donnees">
           <h3>Ce que le site garde sur toi</h3>
           <p>Ton prénom, ta date de naissance, ton adresse e-mail, la date de ton entrée dans le compteur, et ton nom si tu le donnes. Ces informations vont dans une base privée, visible seulement par le responsable du site. Le compteur n'affiche qu'un total&nbsp;: aucun nom, aucune adresse.</p>
-          <p>Elles servent à compter chaque personne une seule fois et à connaître l'âge des inscrits. Elles ne sont ni publiées, ni partagées, ni revendues, et tu ne reçois aucun autre e-mail que les liens de connexion que tu demandes. Pas de publicité, pas de traceur.</p>
+          <p>Elles servent à compter chaque personne une seule fois et à connaître l'âge des inscrits. Elles ne sont ni publiées, ni partagées, ni revendues, et tu ne reçois aucun autre e-mail que les liens de connexion que tu demandes. Pas de publicité, pas de traceur publicitaire.</p>
           <p>Trois personnes au plus sont comptées par connexion internet. Pour le vérifier, le site garde une empreinte brouillée de ton adresse IP, jamais l'adresse elle-même. L'inscription est ouverte à partir de 15&nbsp;ans.</p>
+          <p>Quand tu commences à remplir le bulletin, la page charge Turnstile, un service de Cloudflare qui vérifie que la demande de lien ne vient pas d'un robot. Cloudflare reçoit pour cela ton adresse IP et des informations techniques sur ton navigateur.</p>
           <p>Tu peux te retirer du compteur ou supprimer ton compte quand tu veux, depuis le bulletin en haut de cette page. La suppression efface toutes ces informations.</p>
-          <p>Les données sont hébergées par Supabase, à Paris. La page est servie par GitHub Pages, et la police d'écriture par jsDelivr.</p>
+          <p>Les données sont hébergées par Supabase, à Paris. La page est servie par GitHub Pages, la police d'écriture par jsDelivr, et les e-mails partent par Brevo. Le détail est dans les <a href="#mentions">mentions légales</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloc mentions" id="mentions">
+    <div class="cadre">
+      <h2>Mentions légales</h2>
+      <div class="fonctionnement__grille">
+        <div class="donnees">
+          <h3>Qui tient ce site</h3>
+          <p>Ce site est édité à titre personnel par Lucas Delrue, qui en est le directeur de la publication. Ce n'est ni une entreprise ni une association.</p>
+          <p>Pour le joindre&nbsp;: <a href="mailto:vegancompteur@gmail.com">vegancompteur@gmail.com</a>.</p>
+          <p>Les pages sont hébergées par GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis, téléphone +1&nbsp;877&nbsp;448&nbsp;4820 (service GitHub Pages).</p>
+          <p>Les photos du dépliant et du flyer viennent de L214 – Éthique &amp; animaux. Le site n'a aucun lien officiel avec L214 ni avec Anonymous for the Voiceless.</p>
+        </div>
+        <div class="donnees">
+          <h3>Tes données, tes droits</h3>
+          <p>Lucas Delrue est le responsable du fichier des inscrits. Ce fichier sert à compter chaque personne une seule fois et à connaître l'âge des inscrits. Il repose sur ton accord, donné en cochant la case du bulletin.</p>
+          <p>Tes informations sont gardées tant que ton compte existe. Si tu demandes un lien sans jamais cliquer dessus, ou si tu te retires du compteur sans supprimer ton compte, ta fiche et ton adresse restent enregistrées jusqu'à la suppression du compte.</p>
+          <p>Tu peux demander à voir tes informations, les faire corriger ou effacer, et retirer ton accord à tout moment, en écrivant à <a href="mailto:vegancompteur@gmail.com">vegancompteur@gmail.com</a>. La réponse arrive dans un délai d'un mois. Tu peux aussi supprimer ton compte toi-même, depuis le bulletin en haut de la page. Si la réponse ne te convient pas, tu peux saisir la CNIL, sur <a href="https://www.cnil.fr/" target="_blank" rel="noopener noreferrer">cnil.fr<span class="sr"> (nouvel onglet)</span></a>.</p>
+          <p>Prestataires techniques&nbsp;: Supabase pour la base de données, à Paris&nbsp;; Brevo pour l'envoi des liens par e-mail&nbsp;; GitHub Pages pour les pages&nbsp;; jsDelivr pour la police d'écriture et une bibliothèque&nbsp;; Cloudflare Turnstile pour la vérification anti-robot. GitHub, Supabase et Cloudflare sont des sociétés américaines&nbsp;: ton adresse IP peut être traitée hors de l'Union européenne.</p>
+          <p>Le site ne dépose aucun cookie publicitaire. Il garde seulement, dans ton navigateur, de quoi te laisser connecté.</p>
         </div>
       </div>
     </div>
@@ -534,7 +652,8 @@ a:hover{text-decoration-thickness:3px}
 <footer class="pied">
   <div class="cadre">
     <p class="pied__nom">Compteur vegan</p>
-    <p>Site indépendant, tenu par un particulier. Il n'a aucun lien officiel avec L214 ni avec Anonymous for the Voiceless.</p>
+    <p>Site indépendant, tenu à titre personnel par Lucas Delrue. Il n'a aucun lien officiel avec L214 ni avec Anonymous for the Voiceless.</p>
+    <p><a href="#mentions">Mentions légales</a>. Contact&nbsp;: <a href="mailto:vegancompteur@gmail.com">vegancompteur@gmail.com</a>.</p>
     <p id="pied-code" hidden>Le code de cette page est public&nbsp;: <a id="pied-code-lien" href="#" target="_blank" rel="noopener noreferrer">le lire sur GitHub</a>.</p>
   </div>
 </footer>
@@ -573,6 +692,8 @@ a:hover{text-decoration-thickness:3px}
   var DATE_ISO = /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/;
   var ACCORD_MANQUANT = "Coche la case pour accepter que tes informations soient enregistrées.";
   var minuterie = null;
+  var CLE_ROBOT = "0x4AAAAAAGunZ8prn8Qh8xku"; // clé publique Turnstile (Cloudflare), faite pour être visible
+  var PALIERS = [10, 25, 50, 100, 250, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000, 250000, 500000, 1000000];
 
   /* ---------- Affichage ---------- */
 
@@ -657,6 +778,26 @@ a:hover{text-decoration-thickness:3px}
     compteLu.textContent = "Le compteur ne répond pas pour l'instant. Recharge la page dans un moment.";
   }
 
+  /* ---------- Palier : le prochain cap, et ce qui a bougé cette semaine ---------- */
+
+  function chiffres(n) {
+    return format.format(n).split(String.fromCharCode(8239)).join(INSECABLE).split(String.fromCharCode(8201)).join(INSECABLE);
+  }
+  function prochainPalier(n) {
+    for (var i = 0; i < PALIERS.length; i++) if (PALIERS[i] > n) return PALIERS[i];
+    return (Math.floor(n / 1000000) + 1) * 1000000;
+  }
+  function ecrirePalier(n, semaine) {
+    var but = prochainPalier(n), tag = $("palier-semaine");
+    $("palier-plein").style.width = (n > 0 ? Math.max(2, Math.round(n / but * 1000) / 10) : 0) + "%";
+    $("palier-texte").textContent = n === 0
+      ? "Premier palier" + INSECABLE + ": " + chiffres(but) + " personnes."
+      : "Encore " + chiffres(but - n) + " pour atteindre " + chiffres(but) + ".";
+    tag.textContent = "+" + chiffres(semaine) + " cette semaine";
+    tag.hidden = !(semaine > 0);
+    $("palier").hidden = false;
+  }
+
   /* ---------- Sans la bibliothèque, pas de compteur ---------- */
 
   if (!window.supabase || !window.supabase.createClient) {
@@ -674,10 +815,21 @@ a:hover{text-decoration-thickness:3px}
 
   var premierTotal = true;
   function lireTotal() {
+    return sb.rpc("compteur_stats").then(function (r) {
+      var d = r.data;
+      if (r.error || !d || typeof d.total !== "number") return lireTotalSeul();
+      afficherTotal(d.total, { compterDepuisZero: premierTotal });
+      premierTotal = false;
+      ecrirePalier(d.total, typeof d.semaine === "number" ? d.semaine : 0);
+    }, lireTotalSeul);
+  }
+  // Secours : l'ancienne fonction, qui ne rend que le total.
+  function lireTotalSeul() {
     return sb.rpc("vegan_count").then(function (r) {
       if (r.error || typeof r.data !== "number") { totalInjoignable(); return; }
       afficherTotal(r.data, { compterDepuisZero: premierTotal });
       premierTotal = false;
+      ecrirePalier(r.data, 0);
     }, totalInjoignable);
   }
   lireTotal();
@@ -745,6 +897,7 @@ a:hover{text-decoration-thickness:3px}
   function afficherEtat(celebrer) {
     ecrireEmail();
     preparerImage();
+    reglerLiens();
     if (!session) {
       $("etat-verifie").reset();
       sceau("1 e-mail", "= 1 personne", false);
@@ -834,14 +987,74 @@ a:hover{text-decoration-thickness:3px}
     if (code === "email_address_not_authorized") return "L'envoi des e-mails n'est pas encore ouvert à tout le monde sur ce site. Reviens très bientôt.";
     if (code === "over_email_send_rate_limit" || (e && e.status === 429)) return "Trop de liens demandés pour l'instant. Réessaie dans quelques minutes.";
     if (code === "email_address_invalid" || code === "validation_failed") return "Cette adresse ne passe pas. Vérifie qu'elle est bien écrite.";
+    if (code === "captcha_failed" || code.indexOf("robot_") === 0) return "La vérification anti-robot n'est pas passée. Recharge la page et réessaie. Si tu as un bloqueur de publicité, coupe-le pour ce site.";
     return "Le lien n'a pas pu partir. Vérifie ta connexion et réessaie.";
   }
-  function envoyerLien(adresse, donnees) {
+  function envoyerLien(adresse, donnees, boiteRobot) {
     var options = { emailRedirectTo: PAGE, shouldCreateUser: true };
     if (donnees) options.data = donnees;
     dernierEnvoi = { adresse: adresse, donnees: donnees || null };
-    return sb.auth.signInWithOtp({ email: adresse, options: options })
-      .then(function (r) { if (r.error) throw r.error; });
+    return jetonRobot(boiteRobot).then(function (jeton) {
+      if (jeton) options.captchaToken = jeton;
+      return sb.auth.signInWithOtp({ email: adresse, options: options });
+    }).then(function (r) { if (r.error) throw r.error; });
+  }
+
+  /* ---------- Anti-robot : Turnstile (Cloudflare), invisible sauf en cas de doute ---------- */
+
+  var robot = { ids: {}, attente: null, charge: null };
+  // Le script de Cloudflare ne se charge que lorsque quelqu'un commence à remplir le bulletin.
+  function chargerRobot() {
+    if (!CLE_ROBOT) return Promise.resolve();
+    if (!robot.charge) robot.charge = new Promise(function (fini) {
+      var s = document.createElement("script");
+      s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+      s.async = true; s.onload = fini; s.onerror = fini;
+      document.head.appendChild(s);
+      setTimeout(fini, 8000);
+    });
+    return robot.charge;
+  }
+  $("bulletin").addEventListener("focusin", function () { if (!session) chargerRobot(); });
+  function finRobot(jeton, echec) {
+    var a = robot.attente;
+    robot.attente = null;
+    if (!a) return;
+    clearTimeout(a.delai);
+    if (echec) a.ko(echec); else a.ok(jeton);
+  }
+  // Promet un jeton neuf pour chaque demande de lien. Si le script de Cloudflare n'est pas là, la demande part sans jeton.
+  // La case de vérification, quand Cloudflare en demande une, s'affiche dans la boîte de l'écran en cours.
+  function jetonRobot(boiteId) {
+    return chargerRobot().then(function () { return demanderJeton(boiteId); });
+  }
+  function demanderJeton(boiteId) {
+    var t = window.turnstile, boite = $(boiteId);
+    if (!CLE_ROBOT || !t || !t.render) return null;
+    return new Promise(function (ok, ko) {
+      finRobot(null, { code: "robot_remplace" });
+      robot.attente = { ok: ok, ko: ko, delai: setTimeout(function () { finRobot(null, { code: "robot_delai" }); }, 60000) };
+      try {
+        if (!(boiteId in robot.ids)) {
+          robot.ids[boiteId] = t.render("#" + boiteId, {
+            sitekey: CLE_ROBOT, language: "fr", theme: "light", appearance: "interaction-only", execution: "execute",
+            size: boite.clientWidth && boite.clientWidth < 300 ? "compact" : "flexible",
+            callback: function (jeton) { finRobot(jeton); },
+            "error-callback": function () { finRobot(null, { code: "robot_erreur" }); return true; },
+            "timeout-callback": function () { finRobot(null, { code: "robot_delai" }); },
+            "before-interactive-callback": function () {
+              boite.classList.add("robot--visible");
+              dire("Coche la case de vérification pour continuer.");
+              boite.scrollIntoView({ block: "nearest" });
+            },
+            "after-interactive-callback": function () { boite.classList.remove("robot--visible"); dire(""); }
+          });
+        } else {
+          t.reset(robot.ids[boiteId]);
+        }
+        t.execute("#" + boiteId);
+      } catch (e) { finRobot(null, { code: "robot_erreur" }); }
+    });
   }
   function lancerMinuterie() {
     var bouton = $("bouton-renvoyer"), reste = 60;
@@ -870,7 +1083,7 @@ a:hover{text-decoration-thickness:3px}
     }
     if (!modeReconnexion && !$("accord").checked) { erreur("formulaire-erreur", ACCORD_MANQUANT); return; }
     occupe(bouton, true, "Envoi du lien…");
-    envoyerLien(adresse, donnees).then(function () {
+    envoyerLien(adresse, donnees, "robot").then(function () {
       emailEnAttente = adresse;
       erreur("envoye-erreur", "");
       afficherEtat();
@@ -884,7 +1097,7 @@ a:hover{text-decoration-thickness:3px}
     if (!dernierEnvoi) return;
     erreur("envoye-erreur", "");
     $("bouton-renvoyer").disabled = true;
-    envoyerLien(dernierEnvoi.adresse, dernierEnvoi.donnees).then(lancerMinuterie).catch(function (e) {
+    envoyerLien(dernierEnvoi.adresse, dernierEnvoi.donnees, "robot-2").then(lancerMinuterie).catch(function (e) {
       erreur("envoye-erreur", messageEnvoi(e));
       $("bouton-renvoyer").disabled = false;
     });
@@ -1055,6 +1268,25 @@ a:hover{text-decoration-thickness:3px}
     copie.then(function () { annoncerPartage("Lien copié."); }, function () { annoncerPartage("Copie l'adresse du site : " + PAGE); });
   });
 
+  /* ---------- Envoyer le lien : WhatsApp partout ; SMS, Messenger et les autres applis sur téléphone ---------- */
+
+  function phrasePartage() {
+    return engagement ? "Je suis dans le compteur vegan. Et toi ?" : "Le compteur vegan : combien sommes-nous ?";
+  }
+  function reglerLiens() {
+    var message = encodeURIComponent(phrasePartage() + " " + PAGE);
+    $("lien-whatsapp").href = "https://wa.me/?text=" + message;
+    $("lien-sms").href = "sms:?&body=" + message;
+    $("lien-messenger").href = "fb-messenger://share/?link=" + encodeURIComponent(PAGE);
+  }
+  $("ligne-sms").hidden = !surTelephone;
+  $("ligne-messenger").hidden = !surTelephone;
+  $("ligne-autre").hidden = !(surTelephone && navigator.share);
+  reglerLiens();
+  $("bouton-autre").addEventListener("click", function () {
+    navigator.share({ title: "Compteur vegan", text: phrasePartage(), url: PAGE }).then(function () { annoncerPartage(""); }, function () {});
+  });
+
   var actionEnAttente = null;
   function demanderConfirmation(action) {
     actionEnAttente = action;
@@ -1101,15 +1333,18 @@ a:hover{text-decoration-thickness:3px}
   $("bouton-deconnexion-1").addEventListener("click", seDeconnecter);
   $("bouton-deconnexion-2").addEventListener("click", seDeconnecter);
 
-  /* ---------- Dépliant : l'intérieur ne se charge que sur demande ---------- */
+  /* ---------- Dépliant et flyer : les photos ne se chargent que sur demande ---------- */
 
-  $("bouton-interieur").addEventListener("click", function () {
-    var lien = $("interieur-lien");
-    $("interieur-image").src = lien.getAttribute("href");
-    $("interieur-voile").hidden = true;
-    lien.hidden = false;
-    lien.focus();
-  });
+  function devoiler(bouton, voile, lien, image) {
+    $(bouton).addEventListener("click", function () {
+      $(image).src = $(lien).getAttribute("href");
+      $(voile).hidden = true;
+      $(lien).hidden = false;
+      $(lien).focus();
+    });
+  }
+  devoiler("bouton-interieur", "interieur-voile", "interieur-lien", "interieur-image");
+  devoiler("bouton-recto", "recto-voile", "recto-lien", "recto-image");
 
   /* ---------- Lien vers le code source ---------- */
 
