@@ -516,8 +516,8 @@ a.bouton{text-decoration:none}
   <section class="bloc depliant" id="depliant">
     <div class="cadre">
       <h2>À imprimer et à faire passer</h2>
-      <p class="chapo">Un dépliant, un flyer, une affiche et une étiquette. Lis-les ici, télécharge-les, fais-les passer.</p>
-      <p class="alerte">L'intérieur du dépliant, le recto du flyer et leurs PDF montrent des photos d'abattoir et d'élevage prises par L214.</p>
+      <p class="chapo">Un dépliant, une affiche et une étiquette. Lis-les ici, télécharge-les, fais-les passer.</p>
+      <p class="alerte">L'intérieur du dépliant et son PDF montrent des photos d'abattoir et d'élevage prises par L214.</p>
       <h3 class="piece__titre">Le dépliant 3&nbsp;volets</h3>
       <div class="faces">
         <figure class="face">
@@ -541,30 +541,6 @@ a.bouton{text-decoration:none}
         <li><a class="lien" href="depliant-vegan.pdf" target="_blank" rel="noopener">Ouvrir le PDF dans un nouvel onglet</a></li>
       </ul>
       <p class="aide">Pour l'imprimer&nbsp;: A4 paysage, recto verso en retournant sur les bords courts, puis pli en trois. Photos&nbsp;: L214 – Éthique &amp; animaux.</p>
-      <div class="piece" id="flyer">
-        <h3>Le flyer A5, recto verso</h3>
-        <div class="faces faces--a5">
-          <figure class="face">
-            <figcaption>Recto</figcaption>
-            <div class="face__feuille">
-              <div class="face__voile" id="recto-voile">
-                <p>Images difficiles à regarder.</p>
-                <button class="bouton" id="bouton-recto" type="button">Afficher le recto</button>
-              </div>
-              <a id="recto-lien" href="flyer-recto.jpg" target="_blank" rel="noopener" hidden><img id="recto-image" width="1118" height="1588" decoding="async" alt="Recto du flyer&nbsp;: «&nbsp;Vérité&nbsp;». Viande, œufs, lait&nbsp;: trois photos de L214 et les pratiques courantes de chaque filière. 3&nbsp;millions d'animaux tués chaque jour dans les abattoirs français."><span class="sr"> (agrandir, nouvel onglet)</span></a>
-            </div>
-          </figure>
-          <figure class="face">
-            <figcaption>Verso</figcaption>
-            <a class="face__feuille" href="flyer-verso.jpg" target="_blank" rel="noopener"><img src="flyer-verso.jpg" width="1118" height="1588" loading="lazy" decoding="async" alt="Verso du flyer&nbsp;: trois questions, les raisons de devenir végane et trois QR codes, vers Dominion, le Veggie Challenge et le compteur."><span class="sr"> (agrandir, nouvel onglet)</span></a>
-          </figure>
-        </div>
-        <a class="bouton" href="flyer-a5.pdf" download>Télécharger le flyer (PDF, 0,4&nbsp;Mo)</a>
-        <ul class="actions">
-          <li><a class="lien" href="flyer-a5.pdf" target="_blank" rel="noopener">Ouvrir le PDF dans un nouvel onglet</a></li>
-        </ul>
-        <p class="aide">Pour l'imprimer&nbsp;: format A5, recto verso en retournant sur les bords longs. Photos&nbsp;: L214 – Éthique &amp; animaux.</p>
-      </div>
       <div class="piece" id="flowchart">
         <h3>Le flowchart d'Anonymous for the Voiceless</h3>
         <div class="etiquette__grille">
@@ -646,7 +622,7 @@ a.bouton{text-decoration:none}
           <p>Ce site est édité à titre personnel par Lucas Delrue, qui en est le directeur de la publication. Ce n'est ni une entreprise ni une association.</p>
           <p>Pour le joindre&nbsp;: <a href="mailto:vegancompteur@gmail.com">vegancompteur@gmail.com</a>.</p>
           <p>Les pages sont hébergées par GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis, téléphone +1&nbsp;877&nbsp;448&nbsp;4820 (service GitHub Pages).</p>
-          <p>Les photos du dépliant et du flyer viennent de L214 – Éthique &amp; animaux. L'affiche «&nbsp;Flowchart&nbsp;» est d'Anonymous for the Voiceless. Le site n'a aucun lien officiel avec L214 ni avec Anonymous for the Voiceless.</p>
+          <p>Les photos du dépliant viennent de L214 – Éthique &amp; animaux. L'affiche «&nbsp;Flowchart&nbsp;» est d'Anonymous for the Voiceless. Le site n'a aucun lien officiel avec L214 ni avec Anonymous for the Voiceless.</p>
         </div>
         <div class="donnees">
           <h3>Tes données, tes droits</h3>
@@ -1346,7 +1322,7 @@ a.bouton{text-decoration:none}
   $("bouton-deconnexion-1").addEventListener("click", seDeconnecter);
   $("bouton-deconnexion-2").addEventListener("click", seDeconnecter);
 
-  /* ---------- Dépliant et flyer : les photos ne se chargent que sur demande ---------- */
+  /* ---------- Dépliant : les photos ne se chargent que sur demande ---------- */
 
   function devoiler(bouton, voile, lien, image) {
     $(bouton).addEventListener("click", function () {
@@ -1357,7 +1333,6 @@ a.bouton{text-decoration:none}
     });
   }
   devoiler("bouton-interieur", "interieur-voile", "interieur-lien", "interieur-image");
-  devoiler("bouton-recto", "recto-voile", "recto-lien", "recto-image");
 
   /* ---------- Lien vers le code source ---------- */
 
