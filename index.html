@@ -317,6 +317,15 @@ a.bouton{text-decoration:none}
 .carte__liste{list-style:none;margin:1.25rem 0 0;padding:0;display:grid;gap:.375rem;max-width:30rem}
 .carte__liste li{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px solid rgba(238,243,226,.35);padding-bottom:.375rem}
 .ensemble .aide{max-width:40rem}
+.principe{max-width:46rem;margin:0 0 2.5rem}
+.principe__def{font-size:clamp(1.25rem,1rem + 1vw,1.625rem);line-height:1.4;font-weight:600;margin:0 0 2rem}
+.principe__question{font-family:var(--titre);font-weight:800;font-stretch:75%;font-size:clamp(1.75rem,1.3rem + 2vw,2.5rem);line-height:1.02;color:var(--curcuma);margin:0 0 1.25rem}
+.principe__avantages{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;margin:0}
+.principe__avantages div{border-left:.375rem solid var(--chloro);padding:.25rem 0 .25rem 1rem}
+.principe__avantages dt{font-family:var(--titre);font-weight:800;font-stretch:75%;font-size:1.625rem;line-height:1;margin-bottom:.375rem}
+.principe__avantages dd{margin:0;font-size:1.125rem;line-height:1.45}
+.principe .source{margin-top:1.25rem}
+@media (min-width:48rem){.principe__avantages{grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem}}
 .phrases{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:1.25rem}
 .phrases li{background:var(--papier);color:var(--aubergine);padding:1.25rem 1.375rem;box-shadow:.375rem .375rem 0 var(--betterave)}
 .phrases blockquote{margin:0;font-family:var(--titre);font-weight:800;font-stretch:75%;font-size:1.75rem;line-height:1.08}
@@ -569,8 +578,16 @@ a.bouton{text-decoration:none}
       <ol class="carte__liste" id="carte-liste" hidden></ol>
 
       <h3>Pourquoi nous sommes vegans</h3>
+      <div class="principe">
+        <p class="principe__def">Le véganisme, c'est le principe éthique selon lequel les humains doivent vivre sans exploiter les autres animaux. Cela signifie cesser de les considérer comme existant pour vos intérêts, et reconnaître qu'ils existent pour leurs propres raisons.</p>
+        <p class="principe__question">Est-ce que vous connaissez le plus grand avantage à vivre vegan&nbsp;?</p>
+        <dl class="principe__avantages">
+          <div><dt>Pour eux</dt><dd>Vous serez une personne de plus qui représente le respect et la justice pour eux.</dd></div>
+          <div><dt>Pour vous</dt><dd>Lorsque vous direz respecter les animaux, vous ne serez plus hypocrite.</dd></div>
+        </dl>
+        <p class="source">D'après le flowchart d'Anonymous for the Voiceless.</p>
+      </div>
       <ul class="phrases" id="phrases" hidden></ul>
-      <p class="aide" id="phrases-vide">Aucune phrase publiée pour l'instant. Une fois dans le compteur, ajoute la tienne depuis ton bulletin&nbsp;: elle paraît ici après relecture.</p>
     </div>
   </section>
 
@@ -1137,7 +1154,6 @@ a.bouton{text-decoration:none}
         li.appendChild(q); li.appendChild(p); liste.appendChild(li);
       });
       liste.hidden = liste.children.length === 0;
-      $("phrases-vide").hidden = !liste.hidden;
     }, function () {});
   }
   if ("IntersectionObserver" in window) {
