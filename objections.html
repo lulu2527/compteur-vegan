@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Les objections au véganisme, et nos réponses | Compteur vegan</title>
-<meta name="description" content="Et les protéines ? Les plantes aussi souffrent ? Le local, c'est mieux ? C'est trop cher ? Des réponses courtes, avec leurs sources.">
+<title>Questions fréquentes sur le véganisme, et nos réponses | Compteur vegan</title>
+<meta name="description" content="Protéines, carences, soja, prix, plantes, enfants, fromage : les remarques les plus fréquentes sur le véganisme, et des réponses sourcées (L214, Anonymous for the Voiceless, ministère de l'Agriculture).">
 <meta name="theme-color" content="#1DBF6B">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="fr_FR">
-<meta property="og:title" content="Les objections au véganisme, et nos réponses">
+<meta property="og:title" content="Questions fréquentes sur le véganisme, et nos réponses">
 <meta property="og:description" content="Des réponses courtes, avec leurs sources.">
 <meta property="og:url" content="https://compteur-vegan.fr/objections.html">
 <meta property="og:image" content="https://compteur-vegan.fr/apercu.png">
@@ -41,90 +41,271 @@ main{padding-block:clamp(3rem,8vw,5.5rem)}
 .pied{background:var(--chloro);padding-block:2rem;font-size:.9375rem}
 .pied p{margin:0 0 .5rem;max-width:44rem}
 @media (min-width:48rem){.objection{grid-template-columns:19rem minmax(0,1fr)}}
+
+.sommaire{margin:0 0 clamp(3rem,7vw,4.5rem);padding:1.5rem clamp(1.25rem,3vw,2rem) 1.75rem;border:2px solid var(--aubergine);background:#fff}
+.sommaire h2{font-family:var(--titre);font-weight:800;font-stretch:75%;font-size:2rem;line-height:1;margin:0 0 1.25rem}
+.sommaire>ol{margin:0;padding:0;list-style:none;display:grid;gap:1.5rem 2.5rem}
+.sommaire__titre{display:block;font-family:var(--titre);font-weight:800;font-stretch:75%;font-size:1.375rem;line-height:1.1;margin-bottom:.5rem;text-decoration:none;color:var(--betterave)}
+.sommaire ul{margin:0;padding-left:1.1rem;font-size:.9688rem;line-height:1.4}
+.sommaire li li{margin-bottom:.3rem}
+.theme{margin-bottom:clamp(3rem,7vw,4.5rem);scroll-margin-top:1rem}
+.theme h2{font-family:var(--titre);font-weight:800;font-stretch:75%;font-size:clamp(2.25rem,1.6rem + 2.6vw,3.5rem);line-height:.95;margin:0 0 1rem;padding-bottom:.75rem;border-bottom:4px solid var(--aubergine)}
+.question{padding-block:1.5rem 1.625rem;border-bottom:2px solid var(--aubergine);display:grid;grid-template-columns:minmax(0,1fr);gap:.5rem 2.5rem;scroll-margin-top:1rem}
+.question h3{font-family:var(--titre);font-weight:800;font-stretch:75%;font-size:clamp(1.5rem,1.2rem + 1.1vw,2rem);line-height:1.02;margin:0;grid-row:span 9}
+.question p{margin:0 0 .625rem;max-width:42rem}
+.question .source{font-size:.9375rem;margin:0}
+.question:target h3{color:var(--betterave)}
+.haut{margin:1.25rem 0 0;font-weight:650}
+@media (min-width:48rem){.sommaire>ol{grid-template-columns:1fr 1fr}.question{grid-template-columns:19rem minmax(0,1fr)}}
+@media (min-width:72rem){.sommaire>ol{grid-template-columns:1fr 1fr 1fr}}
 </style>
 </head>
 <body>
 <header class="tete">
   <div class="cadre">
     <a class="tete__nom" href="./">Compteur vegan</a>
-    <h1>Les objections, et nos réponses</h1>
-    <p class="chapo">Ce qu'on entend le plus souvent quand on parle de véganisme. Des réponses courtes, avec leurs sources, pour en parler sans s'énerver.</p>
+    <h1>Les questions fréquentes, et nos réponses</h1>
+    <p class="chapo">Les 27 remarques qu'on entend le plus souvent quand on dit qu'on est vegan. Des réponses courtes, avec leurs sources&nbsp;: L214, Anonymous for the Voiceless, le ministère de l'Agriculture, des nutritionnistes et des chercheurs.</p>
   </div>
 </header>
 
 <main>
   <div class="cadre">
-    <dl class="objections">
-      <div class="objection" id="proteines">
-        <dt>«&nbsp;Et les protéines&nbsp;?&nbsp;»</dt>
-        <dd>
-          <p>On en trouve beaucoup dans les lentilles, les pois chiches, les haricots, le tofu, le tempeh, le seitan et les oléagineux. Bien construite, une alimentation vegan couvre les besoins des adultes et peut protéger la santé sur le long terme&nbsp;: c'est la position de l'Académie américaine de nutrition et de diététique.</p>
-          <span class="source">Source&nbsp;: <a href="https://pubmed.ncbi.nlm.nih.gov/39923894/" target="_blank" rel="noopener noreferrer">Academy of Nutrition and Dietetics, position de 2025</a></span>
-        </dd>
-      </div>
-      <div class="objection" id="b12">
-        <dt>«&nbsp;Il manque la vitamine B12.&nbsp;»</dt>
-        <dd>
-          <p>C'est vrai, et c'est le seul point qui ne se discute pas&nbsp;: la B12 se prend en complément, en comprimés ou en gouttes. C'est simple, et ça ne coûte presque rien. Pour le reste, un repas varié suffit.</p>
-          <span class="source">Source&nbsp;: <a href="https://pubmed.ncbi.nlm.nih.gov/39923894/" target="_blank" rel="noopener noreferrer">Academy of Nutrition and Dietetics, position de 2025</a></span>
-        </dd>
-      </div>
-      <div class="objection" id="plantes">
-        <dt>«&nbsp;Les plantes aussi souffrent.&nbsp;»</dt>
-        <dd>
-          <p>Les plantes n'ont ni cerveau ni système nerveux. Et même si elles souffraient, manger des animaux en ferait souffrir davantage, car il faut beaucoup de plantes pour nourrir un animal d'élevage. Si le monde entier mangeait vegan, il lui faudrait environ trois quarts de terres agricoles en moins, cultures comprises.</p>
-          <span class="source">Source&nbsp;: <a href="https://ourworldindata.org/land-use-diets" target="_blank" rel="noopener noreferrer">Our World in Data, d'après Poore et Nemecek, Science, 2018</a></span>
-        </dd>
-      </div>
-      <div class="objection" id="local">
-        <dt>«&nbsp;Je mange local, de petits élevages.&nbsp;»</dt>
-        <dd>
-          <p>En France, environ 8 animaux d'élevage sur 10 viennent d'élevages intensifs, sans accès à l'extérieur. Et petit ou grand, l'élevage finit au même endroit&nbsp;: à l'abattoir. Pour le climat, le local change peu de chose. Dans l'alimentation des Européens, le transport ne pèse que 6&nbsp;% des émissions, contre 83&nbsp;% pour la viande, le lait et les œufs.</p>
-          <span class="source">Sources&nbsp;: <a href="https://visuels.l214.com/brochures/2023/brochure-presentation-l214.pdf" target="_blank" rel="noopener noreferrer">L214, brochure de présentation (2023)</a> et <a href="https://ourworldindata.org/food-choice-vs-eating-local" target="_blank" rel="noopener noreferrer">Our World in Data</a></span>
-        </dd>
-      </div>
-      <div class="objection" id="lait-oeufs">
-        <dt>«&nbsp;Le lait et les œufs ne tuent personne.&nbsp;»</dt>
-        <dd>
-          <p>Les poussins mâles ne pondent pas&nbsp;: jusqu'en 2022, près de 50&nbsp;millions étaient tués chaque année à la naissance en France. Une vache ne donne du lait qu'après avoir eu un veau, qui lui est le plus souvent retiré peu après la naissance. Et quand elle produit moins, elle part à l'abattoir.</p>
-          <span class="source">Sources&nbsp;: <a href="https://www.assemblee-nationale.fr/dyn/16/questions/QANR5L16QE8166" target="_blank" rel="noopener noreferrer">Assemblée nationale (2024)</a>, <a href="https://agriculture.gouv.fr/telecharger/93991" target="_blank" rel="noopener noreferrer">ministère de l'Agriculture</a> et <a href="https://productions-animales.org/article/download/7491/33977/100290" target="_blank" rel="noopener noreferrer">INRAE Productions animales</a></span>
-        </dd>
-      </div>
-      <div class="objection" id="cher">
-        <dt>«&nbsp;C'est trop cher.&nbsp;»</dt>
-        <dd>
-          <p>Pas forcément&nbsp;: dans les pays riches, une étude de l'université d'Oxford a trouvé que l'alimentation vegan était la moins chère de toutes, jusqu'à un tiers de moins qu'un régime courant. Elle comptait des produits simples&nbsp;: légumineuses, céréales, fruits et légumes, sans les substituts transformés.</p>
-          <span class="source">Source&nbsp;: <a href="https://www.ox.ac.uk/news/2021-11-11-sustainable-eating-cheaper-and-healthier-oxford-study" target="_blank" rel="noopener noreferrer">Université d'Oxford, d'après Springmann et al., The Lancet Planetary Health, 2021</a></span>
-        </dd>
-      </div>
-      <div class="objection" id="toujours">
-        <dt>«&nbsp;On a toujours mangé de la viande.&nbsp;»</dt>
-        <dd>
-          <p>Beaucoup de choses se font depuis longtemps sans être justes pour autant. La vraie question est celle d'aujourd'hui&nbsp;: peut-on vivre en bonne santé sans faire tuer d'animaux&nbsp;? Ici, oui. Alors ce qui reste, c'est un choix.</p>
-        </dd>
-      </div>
-      <div class="objection" id="nature">
-        <dt>«&nbsp;C'est naturel, les lions mangent bien des gazelles.&nbsp;»</dt>
-        <dd>
-          <p>Le lion n'a pas le choix, et il ne va pas au supermarché. Nous, si. On ne prend pas le lion comme modèle pour le reste de notre vie&nbsp;: pourquoi le faire pour l'assiette&nbsp;?</p>
-        </dd>
-      </div>
-      <div class="objection" id="seul">
-        <dt>«&nbsp;Une personne seule ne change rien.&nbsp;»</dt>
-        <dd>
-          <p>En France, plus de 3&nbsp;millions d'animaux terrestres sont abattus chaque jour, pour environ 68&nbsp;millions d'habitants&nbsp;: autour de 16 animaux par personne et par an, sans les poissons. Une personne de plus, ce sont des animaux de moins. Et tu ne serais pas seul&nbsp;: c'est à ça que sert le compteur.</p>
-          <span class="source">Sources&nbsp;: <a href="https://visuels.l214.com/brochures/2023/brochure-presentation-l214.pdf" target="_blank" rel="noopener noreferrer">L214</a> et <a href="https://www.insee.fr/fr/statistiques/serie/001641586" target="_blank" rel="noopener noreferrer">Insee</a></span>
-        </dd>
-      </div>
-      <div class="objection" id="fromage">
-        <dt>«&nbsp;Je ne pourrais jamais arrêter le fromage.&nbsp;»</dt>
-        <dd>
-          <p>Le goût s'habitue plus vite qu'on ne croit. Commence par le reste, un repas à la fois, et laisse le fromage pour la fin. Le défi 30&nbsp;jours du compteur et le Veggie Challenge de L214 sont faits pour ça.</p>
-          <span class="source"><a href="./#defi">Le défi 30&nbsp;jours</a> et <a href="https://vegan-pratique.fr/veggie-challenge/" target="_blank" rel="noopener noreferrer">le Veggie Challenge de L214</a></span>
-        </dd>
-      </div>
-    </dl>
-    <a class="retour" href="./#compteur">Revenir au compteur</a>
+    <nav class="sommaire" id="sommaire" aria-labelledby="sommaire-titre">
+      <h2 id="sommaire-titre">Sommaire</h2>
+      <ol>
+        <li class="sommaire__theme"><a class="sommaire__titre" href="#sante">La nutrition et la santé</a>
+          <ul>
+            <li><a href="#proteines">Mais tu les trouves où, tes protéines&nbsp;?</a></li>
+            <li><a href="#carences">Tu dois avoir plein de carences, non&nbsp;?</a></li>
+            <li><a href="#canines">L'être humain est omnivore par nature, on a des canines pour manger de la viande&nbsp;!</a></li>
+            <li><a href="#mine">Tu as mauvaise mine, tu as perdu du poids&nbsp;: c'est à cause de ton régime&nbsp;?</a></li>
+            <li><a href="#sport">Et si tu fais du sport&nbsp;? Tu ne peux pas prendre de muscle sans viande.</a></li>
+          </ul>
+        </li>
+        <li class="sommaire__theme"><a class="sommaire__titre" href="#assiette">L'alimentation et le quotidien</a>
+          <ul>
+            <li><a href="#graines">Mais du coup, tu manges quoi&nbsp;? Juste des graines et de l'herbe&nbsp;?</a></li>
+            <li><a href="#poisson">Tu ne manges même pas de poisson&nbsp;? Ni d'œufs&nbsp;? Ni de fromage&nbsp;?</a></li>
+            <li><a href="#fromage">Moi, je ne pourrais jamais me passer de fromage ou de charcuterie.</a></li>
+            <li><a href="#steaks">Pourquoi acheter des steaks de soja qui ressemblent à de la viande, si vous n'aimez pas la viande&nbsp;?</a></li>
+            <li><a href="#soja">Le soja, ça détruit la forêt amazonienne&nbsp;!</a></li>
+            <li><a href="#prix">Manger vegan, c'est un truc de riches, ça coûte super cher.</a></li>
+          </ul>
+        </li>
+        <li class="sommaire__theme"><a class="sommaire__titre" href="#ethique">L'éthique, la nature et la philosophie</a>
+          <ul>
+            <li><a href="#plantes">Les plantes aussi sont vivantes et ressentent la douleur&nbsp;!</a></li>
+            <li><a href="#disparaitre">Si tout le monde devenait vegan, les vaches et les cochons disparaîtraient, ou envahiraient la Terre.</a></li>
+            <li><a href="#lion">Dans la nature, le lion mange bien la gazelle. C'est la chaîne alimentaire.</a></li>
+            <li><a href="#ancetres">Nos ancêtres préhistoriques chassaient pour survivre.</a></li>
+            <li><a href="#oeufs-lait">Les poules pondent naturellement, et les vaches doivent être traites sinon elles ont mal. Ça ne leur fait pas de mal.</a></li>
+            <li><a href="#ile">Et sur une île déserte, avec juste un cochon, tu ferais quoi&nbsp;?</a></li>
+          </ul>
+        </li>
+        <li class="sommaire__theme"><a class="sommaire__titre" href="#contradictions">Les contradictions et la culpabilisation</a>
+          <ul>
+            <li><a href="#cuir">Et tes chaussures, ta ceinture, ce n'est pas du cuir par hasard&nbsp;?</a></li>
+            <li><a href="#avion">Tu prends l'avion ou la voiture, pourtant ça pollue aussi&nbsp;!</a></li>
+            <li><a href="#mulots">L'agriculture végétale tue aussi des mulots et des insectes dans les champs.</a></li>
+            <li><a href="#eau">Tu sais que les avocats et les amandes consomment énormément d'eau&nbsp;?</a></li>
+            <li><a href="#ecart">Oh, ça va, tu peux bien faire un petit écart juste pour aujourd'hui, personne ne le saura.</a></li>
+          </ul>
+        </li>
+        <li class="sommaire__theme"><a class="sommaire__titre" href="#social">La vie sociale et la famille</a>
+          <ul>
+            <li><a href="#enfants">Tu ne vas quand même pas imposer ça à tes enfants&nbsp;?</a></li>
+            <li><a href="#phase">C'est juste une phase, une mode, ça va te passer.</a></li>
+            <li><a href="#diner">Ça doit être super compliqué de t'inviter à dîner, ou d'aller au restaurant avec toi.</a></li>
+            <li><a href="#boucher">Moi, je ne mange presque plus de viande, seulement de la viande de qualité, chez le boucher du coin.</a></li>
+            <li><a href="#morale">Ne commence pas à me faire la morale&nbsp;!</a></li>
+          </ul>
+        </li>
+      </ol>
+    </nav>
+    <section class="theme" id="sante" aria-labelledby="sante-titre">
+      <h2 id="sante-titre">La nutrition et la santé</h2>
+      <article class="question" id="proteines">
+        <h3>«&nbsp;Mais tu les trouves où, tes protéines&nbsp;?&nbsp;»</h3>
+        <p>Dans les lentilles, les pois chiches, les haricots, le tofu, le tempeh, le seitan, les céréales et les oléagineux. Une assiette variée en apporte largement assez.</p>
+        <p>Le fer est dans les légumineuses, les céréales complètes et les graines&nbsp;; un fruit ou un légume riche en vitamine C au même repas aide à mieux l'absorber. Le calcium vient des laits végétaux enrichis, du tofu, des amandes et de certains légumes verts. La vitamine B12, elle, se prend en complément&nbsp;: c'est le seul vrai point à ne pas oublier.</p>
+        <p class="source">Sources&nbsp;: <a href="https://pubmed.ncbi.nlm.nih.gov/39923894/" target="_blank" rel="noopener noreferrer">Academy of Nutrition and Dietetics, position de 2025</a>, <a href="https://vegan-pratique.fr/wp-content/uploads/2026/07/alimentation-vegan-que-mange-t-on.pdf" target="_blank" rel="noopener noreferrer">Vegan Pratique (L214), «&nbsp;Alimentation vegan&nbsp;: que mange-t-on&nbsp;?&nbsp;»</a>.</p>
+      </article>
+      <article class="question" id="carences">
+        <h3>«&nbsp;Tu dois avoir plein de carences, non&nbsp;?&nbsp;»</h3>
+        <p>Pas si l'alimentation est variée et si la B12 est prise en complément. Les nutritionnistes américains de l'Academy of Nutrition and Dietetics jugent qu'une alimentation vegan bien construite couvre les besoins et peut même protéger de certaines maladies.</p>
+        <p>Une prise de sang de temps en temps reste une bonne idée, comme pour tout le monde.</p>
+        <p class="source">Sources&nbsp;: <a href="https://pubmed.ncbi.nlm.nih.gov/27886704/" target="_blank" rel="noopener noreferrer">Academy of Nutrition and Dietetics, position de 2016</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/39923894/" target="_blank" rel="noopener noreferrer">Academy of Nutrition and Dietetics, position de 2025</a>.</p>
+      </article>
+      <article class="question" id="canines">
+        <h3>«&nbsp;L'être humain est omnivore par nature, on a des canines pour manger de la viande&nbsp;!&nbsp;»</h3>
+        <p>Omnivore veut dire qu'on peut manger de tout, pas qu'on doit manger de tout. Le corps humain digère très bien les plantes, et on vit en bonne santé sans produits animaux.</p>
+        <p>Avoir des canines ne dit pas ce qui est juste. La question n'est pas «&nbsp;est-ce qu'on peut&nbsp;?&nbsp;», mais «&nbsp;est-ce qu'on a besoin de faire tuer des animaux pour vivre&nbsp;?&nbsp;». Ici et aujourd'hui, la réponse est non.</p>
+        <p class="source">Source&nbsp;: <a href="https://pubmed.ncbi.nlm.nih.gov/27886704/" target="_blank" rel="noopener noreferrer">Academy of Nutrition and Dietetics, position de 2016</a>.</p>
+      </article>
+      <article class="question" id="mine">
+        <h3>«&nbsp;Tu as mauvaise mine, tu as perdu du poids&nbsp;: c'est à cause de ton régime&nbsp;?&nbsp;»</h3>
+        <p>Changer d'alimentation fait souvent manger plus de légumes et moins de produits gras, et certaines personnes perdent un peu de poids. Si quelqu'un se sent fatigué, le bon réflexe est le même pour tout le monde&nbsp;: voir un médecin et faire une prise de sang.</p>
+        <p>Un repas vegan doit simplement contenir assez d'énergie&nbsp;: féculents, légumineuses, oléagineux, et pas seulement de la salade.</p>
+        <p class="source">Sources&nbsp;: <a href="https://pubmed.ncbi.nlm.nih.gov/27886704/" target="_blank" rel="noopener noreferrer">Academy of Nutrition and Dietetics, position de 2016</a>, <a href="https://vegan-pratique.fr/wp-content/uploads/2026/07/alimentation-vegan-que-mange-t-on.pdf" target="_blank" rel="noopener noreferrer">Vegan Pratique (L214), «&nbsp;Alimentation vegan&nbsp;: que mange-t-on&nbsp;?&nbsp;»</a>.</p>
+      </article>
+      <article class="question" id="sport">
+        <h3>«&nbsp;Et si tu fais du sport&nbsp;? Tu ne peux pas prendre de muscle sans viande.&nbsp;»</h3>
+        <p>Si. Une étude de l'université de São Paulo a suivi des jeunes hommes vegans et omnivores pendant 12&nbsp;semaines de musculation, avec la même quantité de protéines&nbsp;: les deux groupes ont gagné autant de muscle et de force.</p>
+        <p>Les nutritionnistes de l'Academy of Nutrition and Dietetics jugent aussi l'alimentation vegan adaptée aux sportifs.</p>
+        <p class="source">Sources&nbsp;: <a href="https://link.springer.com/doi/10.1007/s40279-021-01434-9" target="_blank" rel="noopener noreferrer">Hevia-Larraín et al., Sports Medicine, 2021</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/27886704/" target="_blank" rel="noopener noreferrer">Academy of Nutrition and Dietetics, position de 2016</a>.</p>
+      </article>
+      <p class="haut"><a href="#sommaire">Revenir au sommaire</a></p>
+    </section>
+    <section class="theme" id="assiette" aria-labelledby="assiette-titre">
+      <h2 id="assiette-titre">L'alimentation et le quotidien</h2>
+      <article class="question" id="graines">
+        <h3>«&nbsp;Mais du coup, tu manges quoi&nbsp;? Juste des graines et de l'herbe&nbsp;?&nbsp;»</h3>
+        <p>Des pâtes, du riz, des pizzas, des currys, des burgers, des chilis, des gratins, des crêpes, des gâteaux… Presque toutes les recettes se font en version végétale.</p>
+        <p>Pour des idées de repas de tous les jours, Vegan Pratique, le site de L214, a des centaines de recettes.</p>
+        <p class="source">Sources&nbsp;: <a href="https://vegan-pratique.fr/" target="_blank" rel="noopener noreferrer">Vegan Pratique, le site de recettes de L214</a>, <a href="https://vegan-pratique.fr/wp-content/uploads/2026/07/alimentation-vegan-que-mange-t-on.pdf" target="_blank" rel="noopener noreferrer">Vegan Pratique (L214), «&nbsp;Alimentation vegan&nbsp;: que mange-t-on&nbsp;?&nbsp;»</a>.</p>
+      </article>
+      <article class="question" id="poisson">
+        <h3>«&nbsp;Tu ne manges même pas de poisson&nbsp;? Ni d'œufs&nbsp;? Ni de fromage&nbsp;?&nbsp;»</h3>
+        <p>Non. Le végétarien ne mange pas d'animaux&nbsp;; le vegan refuse aussi ce qui vient de leur exploitation&nbsp;: le lait, les œufs, le miel, le cuir. Le véganisme n'est pas un régime, c'est un principe&nbsp;: ne pas exploiter les animaux.</p>
+        <p>Les poissons aussi sont des animaux&nbsp;: entre 1&nbsp;100 et 2&nbsp;200&nbsp;milliards de poissons sauvages sont pêchés chaque année dans le monde. Et les œufs et le fromage ont un coût caché&nbsp;: les poussins mâles, les veaux retirés à leur mère (voir plus bas).</p>
+        <p class="source">Sources&nbsp;: <a href="https://www.vegansociety.com/go-vegan/definition-veganism" target="_blank" rel="noopener noreferrer">The Vegan Society, définition du véganisme</a>, <a href="https://www.cambridge.org/core/journals/animal-welfare/article/estimating-global-numbers-of-fishes-caught-from-the-wild-annually-from-2000-to-2019/83F1B933E8691F3A552636620E8C7A01" target="_blank" rel="noopener noreferrer">Mood et Brooke, Animal Welfare, 2024</a>.</p>
+      </article>
+      <article class="question" id="fromage">
+        <h3>«&nbsp;Moi, je ne pourrais jamais me passer de fromage ou de charcuterie.&nbsp;»</h3>
+        <p>Presque tout le monde a dit ça un jour, y compris beaucoup de vegans. Le goût s'habitue plus vite qu'on ne croit, et il existe des fromages végétaux, des tranches et des saucisses végétales.</p>
+        <p>Le plus simple est d'avancer pas à pas&nbsp;: commencer par ce qui est facile, et laisser le fromage pour la fin. Le défi 30&nbsp;jours et le Veggie Challenge de L214 sont faits pour ça.</p>
+        <p class="source">Sources&nbsp;: <a href="./#defi">le défi 30&nbsp;jours du compteur</a>, <a href="https://vegan-pratique.fr/veggie-challenge/" target="_blank" rel="noopener noreferrer">le Veggie Challenge de L214</a>.</p>
+      </article>
+      <article class="question" id="steaks">
+        <h3>«&nbsp;Pourquoi acheter des steaks de soja qui ressemblent à de la viande, si vous n'aimez pas la viande&nbsp;?&nbsp;»</h3>
+        <p>Beaucoup de vegans aimaient le goût de la viande. Ce qu'ils refusent, ce n'est pas le goût, c'est ce qu'elle coûte aux animaux.</p>
+        <p>Un steak végétal garde la texture et les habitudes, sans l'abattoir. C'est aussi pratique&nbsp;: on garde ses recettes et on change un seul ingrédient.</p>
+        <p class="source">Source&nbsp;: <a href="https://vegan-pratique.fr/" target="_blank" rel="noopener noreferrer">Vegan Pratique, le site de recettes de L214</a>.</p>
+      </article>
+      <article class="question" id="soja">
+        <h3>«&nbsp;Le soja, ça détruit la forêt amazonienne&nbsp;!&nbsp;»</h3>
+        <p>La plus grande partie du soja cultivé dans le monde ne finit pas en tofu ni en lait de soja&nbsp;: elle nourrit les animaux d'élevage, ou sert d'huile et de biocarburant. Seuls 6 à 7&nbsp;% du soja sont mangés directement par les humains.</p>
+        <p>Manger du tofu à la place de la viande, c'est donc utiliser beaucoup moins de soja qu'en le faisant passer par un poulet ou un cochon. Et l'origine du soja est souvent écrite sur l'emballage du tofu&nbsp;: regarde l'étiquette.</p>
+        <p class="source">Source&nbsp;: <a href="https://ourworldindata.org/drivers-of-deforestation" target="_blank" rel="noopener noreferrer">Our World in Data, les causes de la déforestation</a>.</p>
+      </article>
+      <article class="question" id="prix">
+        <h3>«&nbsp;Manger vegan, c'est un truc de riches, ça coûte super cher.&nbsp;»</h3>
+        <p>Pas forcément. Une étude de l'université d'Oxford a trouvé que, dans les pays riches, l'alimentation vegan était la moins chère de toutes, jusqu'à un tiers moins chère qu'un régime courant.</p>
+        <p>La condition&nbsp;: des produits simples. Lentilles, pois chiches, riz, pâtes, légumes de saison et flocons d'avoine coûtent peu. Ce sont les substituts transformés qui coûtent cher, et ils ne sont pas obligatoires.</p>
+        <p class="source">Source&nbsp;: <a href="https://www.ox.ac.uk/news/2021-11-11-sustainable-eating-cheaper-and-healthier-oxford-study" target="_blank" rel="noopener noreferrer">université d'Oxford, d'après Springmann et al., The Lancet Planetary Health, 2021</a>.</p>
+      </article>
+      <p class="haut"><a href="#sommaire">Revenir au sommaire</a></p>
+    </section>
+    <section class="theme" id="ethique" aria-labelledby="ethique-titre">
+      <h2 id="ethique-titre">L'éthique, la nature et la philosophie</h2>
+      <article class="question" id="plantes">
+        <h3>«&nbsp;Les plantes aussi sont vivantes et ressentent la douleur&nbsp;!&nbsp;»</h3>
+        <p>Les plantes sont vivantes, mais elles n'ont ni cerveau ni système nerveux. Un cochon, une vache ou une poule ressentent la douleur et la peur, comme un chien ou un chat.</p>
+        <p>Et même si les plantes souffraient, manger des animaux en ferait souffrir davantage&nbsp;: il faut beaucoup de plantes pour nourrir un animal d'élevage. Si le monde entier mangeait vegan, il faudrait environ trois quarts de terres agricoles en moins.</p>
+        <p class="source">Source&nbsp;: <a href="https://ourworldindata.org/land-use-diets" target="_blank" rel="noopener noreferrer">Our World in Data, d'après Poore et Nemecek, Science, 2018</a>.</p>
+      </article>
+      <article class="question" id="disparaitre">
+        <h3>«&nbsp;Si tout le monde devenait vegan, les vaches et les cochons disparaîtraient, ou envahiraient la Terre.&nbsp;»</h3>
+        <p>Ni l'un ni l'autre. Les animaux d'élevage ne naissent pas tout seuls&nbsp;: les vaches sont inséminées pour donner du lait, et les poussins sortent de couvoirs, vendus aux éleveurs à l'âge d'un jour. Moins de demande, c'est moins d'animaux qu'on fait naître, pas des animaux en trop.</p>
+        <p>Le changement serait progressif. Et il vaut mieux qu'un animal ne naisse pas que de naître pour une vie courte en bâtiment, puis l'abattoir.</p>
+        <p class="source">Sources&nbsp;: <a href="https://agriculture.gouv.fr/telecharger/93991" target="_blank" rel="noopener noreferrer">ministère de l'Agriculture, les vaches laitières</a>, <a href="https://agriculture.gouv.fr/telecharger/94024" target="_blank" rel="noopener noreferrer">ministère de l'Agriculture, les volailles de chair</a>.</p>
+      </article>
+      <article class="question" id="lion">
+        <h3>«&nbsp;Dans la nature, le lion mange bien la gazelle. C'est la chaîne alimentaire.&nbsp;»</h3>
+        <p>Le lion n'a pas le choix&nbsp;: il doit chasser pour vivre, et il ne connaît ni le supermarché ni la morale. Nous, si.</p>
+        <p>On ne prend pas le lion comme modèle pour le reste de notre vie. Et un élevage, avec ses bâtiments et ses abattoirs, n'a rien d'une chaîne alimentaire naturelle.</p>
+        <p class="source">Source&nbsp;: <a href="./#flowchart">le flowchart d'Anonymous for the Voiceless, sur ce site</a>.</p>
+      </article>
+      <article class="question" id="ancetres">
+        <h3>«&nbsp;Nos ancêtres préhistoriques chassaient pour survivre.&nbsp;»</h3>
+        <p>Oui, pour survivre. Ce n'est plus notre cas&nbsp;: on peut aujourd'hui vivre en bonne santé sans produits animaux, à tous les âges.</p>
+        <p>Beaucoup de choses se faisaient autrefois, sans que ce soit une raison de continuer. La vraie question est celle d'aujourd'hui&nbsp;: en a-t-on encore besoin&nbsp;?</p>
+        <p class="source">Source&nbsp;: <a href="https://pubmed.ncbi.nlm.nih.gov/27886704/" target="_blank" rel="noopener noreferrer">Academy of Nutrition and Dietetics, position de 2016</a>.</p>
+      </article>
+      <article class="question" id="oeufs-lait">
+        <h3>«&nbsp;Les poules pondent naturellement, et les vaches doivent être traites sinon elles ont mal. Ça ne leur fait pas de mal.&nbsp;»</h3>
+        <p>Une poule sauvage pond une vingtaine d'œufs par an. Les poules d'élevage ont été sélectionnées pour en pondre environ 300, ce qui épuise leur corps. Elles sont envoyées à l'abattoir après un seul cycle de ponte d'environ un an. Et les poussins mâles, qui ne pondent pas, étaient près de 50&nbsp;millions par an à être tués à la naissance en France jusqu'en 2022.</p>
+        <p>Une vache ne donne du lait que parce qu'elle a eu un veau. Elle est inséminée à peu près chaque année, et son petit lui est le plus souvent retiré peu après la naissance. Si une vache a mal quand on ne la trait pas, c'est parce qu'elle a été sélectionnée pour produire bien plus de lait que son veau n'en boirait.</p>
+        <p class="source">Sources&nbsp;: <a href="https://visuels.l214.com/tracts/pourquoi-comment/FR-Pourquoioeufs2021.pdf" target="_blank" rel="noopener noreferrer">L214, «&nbsp;Pourquoi se passer des œufs&nbsp;»</a>, <a href="https://agriculture.gouv.fr/telecharger/94018" target="_blank" rel="noopener noreferrer">ministère de l'Agriculture, les poules pondeuses</a>, <a href="https://www.assemblee-nationale.fr/dyn/16/questions/QANR5L16QE8166" target="_blank" rel="noopener noreferrer">Assemblée nationale (2024)</a>, <a href="https://agriculture.gouv.fr/telecharger/93991" target="_blank" rel="noopener noreferrer">ministère de l'Agriculture, les vaches laitières</a>, <a href="https://productions-animales.org/article/download/7491/33977/100290" target="_blank" rel="noopener noreferrer">INRAE Productions animales</a>.</p>
+      </article>
+      <article class="question" id="ile">
+        <h3>«&nbsp;Et sur une île déserte, avec juste un cochon, tu ferais quoi&nbsp;?&nbsp;»</h3>
+        <p>Peut-être que je le mangerais pour survivre. Mais on n'est pas sur une île déserte&nbsp;: on est devant un rayon de supermarché, avec le choix.</p>
+        <p>Une situation de survie ne dit rien de ce qu'on fait au quotidien, quand on a mille autres possibilités.</p>
+        <p class="source">Source&nbsp;: <a href="./#flowchart">le flowchart d'Anonymous for the Voiceless, sur ce site</a>.</p>
+      </article>
+      <p class="haut"><a href="#sommaire">Revenir au sommaire</a></p>
+    </section>
+    <section class="theme" id="contradictions" aria-labelledby="contradictions-titre">
+      <h2 id="contradictions-titre">Les contradictions et la culpabilisation</h2>
+      <article class="question" id="cuir">
+        <h3>«&nbsp;Et tes chaussures, ta ceinture, ce n'est pas du cuir par hasard&nbsp;?&nbsp;»</h3>
+        <p>Le véganisme cherche à éviter l'exploitation animale autant que possible et praticable, dans l'assiette comme ailleurs&nbsp;: cuir, laine, cosmétiques testés sur les animaux. Beaucoup de vegans gardent leurs anciens vêtements jusqu'à les user, puis achètent autrement.</p>
+        <p>Personne n'est parfait. Mais ne pas pouvoir tout faire n'est pas une raison pour ne rien faire.</p>
+        <p class="source">Source&nbsp;: <a href="https://www.vegansociety.com/go-vegan/definition-veganism" target="_blank" rel="noopener noreferrer">The Vegan Society, définition du véganisme</a>.</p>
+      </article>
+      <article class="question" id="avion">
+        <h3>«&nbsp;Tu prends l'avion ou la voiture, pourtant ça pollue aussi&nbsp;!&nbsp;»</h3>
+        <p>C'est vrai, et on peut agir sur les deux. Mais pour beaucoup de gens, l'alimentation est un des plus gros leviers&nbsp;: des chercheurs d'Oxford ont conclu que se passer de viande et de produits laitiers est sans doute le geste le plus efficace pour réduire son impact sur la planète.</p>
+        <p>Et le véganisme parle d'abord des animaux&nbsp;: c'est une question de justice envers eux, pas seulement d'écologie.</p>
+        <p class="source">Source&nbsp;: <a href="https://www.leap.ox.ac.uk/article/reducing-foods-environmental-impacts" target="_blank" rel="noopener noreferrer">université d'Oxford, d'après Poore et Nemecek, Science, 2018</a>.</p>
+      </article>
+      <article class="question" id="mulots">
+        <h3>«&nbsp;L'agriculture végétale tue aussi des mulots et des insectes dans les champs.&nbsp;»</h3>
+        <p>C'est vrai, et c'est une raison de cultiver le moins de terres possible. Or les animaux d'élevage mangent eux-mêmes énormément de cultures&nbsp;: la viande et le lait occupent 83&nbsp;% des terres agricoles pour 18&nbsp;% des calories.</p>
+        <p>Manger vegan, c'est donc moins de champs, et moins d'animaux sauvages tués par les récoltes. Le but n'est pas la perfection, c'est faire le moins de mal possible.</p>
+        <p class="source">Sources&nbsp;: <a href="https://www.leap.ox.ac.uk/article/reducing-foods-environmental-impacts" target="_blank" rel="noopener noreferrer">université d'Oxford, d'après Poore et Nemecek, Science, 2018</a>, <a href="https://ourworldindata.org/land-use-diets" target="_blank" rel="noopener noreferrer">Our World in Data, d'après Poore et Nemecek, Science, 2018</a>.</p>
+      </article>
+      <article class="question" id="eau">
+        <h3>«&nbsp;Tu sais que les avocats et les amandes consomment énormément d'eau&nbsp;?&nbsp;»</h3>
+        <p>Oui, certaines cultures demandent beaucoup d'eau, et c'est vrai pour tout le monde qui en mange. Mais une alimentation vegan ne repose pas sur les avocats et les amandes&nbsp;: elle repose sur les céréales, les légumineuses, les légumes et les fruits.</p>
+        <p>Les animaux d'élevage, eux, boivent et mangent des cultures souvent irriguées. Au total, la grande étude de Poore et Nemecek montre que se passer de produits animaux réduit aussi l'eau douce prélevée pour se nourrir.</p>
+        <p class="source">Source&nbsp;: <a href="https://www.science.org/doi/10.1126/science.aaq0216" target="_blank" rel="noopener noreferrer">Poore et Nemecek, Science, 2018</a>.</p>
+      </article>
+      <article class="question" id="ecart">
+        <h3>«&nbsp;Oh, ça va, tu peux bien faire un petit écart juste pour aujourd'hui, personne ne le saura.&nbsp;»</h3>
+        <p>Le véganisme n'est pas un régime qu'on suit pour soi, avec des jours de triche. C'est un refus de participer à l'exploitation des animaux. Le «&nbsp;petit écart&nbsp;» a toujours la même conséquence pour l'animal.</p>
+        <p>Ce n'est pas une question de volonté ni de qui le saura&nbsp;: c'est juste que je n'en ai pas envie.</p>
+        <p class="source">Source&nbsp;: <a href="./#flowchart">le flowchart d'Anonymous for the Voiceless, sur ce site</a>.</p>
+      </article>
+      <p class="haut"><a href="#sommaire">Revenir au sommaire</a></p>
+    </section>
+    <section class="theme" id="social" aria-labelledby="social-titre">
+      <h2 id="social-titre">La vie sociale et la famille</h2>
+      <article class="question" id="enfants">
+        <h3>«&nbsp;Tu ne vas quand même pas imposer ça à tes enfants&nbsp;?&nbsp;»</h3>
+        <p>Tous les parents transmettent leur façon de manger&nbsp;: servir de la viande aussi est un choix fait pour l'enfant. Les nutritionnistes de l'Academy of Nutrition and Dietetics jugent l'alimentation vegan bien construite adaptée à tous les âges, de la grossesse à l'enfance et à l'adolescence.</p>
+        <p>Comme pour toute alimentation d'enfant, elle doit être bien équilibrée, avec un suivi par le médecin ou le pédiatre et de la vitamine B12.</p>
+        <p class="source">Source&nbsp;: <a href="https://pubmed.ncbi.nlm.nih.gov/27886704/" target="_blank" rel="noopener noreferrer">Academy of Nutrition and Dietetics, position de 2016</a>.</p>
+      </article>
+      <article class="question" id="phase">
+        <h3>«&nbsp;C'est juste une phase, une mode, ça va te passer.&nbsp;»</h3>
+        <p>Peut-être que ça a l'air d'une mode, mais la raison, elle, ne passe pas&nbsp;: on sait ce que vivent les animaux d'élevage, et on ne peut plus faire comme si on ne savait pas.</p>
+        <p>Le compteur de ce site est là pour ça&nbsp;: montrer combien nous sommes, et que nous restons.</p>
+        <p class="source">Source&nbsp;: <a href="https://visuels.l214.com/brochures/2023/brochure-presentation-l214.pdf" target="_blank" rel="noopener noreferrer">L214, brochure de présentation (2023)</a>.</p>
+      </article>
+      <article class="question" id="diner">
+        <h3>«&nbsp;Ça doit être super compliqué de t'inviter à dîner, ou d'aller au restaurant avec toi.&nbsp;»</h3>
+        <p>Pas tant que ça&nbsp;: un plat de pâtes, un curry de légumes, un chili ou une pizza sans fromage font très bien l'affaire. Et je peux apporter un plat à partager, ça fait souvent découvrir quelque chose aux autres.</p>
+        <p>Pour le restaurant, VegOresto, l'annuaire de L214, liste les restaurants qui proposent des plats vegans partout en France.</p>
+        <p class="source">Sources&nbsp;: <a href="https://vegoresto.fr/" target="_blank" rel="noopener noreferrer">VegOresto, l'annuaire des restaurants de L214</a>, <a href="https://vegan-pratique.fr/" target="_blank" rel="noopener noreferrer">Vegan Pratique, le site de recettes de L214</a>.</p>
+      </article>
+      <article class="question" id="boucher">
+        <h3>«&nbsp;Moi, je ne mange presque plus de viande, seulement de la viande de qualité, chez le boucher du coin.&nbsp;»</h3>
+        <p>Manger moins de viande, c'est déjà un pas, et c'est bien. Mais en France, environ 8 animaux d'élevage sur 10 viennent d'élevages intensifs. Et même la meilleure viande vient d'un animal tué jeune, dans un abattoir, souvent le même que pour la viande industrielle.</p>
+        <p>Pour le climat, le local change peu&nbsp;: dans l'alimentation des Européens, le transport ne pèse qu'environ 6&nbsp;% des émissions, contre 83&nbsp;% pour la viande, le lait et les œufs.</p>
+        <p class="source">Sources&nbsp;: <a href="https://visuels.l214.com/brochures/2023/brochure-presentation-l214.pdf" target="_blank" rel="noopener noreferrer">L214, brochure de présentation (2023)</a>, <a href="https://ourworldindata.org/food-choice-vs-eating-local" target="_blank" rel="noopener noreferrer">Our World in Data, manger local</a>.</p>
+      </article>
+      <article class="question" id="morale">
+        <h3>«&nbsp;Ne commence pas à me faire la morale&nbsp;!&nbsp;»</h3>
+        <p>Je ne te juge pas&nbsp;: moi aussi, j'ai mangé de la viande longtemps. Je n'ai rien dit, c'est toi qui as posé la question, et je veux bien en parler si tu en as envie.</p>
+        <p>Anonymous for the Voiceless propose une autre façon d'en parler&nbsp;: poser des questions plutôt que donner des leçons, et laisser chacun tirer ses propres conclusions. Leur flowchart, sur ce site, en donne treize. Et si tu veux voir par toi-même, Dominion montre ce que vivent les animaux d'élevage.</p>
+        <p class="source">Sources&nbsp;: <a href="./#flowchart">le flowchart d'Anonymous for the Voiceless, sur ce site</a>, <a href="https://www.anonymousforthevoiceless.org/" target="_blank" rel="noopener noreferrer">Anonymous for the Voiceless</a>, <a href="https://cubeoftruth.com/av" target="_blank" rel="noopener noreferrer">Dominion, en accès libre</a>.</p>
+      </article>
+      <p class="haut"><a href="#sommaire">Revenir au sommaire</a></p>
+    </section>
+    <a class="retour" href="./">Revenir au compteur</a>
   </div>
 </main>
 

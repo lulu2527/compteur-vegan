@@ -81,6 +81,8 @@ a:hover{text-decoration-thickness:3px}
 .menu__nom{font-family:var(--titre);font-weight:800;font-stretch:75%;font-size:1.5rem;line-height:1;text-decoration:none;white-space:nowrap}
 .menu ul{display:none;list-style:none;margin:0;padding:0;gap:clamp(1.125rem,2.4vw,1.75rem);font-weight:600}
 .menu ul a{text-decoration:none;white-space:nowrap}
+.menu__large{display:none}
+@media (min-width:64rem){.menu__large{display:list-item}}
 .menu ul a:hover{text-decoration:underline}
 .affiche__grille{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(3.25rem,7vw,4rem);align-items:end}
 
@@ -364,6 +366,9 @@ a.bouton{text-decoration:none}
 .badge{display:inline-block;background:var(--curcuma);border:2px solid var(--aubergine);font-weight:800;padding:0 .5rem;margin-right:.375rem}
 .carte-vegan__apercu{display:block;width:100%;max-width:17rem;height:auto;aspect-ratio:1;border:2px solid var(--aubergine);box-shadow:.375rem .375rem 0 var(--aubergine);margin:.25rem 0 .5rem}
 .carte-vegan .bouton{margin-top:.75rem}
+.carte-membre__apercu{display:block;width:100%;max-width:21rem;height:auto;aspect-ratio:1012/638;border-radius:.75rem;box-shadow:.375rem .375rem 0 var(--aubergine);margin:.25rem 0 .875rem}
+.carte-membre input[type=file]{font:inherit;max-width:100%}
+.carte-membre .bouton{margin-top:.75rem}
 .jour{font-family:var(--titre);font-weight:800;font-stretch:75%;font-size:1.625rem;line-height:1;margin:0 0 .75rem !important}
 .jour strong{font-size:3.25rem;color:var(--betterave);letter-spacing:-.01em}
 .defi-barre{margin:0 0 .875rem}
@@ -375,6 +380,30 @@ a.bouton{text-decoration:none}
 .defi .bouton{max-width:none}
 .defi__chiffres{font-weight:650}
 .bloc--filet{padding-top:0}
+.sommaire{padding-block:clamp(3rem,7vw,5rem) 0}
+.sommaire h2{font-family:var(--titre);font-weight:800;font-stretch:75%;font-size:clamp(2.25rem,1.5rem + 3vw,3.75rem);line-height:.95;letter-spacing:-.015em;margin:0}
+.sommaire__liste{list-style:none;margin:1.5rem 0 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:0 2.5rem}
+.sommaire__liste a{display:block;text-decoration:none;border-top:2px solid var(--aubergine);padding:.75rem 0 .875rem}
+.sommaire__titre{display:block;font-family:var(--titre);font-weight:800;font-stretch:75%;font-size:1.5rem;line-height:1.05}
+.sommaire__texte{display:block;font-size:.9375rem;line-height:1.4;margin-top:.25rem}
+.sommaire__liste a:hover .sommaire__titre{color:var(--betterave)}
+.faq__sommaire ul{list-style:none;display:flex;flex-wrap:wrap;gap:.625rem;padding:0;margin:1.75rem 0 .5rem}
+.faq__sommaire a{display:inline-block;padding:.45rem 1rem;border:2px solid var(--aubergine);border-radius:999px;text-decoration:none;font-weight:650}
+.faq__sommaire a:hover{background:var(--aubergine);color:var(--papier)}
+.faq__theme{font-family:var(--titre);font-weight:800;font-stretch:75%;font-size:clamp(1.75rem,1.3rem + 1.6vw,2.5rem);line-height:1;margin:2.75rem 0 .875rem;scroll-margin-top:1rem}
+.faq__liste{max-width:52rem;border-bottom:2px solid var(--aubergine)}
+.faq__question{border-top:2px solid var(--aubergine);scroll-margin-top:1rem}
+.faq__question summary{cursor:pointer;list-style:none;position:relative;font-weight:750;font-size:1.125rem;line-height:1.35;padding:.875rem 2.5rem .875rem 0}
+.faq__question summary::-webkit-details-marker{display:none}
+.faq__question summary::after{content:"+";position:absolute;right:.25rem;top:.45rem;font-family:var(--titre);font-weight:800;font-size:1.75rem;line-height:1}
+.faq__question[open] summary::after{content:"−"}
+.faq__question[open] summary{color:var(--betterave)}
+.faq__reponse{max-width:44rem;padding-bottom:1.25rem}
+.faq__reponse p{margin:0 0 .625rem}
+.faq__reponse .source{margin-top:.25rem}
+.faq__tout{max-width:24rem;margin-top:2.5rem}
+@media (min-width:40rem){.sommaire__liste{grid-template-columns:1fr 1fr}}
+@media (min-width:62rem){.sommaire__liste{grid-template-columns:1fr 1fr 1fr}}
 .bloc--filet > .cadre{position:relative;padding-top:clamp(3.5rem,9vw,7rem)}
 .bloc--filet > .cadre::before{content:"";position:absolute;top:0;left:clamp(1.25rem,4vw,3rem);right:clamp(1.25rem,4vw,3rem);border-top:2px solid var(--aubergine)}
 .agir .chapo{margin-bottom:1.75rem}
@@ -436,11 +465,13 @@ a.bouton{text-decoration:none}
     <nav class="menu" aria-label="Sections de la page">
       <a class="menu__nom" href="#haut">Compteur vegan</a>
       <ul>
+        <li><a href="#sommaire">Sommaire</a></li>
         <li><a href="#pourquoi">Pourquoi vegan</a></li>
+        <li><a href="#questions">Questions</a></li>
         <li><a href="#voir">Voir la réalité</a></li>
-        <li><a href="#depliant">Imprimer</a></li>
-        <li><a href="#partager">Partager</a></li>
-        <li><a href="#fonctionnement">Tes données</a></li>
+        <li class="menu__large"><a href="#depliant">Imprimer</a></li>
+        <li class="menu__large"><a href="#partager">Partager</a></li>
+        <li class="menu__large"><a href="#fonctionnement">Tes données</a></li>
       </ul>
     </nav>
 
@@ -595,7 +626,7 @@ a.bouton{text-decoration:none}
             <ul>
               <li><a href="https://vegan-pratique.fr/veggie-challenge/" target="_blank" rel="noopener noreferrer">Le Veggie Challenge de L214</a>&nbsp;: un e-mail par jour, des recettes.</li>
               <li><a href="https://vegan-pratique.fr/" target="_blank" rel="noopener noreferrer">Les recettes de Vegan Pratique</a>, pour chaque repas.</li>
-              <li><a href="objections.html">Les objections courantes</a>, et ce qu'on y répond.</li>
+              <li><a href="#questions">Les questions fréquentes</a>, et ce qu'on y répond.</li>
               <li>Pense à la vitamine B12, à prendre en complément.</li>
             </ul>
           </div>
@@ -617,6 +648,20 @@ a.bouton{text-decoration:none}
             <button class="bouton" id="bouton-carte" type="button">Partager ma carte</button>
             <button class="bouton bouton--discret" id="bouton-carte-image" type="button">Télécharger ma carte</button>
             <p class="partage__statut" id="carte-statut" role="status"></p>
+          </details>
+          <details class="plus carte-membre" id="carte-membre">
+            <summary>Ma carte de membre</summary>
+            <p>Au format carte bancaire (85,6&nbsp;&times;&nbsp;54&nbsp;mm), avec ton nom, ton prénom, depuis quand tu es vegan, ta photo et un code QR vers le site.</p>
+            <canvas class="carte-membre__apercu" id="membre-toile" width="1012" height="638" role="img" aria-label="Ta carte de membre"></canvas>
+            <label for="membre-photo">Ta photo <span class="facultatif">(facultatif)</span></label>
+            <input id="membre-photo" type="file" accept="image/*">
+            <p class="aide">Ta photo reste sur ton appareil&nbsp;: elle n'est jamais envoyée au site.</p>
+            <button class="lien" id="membre-sans-photo" type="button" hidden>Retirer la photo</button>
+            <p class="aide" id="membre-manque" hidden></p>
+            <button class="bouton" id="bouton-membre-pdf" type="button">Télécharger en PDF</button>
+            <button class="bouton bouton--discret" id="bouton-membre-image" type="button">Télécharger l'image</button>
+            <p class="aide">Pour l'imprimer à la bonne taille, choisis «&nbsp;taille réelle&nbsp;» ou «&nbsp;100&nbsp;%&nbsp;» dans la fenêtre d'impression.</p>
+            <p class="partage__statut" id="membre-statut" role="status"></p>
           </details>
           <div class="parrain" id="parrain" hidden>
             <h3>Ton lien personnel</h3>
@@ -701,6 +746,27 @@ a.bouton{text-decoration:none}
       </div>
     </div>
   </section>
+
+  <nav class="sommaire" id="sommaire" aria-labelledby="sommaire-titre">
+    <div class="cadre">
+      <h2 class="sommaire__h2" id="sommaire-titre">Sommaire</h2>
+      <ul class="sommaire__liste">
+        <li><a href="#bulletin"><span class="sommaire__titre">Te compter</span><span class="sommaire__texte">Entrer dans le compteur, ta carte vegan et ta carte de membre</span></a></li>
+        <li><a href="#abattus"><span class="sommaire__titre">Pendant ta visite</span><span class="sommaire__texte">Les animaux tués en France et dans le monde, en direct</span></a></li>
+        <li><a href="#chiffres"><span class="sommaire__titre">Les chiffres</span><span class="sommaire__texte">Neuf chiffres sur l'élevage et la pêche, avec leurs sources</span></a></li>
+        <li><a href="#ensemble"><span class="sommaire__titre">Ce que le compteur dit de nous</span><span class="sommaire__texte">Nos chiffres, la carte, la courbe, le classement des parrains</span></a></li>
+        <li><a href="#pourquoi"><span class="sommaire__titre">Pourquoi vegan&nbsp;?</span><span class="sommaire__texte">La viande, les œufs, le lait, la planète, la santé</span></a></li>
+        <li><a href="#questions"><span class="sommaire__titre">Les questions fréquentes</span><span class="sommaire__texte">Protéines, soja, prix, fromage, enfants&nbsp;: nos réponses</span></a></li>
+        <li><a href="#voir"><span class="sommaire__titre">Voir la réalité</span><span class="sommaire__texte">Ce que l'emballage ne montre pas</span></a></li>
+        <li><a href="#commencer"><span class="sommaire__titre">Commencer</span><span class="sommaire__texte">Le défi 30 jours, des recettes, des conseils</span></a></li>
+        <li><a href="#agir"><span class="sommaire__titre">Agir près de chez toi</span><span class="sommaire__texte">L214, Anonymous for the Voiceless, les groupes locaux</span></a></li>
+        <li><a href="#depliant"><span class="sommaire__titre">À imprimer</span><span class="sommaire__texte">Le dépliant, le flowchart, l'étiquette</span></a></li>
+        <li><a href="#partager"><span class="sommaire__titre">Partager</span><span class="sommaire__texte">Le code QR, Instagram, le lien du site</span></a></li>
+        <li><a href="#fonctionnement"><span class="sommaire__titre">Tes données</span><span class="sommaire__texte">Une adresse, une personne&nbsp;: ce qu'on garde</span></a></li>
+        <li><a href="#mentions"><span class="sommaire__titre">Mentions légales</span><span class="sommaire__texte">Qui tient ce site</span></a></li>
+      </ul>
+    </div>
+  </nav>
 
   <section class="bloc chiffres-cles" id="chiffres">
     <div class="cadre">
@@ -851,7 +917,255 @@ a.bouton{text-decoration:none}
           </dd>
         </div>
       </dl>
-      <a class="bouton pourquoi__objections" href="objections.html">Les objections courantes, et nos réponses</a>
+      <a class="bouton pourquoi__objections" href="#questions">Les questions fréquentes, et nos réponses</a>
+    </div>
+  </section>
+
+  <section class="bloc bloc--filet faq" id="questions">
+    <div class="cadre">
+      <h2>Les questions fréquentes</h2>
+      <p class="chapo">Les 27 remarques qu'on entend le plus souvent quand on dit qu'on est vegan, et ce qu'on peut y répondre. Chaque réponse donne ses sources&nbsp;: L214, Anonymous for the Voiceless, le ministère de l'Agriculture, des nutritionnistes et des chercheurs.</p>
+      <nav class="faq__sommaire" aria-label="Thèmes des questions">
+        <ul>
+          <li><a href="#q-sante">La nutrition et la santé</a></li>
+          <li><a href="#q-assiette">L'alimentation et le quotidien</a></li>
+          <li><a href="#q-ethique">L'éthique, la nature et la philosophie</a></li>
+          <li><a href="#q-contradictions">Les contradictions et la culpabilisation</a></li>
+          <li><a href="#q-social">La vie sociale et la famille</a></li>
+        </ul>
+      </nav>
+      <h3 class="faq__theme" id="q-sante">La nutrition et la santé</h3>
+      <div class="faq__liste">
+        <details class="faq__question" id="q-proteines">
+          <summary>«&nbsp;Mais tu les trouves où, tes protéines&nbsp;?&nbsp;»</summary>
+          <div class="faq__reponse">
+            <p>Dans les lentilles, les pois chiches, les haricots, le tofu, le tempeh, le seitan, les céréales et les oléagineux. Une assiette variée en apporte largement assez.</p>
+            <p>Le fer est dans les légumineuses, les céréales complètes et les graines&nbsp;; un fruit ou un légume riche en vitamine C au même repas aide à mieux l'absorber. Le calcium vient des laits végétaux enrichis, du tofu, des amandes et de certains légumes verts. La vitamine B12, elle, se prend en complément&nbsp;: c'est le seul vrai point à ne pas oublier.</p>
+            <p class="source">Sources&nbsp;: <a href="https://pubmed.ncbi.nlm.nih.gov/39923894/" target="_blank" rel="noopener noreferrer">Academy of Nutrition and Dietetics, position de 2025</a>, <a href="https://vegan-pratique.fr/wp-content/uploads/2026/07/alimentation-vegan-que-mange-t-on.pdf" target="_blank" rel="noopener noreferrer">Vegan Pratique (L214), «&nbsp;Alimentation vegan&nbsp;: que mange-t-on&nbsp;?&nbsp;»</a>.</p>
+          </div>
+        </details>
+        <details class="faq__question" id="q-carences">
+          <summary>«&nbsp;Tu dois avoir plein de carences, non&nbsp;?&nbsp;»</summary>
+          <div class="faq__reponse">
+            <p>Pas si l'alimentation est variée et si la B12 est prise en complément. Les nutritionnistes américains de l'Academy of Nutrition and Dietetics jugent qu'une alimentation vegan bien construite couvre les besoins et peut même protéger de certaines maladies.</p>
+            <p>Une prise de sang de temps en temps reste une bonne idée, comme pour tout le monde.</p>
+            <p class="source">Sources&nbsp;: <a href="https://pubmed.ncbi.nlm.nih.gov/27886704/" target="_blank" rel="noopener noreferrer">Academy of Nutrition and Dietetics, position de 2016</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/39923894/" target="_blank" rel="noopener noreferrer">Academy of Nutrition and Dietetics, position de 2025</a>.</p>
+          </div>
+        </details>
+        <details class="faq__question" id="q-canines">
+          <summary>«&nbsp;L'être humain est omnivore par nature, on a des canines pour manger de la viande&nbsp;!&nbsp;»</summary>
+          <div class="faq__reponse">
+            <p>Omnivore veut dire qu'on peut manger de tout, pas qu'on doit manger de tout. Le corps humain digère très bien les plantes, et on vit en bonne santé sans produits animaux.</p>
+            <p>Avoir des canines ne dit pas ce qui est juste. La question n'est pas «&nbsp;est-ce qu'on peut&nbsp;?&nbsp;», mais «&nbsp;est-ce qu'on a besoin de faire tuer des animaux pour vivre&nbsp;?&nbsp;». Ici et aujourd'hui, la réponse est non.</p>
+            <p class="source">Source&nbsp;: <a href="https://pubmed.ncbi.nlm.nih.gov/27886704/" target="_blank" rel="noopener noreferrer">Academy of Nutrition and Dietetics, position de 2016</a>.</p>
+          </div>
+        </details>
+        <details class="faq__question" id="q-mine">
+          <summary>«&nbsp;Tu as mauvaise mine, tu as perdu du poids&nbsp;: c'est à cause de ton régime&nbsp;?&nbsp;»</summary>
+          <div class="faq__reponse">
+            <p>Changer d'alimentation fait souvent manger plus de légumes et moins de produits gras, et certaines personnes perdent un peu de poids. Si quelqu'un se sent fatigué, le bon réflexe est le même pour tout le monde&nbsp;: voir un médecin et faire une prise de sang.</p>
+            <p>Un repas vegan doit simplement contenir assez d'énergie&nbsp;: féculents, légumineuses, oléagineux, et pas seulement de la salade.</p>
+            <p class="source">Sources&nbsp;: <a href="https://pubmed.ncbi.nlm.nih.gov/27886704/" target="_blank" rel="noopener noreferrer">Academy of Nutrition and Dietetics, position de 2016</a>, <a href="https://vegan-pratique.fr/wp-content/uploads/2026/07/alimentation-vegan-que-mange-t-on.pdf" target="_blank" rel="noopener noreferrer">Vegan Pratique (L214), «&nbsp;Alimentation vegan&nbsp;: que mange-t-on&nbsp;?&nbsp;»</a>.</p>
+          </div>
+        </details>
+        <details class="faq__question" id="q-sport">
+          <summary>«&nbsp;Et si tu fais du sport&nbsp;? Tu ne peux pas prendre de muscle sans viande.&nbsp;»</summary>
+          <div class="faq__reponse">
+            <p>Si. Une étude de l'université de São Paulo a suivi des jeunes hommes vegans et omnivores pendant 12&nbsp;semaines de musculation, avec la même quantité de protéines&nbsp;: les deux groupes ont gagné autant de muscle et de force.</p>
+            <p>Les nutritionnistes de l'Academy of Nutrition and Dietetics jugent aussi l'alimentation vegan adaptée aux sportifs.</p>
+            <p class="source">Sources&nbsp;: <a href="https://link.springer.com/doi/10.1007/s40279-021-01434-9" target="_blank" rel="noopener noreferrer">Hevia-Larraín et al., Sports Medicine, 2021</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/27886704/" target="_blank" rel="noopener noreferrer">Academy of Nutrition and Dietetics, position de 2016</a>.</p>
+          </div>
+        </details>
+      </div>
+      <h3 class="faq__theme" id="q-assiette">L'alimentation et le quotidien</h3>
+      <div class="faq__liste">
+        <details class="faq__question" id="q-graines">
+          <summary>«&nbsp;Mais du coup, tu manges quoi&nbsp;? Juste des graines et de l'herbe&nbsp;?&nbsp;»</summary>
+          <div class="faq__reponse">
+            <p>Des pâtes, du riz, des pizzas, des currys, des burgers, des chilis, des gratins, des crêpes, des gâteaux… Presque toutes les recettes se font en version végétale.</p>
+            <p>Pour des idées de repas de tous les jours, Vegan Pratique, le site de L214, a des centaines de recettes.</p>
+            <p class="source">Sources&nbsp;: <a href="https://vegan-pratique.fr/" target="_blank" rel="noopener noreferrer">Vegan Pratique, le site de recettes de L214</a>, <a href="https://vegan-pratique.fr/wp-content/uploads/2026/07/alimentation-vegan-que-mange-t-on.pdf" target="_blank" rel="noopener noreferrer">Vegan Pratique (L214), «&nbsp;Alimentation vegan&nbsp;: que mange-t-on&nbsp;?&nbsp;»</a>.</p>
+          </div>
+        </details>
+        <details class="faq__question" id="q-poisson">
+          <summary>«&nbsp;Tu ne manges même pas de poisson&nbsp;? Ni d'œufs&nbsp;? Ni de fromage&nbsp;?&nbsp;»</summary>
+          <div class="faq__reponse">
+            <p>Non. Le végétarien ne mange pas d'animaux&nbsp;; le vegan refuse aussi ce qui vient de leur exploitation&nbsp;: le lait, les œufs, le miel, le cuir. Le véganisme n'est pas un régime, c'est un principe&nbsp;: ne pas exploiter les animaux.</p>
+            <p>Les poissons aussi sont des animaux&nbsp;: entre 1&nbsp;100 et 2&nbsp;200&nbsp;milliards de poissons sauvages sont pêchés chaque année dans le monde. Et les œufs et le fromage ont un coût caché&nbsp;: les poussins mâles, les veaux retirés à leur mère (voir plus bas).</p>
+            <p class="source">Sources&nbsp;: <a href="https://www.vegansociety.com/go-vegan/definition-veganism" target="_blank" rel="noopener noreferrer">The Vegan Society, définition du véganisme</a>, <a href="https://www.cambridge.org/core/journals/animal-welfare/article/estimating-global-numbers-of-fishes-caught-from-the-wild-annually-from-2000-to-2019/83F1B933E8691F3A552636620E8C7A01" target="_blank" rel="noopener noreferrer">Mood et Brooke, Animal Welfare, 2024</a>.</p>
+          </div>
+        </details>
+        <details class="faq__question" id="q-fromage">
+          <summary>«&nbsp;Moi, je ne pourrais jamais me passer de fromage ou de charcuterie.&nbsp;»</summary>
+          <div class="faq__reponse">
+            <p>Presque tout le monde a dit ça un jour, y compris beaucoup de vegans. Le goût s'habitue plus vite qu'on ne croit, et il existe des fromages végétaux, des tranches et des saucisses végétales.</p>
+            <p>Le plus simple est d'avancer pas à pas&nbsp;: commencer par ce qui est facile, et laisser le fromage pour la fin. Le défi 30&nbsp;jours et le Veggie Challenge de L214 sont faits pour ça.</p>
+            <p class="source">Sources&nbsp;: <a href="#defi">le défi 30&nbsp;jours du compteur</a>, <a href="https://vegan-pratique.fr/veggie-challenge/" target="_blank" rel="noopener noreferrer">le Veggie Challenge de L214</a>.</p>
+          </div>
+        </details>
+        <details class="faq__question" id="q-steaks">
+          <summary>«&nbsp;Pourquoi acheter des steaks de soja qui ressemblent à de la viande, si vous n'aimez pas la viande&nbsp;?&nbsp;»</summary>
+          <div class="faq__reponse">
+            <p>Beaucoup de vegans aimaient le goût de la viande. Ce qu'ils refusent, ce n'est pas le goût, c'est ce qu'elle coûte aux animaux.</p>
+            <p>Un steak végétal garde la texture et les habitudes, sans l'abattoir. C'est aussi pratique&nbsp;: on garde ses recettes et on change un seul ingrédient.</p>
+            <p class="source">Source&nbsp;: <a href="https://vegan-pratique.fr/" target="_blank" rel="noopener noreferrer">Vegan Pratique, le site de recettes de L214</a>.</p>
+          </div>
+        </details>
+        <details class="faq__question" id="q-soja">
+          <summary>«&nbsp;Le soja, ça détruit la forêt amazonienne&nbsp;!&nbsp;»</summary>
+          <div class="faq__reponse">
+            <p>La plus grande partie du soja cultivé dans le monde ne finit pas en tofu ni en lait de soja&nbsp;: elle nourrit les animaux d'élevage, ou sert d'huile et de biocarburant. Seuls 6 à 7&nbsp;% du soja sont mangés directement par les humains.</p>
+            <p>Manger du tofu à la place de la viande, c'est donc utiliser beaucoup moins de soja qu'en le faisant passer par un poulet ou un cochon. Et l'origine du soja est souvent écrite sur l'emballage du tofu&nbsp;: regarde l'étiquette.</p>
+            <p class="source">Source&nbsp;: <a href="https://ourworldindata.org/drivers-of-deforestation" target="_blank" rel="noopener noreferrer">Our World in Data, les causes de la déforestation</a>.</p>
+          </div>
+        </details>
+        <details class="faq__question" id="q-prix">
+          <summary>«&nbsp;Manger vegan, c'est un truc de riches, ça coûte super cher.&nbsp;»</summary>
+          <div class="faq__reponse">
+            <p>Pas forcément. Une étude de l'université d'Oxford a trouvé que, dans les pays riches, l'alimentation vegan était la moins chère de toutes, jusqu'à un tiers moins chère qu'un régime courant.</p>
+            <p>La condition&nbsp;: des produits simples. Lentilles, pois chiches, riz, pâtes, légumes de saison et flocons d'avoine coûtent peu. Ce sont les substituts transformés qui coûtent cher, et ils ne sont pas obligatoires.</p>
+            <p class="source">Source&nbsp;: <a href="https://www.ox.ac.uk/news/2021-11-11-sustainable-eating-cheaper-and-healthier-oxford-study" target="_blank" rel="noopener noreferrer">université d'Oxford, d'après Springmann et al., The Lancet Planetary Health, 2021</a>.</p>
+          </div>
+        </details>
+      </div>
+      <h3 class="faq__theme" id="q-ethique">L'éthique, la nature et la philosophie</h3>
+      <div class="faq__liste">
+        <details class="faq__question" id="q-plantes">
+          <summary>«&nbsp;Les plantes aussi sont vivantes et ressentent la douleur&nbsp;!&nbsp;»</summary>
+          <div class="faq__reponse">
+            <p>Les plantes sont vivantes, mais elles n'ont ni cerveau ni système nerveux. Un cochon, une vache ou une poule ressentent la douleur et la peur, comme un chien ou un chat.</p>
+            <p>Et même si les plantes souffraient, manger des animaux en ferait souffrir davantage&nbsp;: il faut beaucoup de plantes pour nourrir un animal d'élevage. Si le monde entier mangeait vegan, il faudrait environ trois quarts de terres agricoles en moins.</p>
+            <p class="source">Source&nbsp;: <a href="https://ourworldindata.org/land-use-diets" target="_blank" rel="noopener noreferrer">Our World in Data, d'après Poore et Nemecek, Science, 2018</a>.</p>
+          </div>
+        </details>
+        <details class="faq__question" id="q-disparaitre">
+          <summary>«&nbsp;Si tout le monde devenait vegan, les vaches et les cochons disparaîtraient, ou envahiraient la Terre.&nbsp;»</summary>
+          <div class="faq__reponse">
+            <p>Ni l'un ni l'autre. Les animaux d'élevage ne naissent pas tout seuls&nbsp;: les vaches sont inséminées pour donner du lait, et les poussins sortent de couvoirs, vendus aux éleveurs à l'âge d'un jour. Moins de demande, c'est moins d'animaux qu'on fait naître, pas des animaux en trop.</p>
+            <p>Le changement serait progressif. Et il vaut mieux qu'un animal ne naisse pas que de naître pour une vie courte en bâtiment, puis l'abattoir.</p>
+            <p class="source">Sources&nbsp;: <a href="https://agriculture.gouv.fr/telecharger/93991" target="_blank" rel="noopener noreferrer">ministère de l'Agriculture, les vaches laitières</a>, <a href="https://agriculture.gouv.fr/telecharger/94024" target="_blank" rel="noopener noreferrer">ministère de l'Agriculture, les volailles de chair</a>.</p>
+          </div>
+        </details>
+        <details class="faq__question" id="q-lion">
+          <summary>«&nbsp;Dans la nature, le lion mange bien la gazelle. C'est la chaîne alimentaire.&nbsp;»</summary>
+          <div class="faq__reponse">
+            <p>Le lion n'a pas le choix&nbsp;: il doit chasser pour vivre, et il ne connaît ni le supermarché ni la morale. Nous, si.</p>
+            <p>On ne prend pas le lion comme modèle pour le reste de notre vie. Et un élevage, avec ses bâtiments et ses abattoirs, n'a rien d'une chaîne alimentaire naturelle.</p>
+            <p class="source">Source&nbsp;: <a href="#flowchart">le flowchart d'Anonymous for the Voiceless, sur ce site</a>.</p>
+          </div>
+        </details>
+        <details class="faq__question" id="q-ancetres">
+          <summary>«&nbsp;Nos ancêtres préhistoriques chassaient pour survivre.&nbsp;»</summary>
+          <div class="faq__reponse">
+            <p>Oui, pour survivre. Ce n'est plus notre cas&nbsp;: on peut aujourd'hui vivre en bonne santé sans produits animaux, à tous les âges.</p>
+            <p>Beaucoup de choses se faisaient autrefois, sans que ce soit une raison de continuer. La vraie question est celle d'aujourd'hui&nbsp;: en a-t-on encore besoin&nbsp;?</p>
+            <p class="source">Source&nbsp;: <a href="https://pubmed.ncbi.nlm.nih.gov/27886704/" target="_blank" rel="noopener noreferrer">Academy of Nutrition and Dietetics, position de 2016</a>.</p>
+          </div>
+        </details>
+        <details class="faq__question" id="q-oeufs-lait">
+          <summary>«&nbsp;Les poules pondent naturellement, et les vaches doivent être traites sinon elles ont mal. Ça ne leur fait pas de mal.&nbsp;»</summary>
+          <div class="faq__reponse">
+            <p>Une poule sauvage pond une vingtaine d'œufs par an. Les poules d'élevage ont été sélectionnées pour en pondre environ 300, ce qui épuise leur corps. Elles sont envoyées à l'abattoir après un seul cycle de ponte d'environ un an. Et les poussins mâles, qui ne pondent pas, étaient près de 50&nbsp;millions par an à être tués à la naissance en France jusqu'en 2022.</p>
+            <p>Une vache ne donne du lait que parce qu'elle a eu un veau. Elle est inséminée à peu près chaque année, et son petit lui est le plus souvent retiré peu après la naissance. Si une vache a mal quand on ne la trait pas, c'est parce qu'elle a été sélectionnée pour produire bien plus de lait que son veau n'en boirait.</p>
+            <p class="source">Sources&nbsp;: <a href="https://visuels.l214.com/tracts/pourquoi-comment/FR-Pourquoioeufs2021.pdf" target="_blank" rel="noopener noreferrer">L214, «&nbsp;Pourquoi se passer des œufs&nbsp;»</a>, <a href="https://agriculture.gouv.fr/telecharger/94018" target="_blank" rel="noopener noreferrer">ministère de l'Agriculture, les poules pondeuses</a>, <a href="https://www.assemblee-nationale.fr/dyn/16/questions/QANR5L16QE8166" target="_blank" rel="noopener noreferrer">Assemblée nationale (2024)</a>, <a href="https://agriculture.gouv.fr/telecharger/93991" target="_blank" rel="noopener noreferrer">ministère de l'Agriculture, les vaches laitières</a>, <a href="https://productions-animales.org/article/download/7491/33977/100290" target="_blank" rel="noopener noreferrer">INRAE Productions animales</a>.</p>
+          </div>
+        </details>
+        <details class="faq__question" id="q-ile">
+          <summary>«&nbsp;Et sur une île déserte, avec juste un cochon, tu ferais quoi&nbsp;?&nbsp;»</summary>
+          <div class="faq__reponse">
+            <p>Peut-être que je le mangerais pour survivre. Mais on n'est pas sur une île déserte&nbsp;: on est devant un rayon de supermarché, avec le choix.</p>
+            <p>Une situation de survie ne dit rien de ce qu'on fait au quotidien, quand on a mille autres possibilités.</p>
+            <p class="source">Source&nbsp;: <a href="#flowchart">le flowchart d'Anonymous for the Voiceless, sur ce site</a>.</p>
+          </div>
+        </details>
+      </div>
+      <h3 class="faq__theme" id="q-contradictions">Les contradictions et la culpabilisation</h3>
+      <div class="faq__liste">
+        <details class="faq__question" id="q-cuir">
+          <summary>«&nbsp;Et tes chaussures, ta ceinture, ce n'est pas du cuir par hasard&nbsp;?&nbsp;»</summary>
+          <div class="faq__reponse">
+            <p>Le véganisme cherche à éviter l'exploitation animale autant que possible et praticable, dans l'assiette comme ailleurs&nbsp;: cuir, laine, cosmétiques testés sur les animaux. Beaucoup de vegans gardent leurs anciens vêtements jusqu'à les user, puis achètent autrement.</p>
+            <p>Personne n'est parfait. Mais ne pas pouvoir tout faire n'est pas une raison pour ne rien faire.</p>
+            <p class="source">Source&nbsp;: <a href="https://www.vegansociety.com/go-vegan/definition-veganism" target="_blank" rel="noopener noreferrer">The Vegan Society, définition du véganisme</a>.</p>
+          </div>
+        </details>
+        <details class="faq__question" id="q-avion">
+          <summary>«&nbsp;Tu prends l'avion ou la voiture, pourtant ça pollue aussi&nbsp;!&nbsp;»</summary>
+          <div class="faq__reponse">
+            <p>C'est vrai, et on peut agir sur les deux. Mais pour beaucoup de gens, l'alimentation est un des plus gros leviers&nbsp;: des chercheurs d'Oxford ont conclu que se passer de viande et de produits laitiers est sans doute le geste le plus efficace pour réduire son impact sur la planète.</p>
+            <p>Et le véganisme parle d'abord des animaux&nbsp;: c'est une question de justice envers eux, pas seulement d'écologie.</p>
+            <p class="source">Source&nbsp;: <a href="https://www.leap.ox.ac.uk/article/reducing-foods-environmental-impacts" target="_blank" rel="noopener noreferrer">université d'Oxford, d'après Poore et Nemecek, Science, 2018</a>.</p>
+          </div>
+        </details>
+        <details class="faq__question" id="q-mulots">
+          <summary>«&nbsp;L'agriculture végétale tue aussi des mulots et des insectes dans les champs.&nbsp;»</summary>
+          <div class="faq__reponse">
+            <p>C'est vrai, et c'est une raison de cultiver le moins de terres possible. Or les animaux d'élevage mangent eux-mêmes énormément de cultures&nbsp;: la viande et le lait occupent 83&nbsp;% des terres agricoles pour 18&nbsp;% des calories.</p>
+            <p>Manger vegan, c'est donc moins de champs, et moins d'animaux sauvages tués par les récoltes. Le but n'est pas la perfection, c'est faire le moins de mal possible.</p>
+            <p class="source">Sources&nbsp;: <a href="https://www.leap.ox.ac.uk/article/reducing-foods-environmental-impacts" target="_blank" rel="noopener noreferrer">université d'Oxford, d'après Poore et Nemecek, Science, 2018</a>, <a href="https://ourworldindata.org/land-use-diets" target="_blank" rel="noopener noreferrer">Our World in Data, d'après Poore et Nemecek, Science, 2018</a>.</p>
+          </div>
+        </details>
+        <details class="faq__question" id="q-eau">
+          <summary>«&nbsp;Tu sais que les avocats et les amandes consomment énormément d'eau&nbsp;?&nbsp;»</summary>
+          <div class="faq__reponse">
+            <p>Oui, certaines cultures demandent beaucoup d'eau, et c'est vrai pour tout le monde qui en mange. Mais une alimentation vegan ne repose pas sur les avocats et les amandes&nbsp;: elle repose sur les céréales, les légumineuses, les légumes et les fruits.</p>
+            <p>Les animaux d'élevage, eux, boivent et mangent des cultures souvent irriguées. Au total, la grande étude de Poore et Nemecek montre que se passer de produits animaux réduit aussi l'eau douce prélevée pour se nourrir.</p>
+            <p class="source">Source&nbsp;: <a href="https://www.science.org/doi/10.1126/science.aaq0216" target="_blank" rel="noopener noreferrer">Poore et Nemecek, Science, 2018</a>.</p>
+          </div>
+        </details>
+        <details class="faq__question" id="q-ecart">
+          <summary>«&nbsp;Oh, ça va, tu peux bien faire un petit écart juste pour aujourd'hui, personne ne le saura.&nbsp;»</summary>
+          <div class="faq__reponse">
+            <p>Le véganisme n'est pas un régime qu'on suit pour soi, avec des jours de triche. C'est un refus de participer à l'exploitation des animaux. Le «&nbsp;petit écart&nbsp;» a toujours la même conséquence pour l'animal.</p>
+            <p>Ce n'est pas une question de volonté ni de qui le saura&nbsp;: c'est juste que je n'en ai pas envie.</p>
+            <p class="source">Source&nbsp;: <a href="#flowchart">le flowchart d'Anonymous for the Voiceless, sur ce site</a>.</p>
+          </div>
+        </details>
+      </div>
+      <h3 class="faq__theme" id="q-social">La vie sociale et la famille</h3>
+      <div class="faq__liste">
+        <details class="faq__question" id="q-enfants">
+          <summary>«&nbsp;Tu ne vas quand même pas imposer ça à tes enfants&nbsp;?&nbsp;»</summary>
+          <div class="faq__reponse">
+            <p>Tous les parents transmettent leur façon de manger&nbsp;: servir de la viande aussi est un choix fait pour l'enfant. Les nutritionnistes de l'Academy of Nutrition and Dietetics jugent l'alimentation vegan bien construite adaptée à tous les âges, de la grossesse à l'enfance et à l'adolescence.</p>
+            <p>Comme pour toute alimentation d'enfant, elle doit être bien équilibrée, avec un suivi par le médecin ou le pédiatre et de la vitamine B12.</p>
+            <p class="source">Source&nbsp;: <a href="https://pubmed.ncbi.nlm.nih.gov/27886704/" target="_blank" rel="noopener noreferrer">Academy of Nutrition and Dietetics, position de 2016</a>.</p>
+          </div>
+        </details>
+        <details class="faq__question" id="q-phase">
+          <summary>«&nbsp;C'est juste une phase, une mode, ça va te passer.&nbsp;»</summary>
+          <div class="faq__reponse">
+            <p>Peut-être que ça a l'air d'une mode, mais la raison, elle, ne passe pas&nbsp;: on sait ce que vivent les animaux d'élevage, et on ne peut plus faire comme si on ne savait pas.</p>
+            <p>Le compteur de ce site est là pour ça&nbsp;: montrer combien nous sommes, et que nous restons.</p>
+            <p class="source">Source&nbsp;: <a href="https://visuels.l214.com/brochures/2023/brochure-presentation-l214.pdf" target="_blank" rel="noopener noreferrer">L214, brochure de présentation (2023)</a>.</p>
+          </div>
+        </details>
+        <details class="faq__question" id="q-diner">
+          <summary>«&nbsp;Ça doit être super compliqué de t'inviter à dîner, ou d'aller au restaurant avec toi.&nbsp;»</summary>
+          <div class="faq__reponse">
+            <p>Pas tant que ça&nbsp;: un plat de pâtes, un curry de légumes, un chili ou une pizza sans fromage font très bien l'affaire. Et je peux apporter un plat à partager, ça fait souvent découvrir quelque chose aux autres.</p>
+            <p>Pour le restaurant, VegOresto, l'annuaire de L214, liste les restaurants qui proposent des plats vegans partout en France.</p>
+            <p class="source">Sources&nbsp;: <a href="https://vegoresto.fr/" target="_blank" rel="noopener noreferrer">VegOresto, l'annuaire des restaurants de L214</a>, <a href="https://vegan-pratique.fr/" target="_blank" rel="noopener noreferrer">Vegan Pratique, le site de recettes de L214</a>.</p>
+          </div>
+        </details>
+        <details class="faq__question" id="q-boucher">
+          <summary>«&nbsp;Moi, je ne mange presque plus de viande, seulement de la viande de qualité, chez le boucher du coin.&nbsp;»</summary>
+          <div class="faq__reponse">
+            <p>Manger moins de viande, c'est déjà un pas, et c'est bien. Mais en France, environ 8 animaux d'élevage sur 10 viennent d'élevages intensifs. Et même la meilleure viande vient d'un animal tué jeune, dans un abattoir, souvent le même que pour la viande industrielle.</p>
+            <p>Pour le climat, le local change peu&nbsp;: dans l'alimentation des Européens, le transport ne pèse qu'environ 6&nbsp;% des émissions, contre 83&nbsp;% pour la viande, le lait et les œufs.</p>
+            <p class="source">Sources&nbsp;: <a href="https://visuels.l214.com/brochures/2023/brochure-presentation-l214.pdf" target="_blank" rel="noopener noreferrer">L214, brochure de présentation (2023)</a>, <a href="https://ourworldindata.org/food-choice-vs-eating-local" target="_blank" rel="noopener noreferrer">Our World in Data, manger local</a>.</p>
+          </div>
+        </details>
+        <details class="faq__question" id="q-morale">
+          <summary>«&nbsp;Ne commence pas à me faire la morale&nbsp;!&nbsp;»</summary>
+          <div class="faq__reponse">
+            <p>Je ne te juge pas&nbsp;: moi aussi, j'ai mangé de la viande longtemps. Je n'ai rien dit, c'est toi qui as posé la question, et je veux bien en parler si tu en as envie.</p>
+            <p>Anonymous for the Voiceless propose une autre façon d'en parler&nbsp;: poser des questions plutôt que donner des leçons, et laisser chacun tirer ses propres conclusions. Leur flowchart, sur ce site, en donne treize. Et si tu veux voir par toi-même, Dominion montre ce que vivent les animaux d'élevage.</p>
+            <p class="source">Sources&nbsp;: <a href="#flowchart">le flowchart d'Anonymous for the Voiceless, sur ce site</a>, <a href="https://www.anonymousforthevoiceless.org/" target="_blank" rel="noopener noreferrer">Anonymous for the Voiceless</a>, <a href="https://cubeoftruth.com/av" target="_blank" rel="noopener noreferrer">Dominion, en accès libre</a>.</p>
+          </div>
+        </details>
+      </div>
+      <a class="bouton faq__tout" href="objections.html">Toutes les réponses sur une seule page</a>
     </div>
   </section>
 
@@ -899,7 +1213,7 @@ a.bouton{text-decoration:none}
           </dd>
         </div>
       </dl>
-      <p class="commencer__doute">Un doute, une question&nbsp;? <a href="objections.html">Les objections courantes, et nos réponses</a>.</p>
+      <p class="commencer__doute">Un doute, une question&nbsp;? <a href="#questions">Les questions fréquentes, et nos réponses</a>.</p>
       <div class="bulletin defi" id="defi">
         <h3>Le défi 30&nbsp;jours</h3>
         <p>Trente jours vegan, pour voir. Le site compte les jours avec toi et, à la fin, te pose une seule question&nbsp;: alors, tu es vegan&nbsp;?</p>
@@ -1776,6 +2090,7 @@ a.bouton{text-decoration:none}
       ecrireImpact();
       afficherParrain();
       if ($("carte-vegan").open) preparerCarte();
+      if ($("carte-membre").open) dessinerMembre();
       if (engagement.departement && !$("agir-dep").value) { $("agir-dep").value = engagement.departement; ecrireAgir(); }
       if (!$("completer").contains(document.activeElement)) remplirPlus("-3", engagement);
       etatPhrase();
@@ -2054,6 +2369,156 @@ a.bouton{text-decoration:none}
   $("bouton-carte-image").addEventListener("click", function () {
     preparerCarte().then(function (f) { if (f) telechargerCarte(f); else $("carte-statut").textContent = "La carte n'est pas prête. Réessaie dans un instant."; });
   });
+
+
+  /* ---------- Ta carte de membre : format carte bancaire, 1012 x 638 (300 dpi) ---------- */
+
+  var QR_SITE = "1111111010111100001111111,1000001011001000101000001,1011101010011101001011101,1011101001000101101011101,1011101011001010001011101,1000001001100010101000001,1111111010101010101111111,0000000001000101000000000,1001111110100011010010111,0011010000011011000111110,1100111100010101100101001,1110100011110010000001111,1111101100101001001100001,1000110110101111100010010,1101011000000101010011111,1010100010110000011101101,1000111001001101111110110,0000000010101100100010110,1111111010011000101010001,1000001010111111100010000,1011101010000001111110000,1011101011110110111000011,1011101001111100000011111,1000001001000001011110111,1111111011011000111001001".split(",");
+  var toileMembre = $("membre-toile"), photoMembre = null;
+  function dessinerMembre() {
+    if (!engagement) return;
+    var c = toileMembre.getContext("2d"), L = 1012, H = 638;
+    var aubergine = "#2A1338", chloro = "#1DBF6B", betterave = "#D21F62", curcuma = "#FFD23F", papier = "#EEF3E2";
+    var police = function (taille, graisse, etroite) {
+      c.font = graisse + (etroite ? " condensed " : " ") + taille + "px 'Bricolage Grotesque', 'Arial Narrow', Arial, sans-serif";
+    };
+    var ecrire = function (texte, x, y, taille, largeur, graisse, etroite) {
+      police(taille, graisse, etroite);
+      var l = c.measureText(texte).width;
+      if (l > largeur) police(Math.floor(taille * largeur / l), graisse, etroite);
+      c.fillText(texte, x, y);
+    };
+    c.textBaseline = "alphabetic"; c.textAlign = "left";
+    c.fillStyle = chloro; c.fillRect(0, 0, L, H);
+    // en-tête
+    c.fillStyle = aubergine; c.fillRect(0, 0, L, 96);
+    c.fillStyle = papier; ecrire("Compteur vegan", 48, 64, 46, 420, 800, true);
+    c.textAlign = "right"; c.fillStyle = curcuma; ecrire("Carte de membre", L - 48, 64, 40, 420, 800, true);
+    c.textAlign = "left";
+    // la photo, recadrée
+    var px = 48, py = 132, pl = 250, ph = 310;
+    c.fillStyle = aubergine; c.fillRect(px - 6, py - 6, pl + 12, ph + 12);
+    var prenom = (engagement.prenom || "").trim(), nom = (engagement.nom || "").trim();
+    if (photoMembre) {
+      var iw = photoMembre.naturalWidth, ih = photoMembre.naturalHeight, k = Math.max(pl / iw, ph / ih);
+      var sw = pl / k, sh = ph / k;
+      c.drawImage(photoMembre, (iw - sw) / 2, Math.max(0, (ih - sh) / 3), sw, sh, px, py, pl, ph);
+    } else {
+      c.fillStyle = curcuma; c.fillRect(px, py, pl, ph);
+      c.fillStyle = aubergine; c.textAlign = "center";
+      ecrire(((prenom.charAt(0) || "") + (nom.charAt(0) || "")).toUpperCase() || "+1", px + pl / 2, py + ph / 2 + 46, 140, pl - 40, 800, true);
+      c.textAlign = "left";
+    }
+    // le texte
+    var x = 330, largeur = L - x - 48;
+    c.fillStyle = aubergine;
+    ecrire(prenom || "Vegan", x, 228, 112, largeur, 800, true);
+    if (nom) ecrire(nom.toLocaleUpperCase("fr-FR"), x, 306, 66, largeur, 800, true);
+    var an = engagement.vegan_depuis;
+    c.fillStyle = betterave;
+    ecrire(an ? "Vegan depuis " + depuisEnMots(an, engagement.vegan_depuis_mois) : "Vegan", x, nom ? 374 : 300, 46, largeur, 750, false);
+    c.fillStyle = aubergine;
+    var membre = new Date(engagement.created_at).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+    ecrire("Membre depuis le " + membre, x, nom ? 428 : 354, 30, 440, 600, false);
+    // le bas
+    ecrire("Scanne le code pour te compter toi aussi.", 48, 538, 30, 700, 600, false);
+    ecrire("compteur-vegan.fr", 48, 592, 40, 700, 800, true);
+    // le code QR
+    var n = QR_SITE.length, m = 6, cote = n * m + 30, qx = L - 48 - cote, qy = H - 48 - cote;
+    c.fillStyle = "#fff"; c.fillRect(qx, qy, cote, cote);
+    c.fillStyle = aubergine;
+    for (var i = 0; i < n; i++) for (var j = 0; j < n; j++) if (QR_SITE[i].charAt(j) === "1") c.fillRect(qx + 15 + j * m, qy + 15 + i * m, m, m);
+    toileMembre.setAttribute("aria-label", "Ta carte de membre" + INSECABLE + ": " + [prenom, nom].join(" ").trim() + ", " + (an ? "vegan depuis " + depuisEnMots(an, engagement.vegan_depuis_mois) : "vegan") + ", membre depuis le " + membre + ".");
+    var manque = [];
+    if (!nom) manque.push("ton nom");
+    if (!an) manque.push("depuis quand tu es vegan");
+    $("membre-manque").hidden = !manque.length;
+    $("membre-manque").textContent = manque.length ? "Pour ajouter " + manque.join(" et ") + " sur ta carte, remplis «" + INSECABLE + "Compléter ma fiche" + INSECABLE + "»." : "";
+  }
+  function preparerMembre() {
+    var polices = document.fonts && document.fonts.load
+      ? Promise.all([document.fonts.load("800 condensed 100px 'Bricolage Grotesque'"), document.fonts.load("600 30px 'Bricolage Grotesque'")]).catch(function () {})
+      : Promise.resolve();
+    return polices.then(dessinerMembre);
+  }
+  $("carte-membre").addEventListener("toggle", function () { if ($("carte-membre").open) preparerMembre(); });
+  $("membre-photo").addEventListener("change", function () {
+    var f = this.files && this.files[0];
+    if (!f) return;
+    if (String(f.type).indexOf("image/") !== 0) { $("membre-statut").textContent = "Ce fichier n'est pas une image."; return; }
+    var lecteur = new FileReader();
+    lecteur.onload = function () {
+      var img = new Image();
+      img.onload = function () { photoMembre = img; $("membre-sans-photo").hidden = false; $("membre-statut").textContent = ""; preparerMembre(); };
+      img.onerror = function () { $("membre-statut").textContent = "Cette image ne s'ouvre pas. Essaie une photo en JPEG ou en PNG."; };
+      img.src = lecteur.result;
+    };
+    lecteur.readAsDataURL(f);
+  });
+  $("membre-sans-photo").addEventListener("click", function () {
+    photoMembre = null; $("membre-photo").value = ""; this.hidden = true; preparerMembre();
+  });
+  function octets(texte) { return new TextEncoder().encode(texte); }
+  function pdfMembre() {
+    var NL = String.fromCharCode(10);
+    var donnees = atob(toileMembre.toDataURL("image/jpeg", 0.95).split(",")[1]);
+    var jpeg = new Uint8Array(donnees.length);
+    for (var i = 0; i < donnees.length; i++) jpeg[i] = donnees.charCodeAt(i);
+    var l = "242.65", h = "153.07";
+    var dessin = "q " + l + " 0 0 " + h + " 0 0 cm /Im0 Do Q";
+    var objets = [
+      "<< /Type /Catalog /Pages 2 0 R >>",
+      "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+      "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + l + " " + h + "] /Resources << /XObject << /Im0 5 0 R >> >> /Contents 4 0 R >>",
+      "<< /Length " + dessin.length + " >>" + NL + "stream" + NL + dessin + NL + "endstream",
+      null
+    ];
+    var morceaux = [], position = 0, positions = [];
+    var ajouter = function (m) { var b = typeof m === "string" ? octets(m) : m; morceaux.push(b); position += b.length; };
+    ajouter("%PDF-1.4" + NL);
+    objets.forEach(function (o, k) {
+      positions.push(position);
+      ajouter((k + 1) + " 0 obj" + NL);
+      if (o) ajouter(o + NL);
+      else {
+        ajouter("<< /Type /XObject /Subtype /Image /Width " + toileMembre.width + " /Height " + toileMembre.height + " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + jpeg.length + " >>" + NL + "stream" + NL);
+        ajouter(jpeg);
+        ajouter(NL + "endstream" + NL);
+      }
+      ajouter("endobj" + NL);
+    });
+    var debutTable = position, table = "xref" + NL + "0 6" + NL + "0000000000 65535 f " + NL;
+    positions.forEach(function (p) { table += ("000000000" + p).slice(-10) + " 00000 n " + NL; });
+    ajouter(table + "trailer" + NL + "<< /Size 6 /Root 1 0 R >>" + NL + "startxref" + NL + debutTable + NL + "%%EOF" + NL);
+    return new Blob(morceaux, { type: "application/pdf" });
+  }
+  function enregistrer(blob, nom, message) {
+    var lien = document.createElement("a"), adresse = URL.createObjectURL(blob);
+    lien.href = adresse; lien.download = nom;
+    document.body.appendChild(lien); lien.click(); lien.remove();
+    setTimeout(function () { URL.revokeObjectURL(adresse); }, 20000);
+    $("membre-statut").textContent = message;
+  }
+  $("bouton-membre-pdf").addEventListener("click", function () {
+    if (!engagement) return;
+    preparerMembre().then(function () { enregistrer(pdfMembre(), "ma-carte-de-membre-vegan.pdf", "Carte enregistrée en PDF, au format carte bancaire."); });
+  });
+  $("bouton-membre-image").addEventListener("click", function () {
+    if (!engagement) return;
+    preparerMembre().then(function () {
+      toileMembre.toBlob(function (b) {
+        if (b) enregistrer(b, "ma-carte-de-membre-vegan.png", "Carte enregistrée en image.");
+        else $("membre-statut").textContent = "La carte n'est pas prête. Réessaie dans un instant.";
+      }, "image/png");
+    });
+  });
+
+  function ouvrirQuestion() {
+    var id = decodeURIComponent(location.hash.slice(1)), el = id && /^q-[a-z0-9-]+$/.test(id) ? document.getElementById(id) : null;
+    if (el && el.tagName === "DETAILS") { el.open = true; el.scrollIntoView(); }
+  }
+  window.addEventListener("hashchange", ouvrirQuestion);
+  ouvrirQuestion();
 
   function etatPhrase() {
     var el = $("phrase-etat"), e = engagement || {};
