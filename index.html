@@ -507,8 +507,8 @@ a.bouton{text-decoration:none}
           <div id="formulaire-fiche">
             <div class="champs">
               <div>
-                <label for="prenom">Prénom</label>
-                <input id="prenom" name="prenom" type="text" autocomplete="given-name" maxlength="60" required>
+                <label for="prenom">Prénom <span class="facultatif">(facultatif)</span></label>
+                <input id="prenom" name="prenom" type="text" autocomplete="given-name" maxlength="60">
               </div>
               <div>
                 <label for="nom">Nom <span class="facultatif">(facultatif)</span></label>
@@ -516,8 +516,8 @@ a.bouton{text-decoration:none}
               </div>
             </div>
             <div class="champ">
-              <label for="naissance">Date de naissance</label>
-              <input id="naissance" name="naissance" type="date" autocomplete="bday" min="1900-01-01" required>
+              <label for="naissance">Date de naissance <span class="facultatif">(facultatif)</span></label>
+              <input id="naissance" name="naissance" type="date" autocomplete="bday" min="1900-01-01">
             </div>
           <fieldset class="depuis">
             <legend>Vegan depuis <span class="facultatif">(facultatif)</span></legend>
@@ -539,12 +539,12 @@ a.bouton{text-decoration:none}
             <p class="aide">Sur la carte et dans la liste des pays, rien n’apparaît avant 5 personnes.</p>
             <label for="raison">Pourquoi je suis vegan, en une phrase</label>
             <textarea id="raison" maxlength="140" rows="2"></textarea>
-            <label class="accord"><input id="publier" type="checkbox"><span>J'accepte que cette phrase soit publiée sur le site avec mon prénom et mon âge, après relecture.</span></label>
+            <label class="accord"><input id="publier" type="checkbox"><span>J'accepte que cette phrase soit publiée sur le site, après relecture, avec mon prénom et mon âge si je les ai donnés.</span></label>
           </details>
           </div>
           <label for="email">Adresse e-mail</label>
           <input id="email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="prenom@exemple.fr" required aria-describedby="email-aide">
-          <label class="accord" id="formulaire-accord"><input id="accord" type="checkbox" required><span>J'accepte que mon prénom, ma date de naissance, mon adresse e-mail, et mon nom ou les champs facultatifs si je les remplis, soient gardés dans une base privée, comme expliqué dans <a href="#fonctionnement">Tes données</a>.</span></label>
+          <label class="accord" id="formulaire-accord"><input id="accord" type="checkbox" required><span>J'ai au moins 15&nbsp;ans, et j'accepte que mon adresse e-mail, et les informations facultatives si je les remplis, soient gardées dans une base privée, comme expliqué dans <a href="#fonctionnement">Tes données</a>.</span></label>
           <p class="erreur" id="formulaire-erreur" role="alert" hidden></p>
           <div class="robot" id="robot"></div>
           <button class="bouton" id="bouton-envoyer" type="submit">Je suis vegan, compte-moi</button>
@@ -572,8 +572,8 @@ a.bouton{text-decoration:none}
           <p>Ton adresse <strong class="mon-email"></strong> est vérifiée. <span id="verifie-suite">Complète ta fiche pour entrer dans le compteur.</span></p>
           <div class="champs">
             <div>
-              <label for="prenom-2">Prénom</label>
-              <input id="prenom-2" name="prenom" type="text" autocomplete="given-name" maxlength="60" required>
+              <label for="prenom-2">Prénom <span class="facultatif">(facultatif)</span></label>
+              <input id="prenom-2" name="prenom" type="text" autocomplete="given-name" maxlength="60">
             </div>
             <div>
               <label for="nom-2">Nom <span class="facultatif">(facultatif)</span></label>
@@ -581,8 +581,8 @@ a.bouton{text-decoration:none}
             </div>
           </div>
           <div class="champ">
-            <label for="naissance-2">Date de naissance</label>
-            <input id="naissance-2" name="naissance" type="date" autocomplete="bday" min="1900-01-01" required>
+            <label for="naissance-2">Date de naissance <span class="facultatif">(facultatif)</span></label>
+            <input id="naissance-2" name="naissance" type="date" autocomplete="bday" min="1900-01-01">
           </div>
           <fieldset class="depuis">
             <legend>Vegan depuis <span class="facultatif">(facultatif)</span></legend>
@@ -604,9 +604,9 @@ a.bouton{text-decoration:none}
             <p class="aide">Sur la carte et dans la liste des pays, rien n’apparaît avant 5 personnes.</p>
             <label for="raison-2">Pourquoi je suis vegan, en une phrase</label>
             <textarea id="raison-2" maxlength="140" rows="2"></textarea>
-            <label class="accord"><input id="publier-2" type="checkbox"><span>J'accepte que cette phrase soit publiée sur le site avec mon prénom et mon âge, après relecture.</span></label>
+            <label class="accord"><input id="publier-2" type="checkbox"><span>J'accepte que cette phrase soit publiée sur le site, après relecture, avec mon prénom et mon âge si je les ai donnés.</span></label>
           </details>
-          <label class="accord"><input id="accord-2" type="checkbox" required><span>J'accepte que mon prénom, ma date de naissance, mon adresse e-mail, et mon nom ou les champs facultatifs si je les remplis, soient gardés dans une base privée, comme expliqué dans <a href="#fonctionnement">Tes données</a>.</span></label>
+          <label class="accord"><input id="accord-2" type="checkbox" required><span>J'ai au moins 15&nbsp;ans, et j'accepte que mon adresse e-mail, et les informations facultatives si je les remplis, soient gardées dans une base privée, comme expliqué dans <a href="#fonctionnement">Tes données</a>.</span></label>
           <p class="erreur" id="verifie-erreur" role="alert" hidden></p>
           <button class="bouton" id="bouton-compter" type="submit">Je suis vegan, compte-moi</button>
           <ul class="actions">
@@ -676,6 +676,20 @@ a.bouton{text-decoration:none}
           <form class="completer" id="completer" novalidate>
           <details class="plus" id="plus-3">
             <summary>Compléter ma fiche <span class="facultatif">(facultatif)</span></summary>
+            <div class="champs">
+              <div>
+                <label for="prenom-3">Prénom <span class="facultatif">(facultatif)</span></label>
+                <input id="prenom-3" type="text" autocomplete="given-name" maxlength="60">
+              </div>
+              <div>
+                <label for="nom-3">Nom <span class="facultatif">(facultatif)</span></label>
+                <input id="nom-3" type="text" autocomplete="family-name" maxlength="80">
+              </div>
+            </div>
+            <div class="champ">
+              <label for="naissance-3">Date de naissance <span class="facultatif">(facultatif)</span></label>
+              <input id="naissance-3" type="date" autocomplete="bday" min="1900-01-01">
+            </div>
             <fieldset class="depuis">
               <legend>Vegan depuis <span class="facultatif">(facultatif)</span></legend>
               <div class="champs">
@@ -694,7 +708,7 @@ a.bouton{text-decoration:none}
             <p class="aide">Sur la carte et dans la liste des pays, rien n’apparaît avant 5 personnes.</p>
             <label for="raison-3">Pourquoi je suis vegan, en une phrase</label>
             <textarea id="raison-3" maxlength="140" rows="2"></textarea>
-            <label class="accord"><input id="publier-3" type="checkbox"><span>J'accepte que cette phrase soit publiée sur le site avec mon prénom et mon âge, après relecture.</span></label>
+            <label class="accord"><input id="publier-3" type="checkbox"><span>J'accepte que cette phrase soit publiée sur le site, après relecture, avec mon prénom et mon âge si je les ai donnés.</span></label>
             <p class="aide" id="phrase-etat" hidden></p>
             <p class="erreur" id="completer-erreur" role="alert" hidden></p>
             <button class="bouton" id="bouton-completer" type="submit">Enregistrer</button>
@@ -1228,13 +1242,13 @@ a.bouton{text-decoration:none}
         <p>Trente jours vegan, pour voir. Le site compte les jours avec toi et, à la fin, te pose une seule question&nbsp;: alors, tu es vegan&nbsp;?</p>
         <p class="defi__chiffres" id="defi-chiffres" hidden></p>
         <form id="defi-formulaire" novalidate>
-          <label for="defi-prenom">Prénom</label>
-          <input id="defi-prenom" type="text" autocomplete="given-name" maxlength="60" required>
+          <label for="defi-prenom">Prénom <span class="facultatif">(facultatif)</span></label>
+          <input id="defi-prenom" type="text" autocomplete="given-name" maxlength="60">
           <div id="defi-champ-email">
             <label for="defi-email" style="margin-top:.75rem">Adresse e-mail</label>
             <input id="defi-email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="prenom@exemple.fr" required>
           </div>
-          <label class="accord"><input id="defi-accord" type="checkbox" required><span>J'ai au moins 15&nbsp;ans, et j'accepte que mon prénom, mon adresse e-mail et la date de début du défi soient gardés dans une base privée, comme expliqué dans <a href="#fonctionnement">Tes données</a>.</span></label>
+          <label class="accord"><input id="defi-accord" type="checkbox" required><span>J'ai au moins 15&nbsp;ans, et j'accepte que mon adresse e-mail, la date de début du défi et mon prénom si je le donne soient gardés dans une base privée, comme expliqué dans <a href="#fonctionnement">Tes données</a>.</span></label>
           <p class="erreur" id="defi-form-erreur" role="alert" hidden></p>
           <div class="robot" id="robot-defi"></div>
           <button class="bouton" id="bouton-defi" type="submit">Je commence le défi</button>
@@ -1382,17 +1396,17 @@ a.bouton{text-decoration:none}
       <h2>Une adresse, une personne</h2>
       <div class="fonctionnement__grille">
         <ol class="etapes">
-          <li><div><strong>Tu remplis ta fiche.</strong>Prénom, date de naissance et adresse e-mail. Le nom est facultatif.</div></li>
+          <li><div><strong>Tu donnes ton adresse e-mail.</strong>C'est la seule chose obligatoire. Prénom, nom, date de naissance et le reste sont facultatifs.</div></li>
           <li><div><strong>Tu cliques sur le lien reçu.</strong>Il prouve que l'adresse est bien la tienne.</div></li>
           <li><div><strong>Tu es dans le compteur.</strong>Le total monte de un, pour tout le monde.</div></li>
         </ol>
         <div class="donnees">
           <h3>Ce que le site garde sur toi</h3>
-          <p>Ton prénom, ta date de naissance, ton adresse e-mail, la date de ton entrée dans le compteur, et ton nom si tu le donnes. Ces informations vont dans une base privée, visible seulement par le responsable du site. Le compteur n'affiche qu'un total&nbsp;: aucun nom, aucune adresse.</p>
-          <p>Elles servent à compter chaque personne une seule fois et à connaître l'âge des inscrits, publié seulement par tranche et à partir de 5 personnes. Elles ne sont ni publiées, ni partagées, ni revendues, et tu ne reçois aucun autre e-mail que les liens de connexion que tu demandes. Pas de publicité, pas de traceur publicitaire.</p>
-          <p>Si tu les remplis, le site garde aussi le mois et l'année où tu es devenu vegan, ton pays, ton département et ta phrase «&nbsp;Pourquoi je suis vegan&nbsp;». Ils ne servent qu'aux chiffres collectifs de la section «&nbsp;Ensemble&nbsp;»&nbsp;: un département ou un pays n'apparaît qu'à partir de 5 personnes. Ta phrase n'est publiée, avec ton prénom et ton âge, que si tu coches la case, et seulement après relecture.</p>
+          <p>Ton adresse e-mail et la date de ton entrée dans le compteur. Ton prénom, ton nom et ta date de naissance seulement si tu les donnes&nbsp;: ils sont tous facultatifs. Ces informations vont dans une base privée, visible seulement par le responsable du site. Le compteur n'affiche qu'un total&nbsp;: aucun nom, aucune adresse.</p>
+          <p>Elles servent à compter chaque personne une seule fois et, pour celles et ceux qui donnent leur date de naissance, à connaître l'âge des inscrits, publié seulement par tranche et à partir de 5 personnes. Elles ne sont ni publiées, ni partagées, ni revendues, et tu ne reçois aucun autre e-mail que les liens de connexion que tu demandes. Pas de publicité, pas de traceur publicitaire.</p>
+          <p>Si tu les remplis, le site garde aussi le mois et l'année où tu es devenu vegan, ton pays, ton département et ta phrase «&nbsp;Pourquoi je suis vegan&nbsp;». Ils ne servent qu'aux chiffres collectifs de la section «&nbsp;Ensemble&nbsp;»&nbsp;: un département ou un pays n'apparaît qu'à partir de 5 personnes. Ta phrase n'est publiée, avec ton prénom et ton âge si tu les as donnés, que si tu coches la case, et seulement après relecture.</p>
           <p>Le site retient enfin ton lien personnel, et le lien personnel par lequel tu es arrivé s'il y en a un, pour dire à cette personne combien de gens elle a fait entrer. Elle voit un nombre, jamais ton nom. Ton prénom n'apparaît dans le classement des parrains que si tu coches la case dans ton bulletin, et tu peux la décocher quand tu veux.</p>
-          <p>Pour le défi 30&nbsp;jours, le site garde ton prénom, ton adresse e-mail et la date de début du défi. Ils servent à te montrer où tu en es et à compter les personnes qui font le défi. Si tu entres ensuite dans le compteur, le site retient seulement que tu es venu par le défi.</p>
+          <p>Pour le défi 30&nbsp;jours, le site garde ton adresse e-mail, la date de début du défi et ton prénom si tu le donnes. Ils servent à te montrer où tu en es et à compter les personnes qui font le défi. Si tu entres ensuite dans le compteur, le site retient seulement que tu es venu par le défi.</p>
           <p>Trois personnes au plus sont comptées par connexion internet. Pour le vérifier, le site garde une empreinte brouillée de ton adresse IP, jamais l'adresse elle-même. L'inscription est ouverte à partir de 15&nbsp;ans.</p>
           <p>Quand tu commences à remplir le bulletin, la page charge Turnstile, un service de Cloudflare qui vérifie que la demande de lien ne vient pas d'un robot. Cloudflare reçoit pour cela ton adresse IP et des informations techniques sur ton navigateur.</p>
           <p>Tu peux te retirer du compteur ou supprimer ton compte quand tu veux, depuis le bulletin en haut de cette page. La suppression efface toutes ces informations.</p>
@@ -1916,9 +1930,9 @@ a.bouton{text-decoration:none}
       var liste = $("classement"), lignes = Array.isArray(r.data) ? r.data : [];
       liste.textContent = "";
       lignes.forEach(function (l) {
-        if (!l || typeof l.prenom !== "string" || typeof l.filleuls !== "number") return;
+        if (!l || typeof l.filleuls !== "number") return;
         var li = document.createElement("li"), nom = document.createElement("span"), n = document.createElement("strong");
-        nom.textContent = l.prenom;
+        nom.textContent = typeof l.prenom === "string" && l.prenom ? l.prenom : "Anonyme";
         n.textContent = chiffres(l.filleuls) + (l.filleuls === 1 ? " personne" : " personnes");
         li.appendChild(nom); li.appendChild(n); liste.appendChild(li);
       });
@@ -1936,7 +1950,7 @@ a.bouton{text-decoration:none}
         if (!l || typeof l.phrase !== "string") return;
         var li = document.createElement("li"), q = document.createElement("blockquote"), p = document.createElement("p");
         q.textContent = "«" + INSECABLE + l.phrase + INSECABLE + "»";
-        p.textContent = (l.prenom || "") + (typeof l.age === "number" ? ", " + l.age + " ans" : "");
+        p.textContent = [l.prenom || "", typeof l.age === "number" ? l.age + " ans" : ""].filter(Boolean).join(", ") || "Anonyme";
         li.appendChild(q); li.appendChild(p); liste.appendChild(li);
       });
       liste.hidden = liste.children.length === 0;
@@ -1967,7 +1981,8 @@ a.bouton{text-decoration:none}
     }, function () { defi = null; return null; });
   }
   function defiDemande() {
-    try { var p = localStorage.getItem(CLE_DEFI); return p && p.trim() ? p.trim().slice(0, 60) : null; } catch (e) { return null; }
+    // null : pas de défi demandé ; sinon { prenom } (prénom éventuellement vide)
+    try { var p = localStorage.getItem(CLE_DEFI); return p === null ? null : { prenom: p.trim().slice(0, 60) }; } catch (e) { return null; }
   }
   function oublierDefiDemande() {
     try { localStorage.removeItem(CLE_DEFI); } catch (e) {}
@@ -2001,10 +2016,12 @@ a.bouton{text-decoration:none}
   // Lit et contrôle une fiche ; le suffixe distingue les deux formulaires.
   function lireFiche(suffixe) {
     var fiche = { prenom: $("prenom" + suffixe).value.trim(), nom: $("nom" + suffixe).value.trim(), naissance: $("naissance" + suffixe).value };
-    if (!fiche.prenom || !DATE_ISO.test(fiche.naissance)) return { erreur: "Écris ton prénom et ta date de naissance." };
-    var age = ageLe(fiche.naissance);
-    if (isNaN(age) || age < 0 || age > 120) return { erreur: "Vérifie ta date de naissance." };
-    if (age < AGE_MINIMUM) return { erreur: "L'inscription est ouverte à partir de " + AGE_MINIMUM + " ans." };
+    if (fiche.naissance) {
+      if (!DATE_ISO.test(fiche.naissance)) return { erreur: "Vérifie ta date de naissance, ou laisse-la vide." };
+      var age = ageLe(fiche.naissance);
+      if (isNaN(age) || age < 0 || age > 120) return { erreur: "Vérifie ta date de naissance, ou laisse-la vide." };
+      if (age < AGE_MINIMUM) return { erreur: "L'inscription est ouverte à partir de " + AGE_MINIMUM + " ans." };
+    }
     var plus = lirePlus(suffixe, fiche.naissance);
     if (plus.erreur) return plus;
     Object.keys(plus.valeurs).forEach(function (k) { fiche[k] = plus.valeurs[k]; });
@@ -2042,11 +2059,12 @@ a.bouton{text-decoration:none}
   }
   // La fiche remplie à l'inscription voyage avec le compte : on la retrouve après le clic sur le lien.
   function ficheDepuis(meta) {
-    if (!meta || typeof meta.prenom !== "string" || typeof meta.date_naissance !== "string") return null;
-    if (!meta.prenom.trim() || !DATE_ISO.test(meta.date_naissance)) return null;
+    // Une fiche remplie à l'inscription porte toujours la date de l'accord ; un défi n'est pas une fiche.
+    if (!meta || typeof meta.accord_le !== "string" || meta.defi === true) return null;
     var depuis = +meta.vegan_depuis;
     return {
-      prenom: meta.prenom, nom: typeof meta.nom === "string" ? meta.nom : "", naissance: meta.date_naissance,
+      prenom: typeof meta.prenom === "string" ? meta.prenom.trim().slice(0, 60) : "", nom: typeof meta.nom === "string" ? meta.nom : "",
+      naissance: typeof meta.date_naissance === "string" && DATE_ISO.test(meta.date_naissance) ? meta.date_naissance : "",
       vegan_depuis: depuis >= 1940 && depuis <= new Date().getFullYear() ? depuis : null,
       vegan_depuis_mois: depuis >= 1940 && +meta.vegan_depuis_mois >= 1 && +meta.vegan_depuis_mois <= 12 ? +meta.vegan_depuis_mois : null,
       departement: typeof meta.departement === "string" && NOM_DEP[meta.departement] ? meta.departement : null,
@@ -2069,7 +2087,7 @@ a.bouton{text-decoration:none}
     if (texte.indexOf("connexion_deja_comptee") >= 0) return "Trois personnes sont déjà comptées depuis cette connexion internet, c'est le maximum. Pour te compter aussi, passe par une autre connexion, par exemple la 4G de ton téléphone.";
     if (texte.indexOf("age_minimum") >= 0) return "L'inscription est ouverte à partir de " + AGE_MINIMUM + " ans.";
     if (texte.indexOf("deja_compte") >= 0) return "Tu es déjà dans le compteur" + INSECABLE + ": le défi est pour les personnes qui ne sont pas encore vegans.";
-    if (texte.indexOf("donnees_invalides") >= 0) return "Vérifie ton prénom, ta date de naissance et, si tu l'as remplie, l'année où tu es devenu vegan.";
+    if (texte.indexOf("donnees_invalides") >= 0) return "Vérifie ce que tu as rempli" + INSECABLE + ": prénom, date de naissance, depuis quand tu es vegan.";
     return "Ça n'a pas marché. Réessaie dans un instant.";
   }
 
@@ -2092,9 +2110,9 @@ a.bouton{text-decoration:none}
       return;
     }
     emailEnAttente = null;
-    if (engagement && engagement.prenom) {
+    if (engagement) {
       $("compte-date").textContent = new Date(engagement.created_at).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
-      $("compte-prenom").textContent = ", " + engagement.prenom;
+      $("compte-prenom").textContent = engagement.prenom ? ", " + engagement.prenom : "";
       $("confirmation").hidden = true; $("compte-actions").hidden = false;
       sceau("+1", "c'est toi", !!celebrer);
       ecrireImpact();
@@ -2102,7 +2120,10 @@ a.bouton{text-decoration:none}
       if ($("carte-vegan").open) preparerCarte();
       if ($("carte-membre").open) dessinerMembre();
       if (engagement.departement && !$("agir-dep").value) { $("agir-dep").value = engagement.departement; ecrireAgir(); }
-      if (!$("completer").contains(document.activeElement)) remplirPlus("-3", engagement);
+      if (!$("completer").contains(document.activeElement)) {
+        remplirPlus("-3", engagement);
+        $("prenom-3").value = engagement.prenom || ""; $("nom-3").value = engagement.nom || ""; $("naissance-3").value = engagement.date_naissance || "";
+      }
       etatPhrase();
       montrer("etat-compte");
     } else if (defi && !versFiche) {
@@ -2290,7 +2311,7 @@ a.bouton{text-decoration:none}
     police(54, 800, true); c.fillStyle = aubergine;
     c.fillText("Compteur vegan", marge, 140);
 
-    var prenom = (engagement && engagement.prenom ? engagement.prenom : "").split(" ")[0];
+    var prenom = (engagement && engagement.prenom ? engagement.prenom : "Vegan").split(" ")[0];
     var taille = ajuster(prenom, 260, L - 2 * marge - 40, 800, true);
     var base = 230 + Math.round(taille * 0.78);
     c.fillStyle = betterave; c.fillText(prenom, marge + taille * 0.045, base + taille * 0.04);
@@ -2440,10 +2461,11 @@ a.bouton{text-decoration:none}
     for (var i = 0; i < n; i++) for (var j = 0; j < n; j++) if (QR_SITE[i].charAt(j) === "1") c.fillRect(qx + 15 + j * m, qy + 15 + i * m, m, m);
     toileMembre.setAttribute("aria-label", "Ta carte de membre" + INSECABLE + ": " + [prenom, nom].join(" ").trim() + ", " + (an ? "vegan depuis " + depuisEnMots(an, engagement.vegan_depuis_mois) : "vegan") + ", membre depuis le " + membre + ".");
     var manque = [];
+    if (!prenom) manque.push("ton prénom");
     if (!nom) manque.push("ton nom");
     if (!an) manque.push("depuis quand tu es vegan");
     $("membre-manque").hidden = !manque.length;
-    $("membre-manque").textContent = manque.length ? "Pour ajouter " + manque.join(" et ") + " sur ta carte, remplis «" + INSECABLE + "Compléter ma fiche" + INSECABLE + "»." : "";
+    $("membre-manque").textContent = manque.length ? "Pour ajouter " + manque.join(", ").replace(/, ([^,]*)$/, " et $1") + " sur ta carte, remplis «" + INSECABLE + "Compléter ma fiche" + INSECABLE + "»." : "";
   }
   function preparerMembre() {
     var polices = document.fonts && document.fonts.load
@@ -2541,9 +2563,10 @@ a.bouton{text-decoration:none}
 
   function seCompter(fiche) {
     return sb.rpc("se_compter", {
-      p_prenom: fiche.prenom, p_nom: fiche.nom, p_date_naissance: fiche.naissance,
+      p_prenom: fiche.prenom || null, p_nom: fiche.nom || null, p_date_naissance: fiche.naissance || null,
       p_parrain: parrainGarde(), p_vegan_depuis: fiche.vegan_depuis || null, p_vegan_depuis_mois: fiche.vegan_depuis_mois || null, p_departement: fiche.departement || null,
-      p_phrase: fiche.phrase || null, p_phrase_publique: !!fiche.phrase_publique, p_pays: fiche.pays || null
+      p_phrase: fiche.phrase || null, p_phrase_publique: !!fiche.phrase_publique, p_pays: fiche.pays || null,
+      p_plus_de_15_ans: true
     }).then(function (r) {
       if (r.error) throw r.error;
       var venaitDuDefi = !!defi;
@@ -2567,12 +2590,12 @@ a.bouton{text-decoration:none}
       var fiche = !engagement && typeLien === "signup" && !autoTente ? ficheDepuis(session.user.user_metadata) : null;
       // Le défi 30 jours : demandé sur cet appareil, ou dans le lien d'inscription
       var meta = session.user.user_metadata || {};
-      var prenomDefi = !engagement && !defi && !fiche && !autoTente
-        ? (defiDemande() || (typeLien === "signup" && meta.defi === true && typeof meta.prenom === "string" ? meta.prenom.trim().slice(0, 60) : null))
+      var demandeDefi = !engagement && !defi && !fiche && !autoTente
+        ? (defiDemande() || (typeLien === "signup" && meta.defi === true ? { prenom: typeof meta.prenom === "string" ? meta.prenom.trim().slice(0, 60) : "" } : null))
         : null;
-      if (prenomDefi) {
+      if (demandeDefi) {
         autoTente = true;
-        return sb.rpc("commencer_defi", { p_prenom: prenomDefi }).then(function (r) {
+        return sb.rpc("commencer_defi", { p_prenom: demandeDefi.prenom || null }).then(function (r) {
           if (r.error) throw r.error;
           oublierDefiDemande();
           return lireDefi();
@@ -2784,15 +2807,21 @@ a.bouton{text-decoration:none}
   $("completer").addEventListener("input", function () { erreur("completer-erreur", ""); $("completer-statut").textContent = ""; });
   $("completer").addEventListener("submit", function (ev) {
     ev.preventDefault();
-    if (!engagement || !engagement.prenom || !engagement.date_naissance) return;
-    var bouton = $("bouton-completer"), lu = lirePlus("-3", engagement.date_naissance);
+    if (!engagement) return;
+    var bouton = $("bouton-completer"), naiss = $("naissance-3").value;
     erreur("completer-erreur", "");
+    if (naiss) {
+      var ageF = DATE_ISO.test(naiss) ? ageLe(naiss) : NaN;
+      if (isNaN(ageF) || ageF < 0 || ageF > 120) { erreur("completer-erreur", "Vérifie ta date de naissance, ou laisse-la vide."); return; }
+      if (ageF < AGE_MINIMUM) { erreur("completer-erreur", "L'inscription est ouverte à partir de " + AGE_MINIMUM + " ans."); return; }
+    }
+    var lu = lirePlus("-3", naiss);
     if (lu.erreur) { erreur("completer-erreur", lu.erreur); return; }
-    var fiche = { prenom: engagement.prenom, nom: engagement.nom || "", naissance: engagement.date_naissance };
+    var fiche = { prenom: $("prenom-3").value.trim(), nom: $("nom-3").value.trim(), naissance: naiss };
     Object.keys(lu.valeurs).forEach(function (k) { fiche[k] = lu.valeurs[k]; });
     occupe(bouton, true, "Un instant…");
     sb.rpc("se_compter", {
-      p_prenom: fiche.prenom, p_nom: fiche.nom, p_date_naissance: fiche.naissance,
+      p_prenom: fiche.prenom || null, p_nom: fiche.nom || null, p_date_naissance: fiche.naissance || null,
       p_vegan_depuis: fiche.vegan_depuis, p_vegan_depuis_mois: fiche.vegan_depuis_mois, p_departement: fiche.departement,
       p_phrase: fiche.phrase, p_phrase_publique: fiche.phrase_publique, p_pays: fiche.pays
     }).then(function (r) {
@@ -3033,12 +3062,11 @@ a.bouton{text-decoration:none}
     var champ = $("defi-email"), adresse = champ.value.trim(), bouton = $("bouton-defi");
     var libre = !!session && !engagement && !defi;
     erreur("defi-form-erreur", "");
-    if (!prenom) { erreur("defi-form-erreur", "Écris ton prénom."); $("defi-prenom").focus(); return; }
     if (!libre && (!adresse || !champ.checkValidity())) { erreur("defi-form-erreur", "Écris une adresse e-mail complète, par exemple prenom@exemple.fr."); champ.focus(); return; }
     if (!$("defi-accord").checked) { erreur("defi-form-erreur", "Coche la case pour commencer le défi."); return; }
     if (libre) {
       occupe(bouton, true, "Un instant…");
-      sb.rpc("commencer_defi", { p_prenom: prenom }).then(function (r) {
+      sb.rpc("commencer_defi", { p_prenom: prenom || null }).then(function (r) {
         if (r.error) throw r.error;
         return lireDefi();
       }).then(function () {
@@ -3053,7 +3081,7 @@ a.bouton{text-decoration:none}
     if (robot.boites["robot-defi"] && !robot.boites["robot-defi"].jeton) { erreur("defi-form-erreur", "Attends que la vérification anti-robot soit passée, juste au-dessus du bouton."); return; }
     occupe(bouton, true, "Envoi du lien…");
     try { localStorage.setItem(CLE_DEFI, prenom); } catch (e) {}
-    envoyerLien(adresse, { defi: true, prenom: prenom, accord_le: new Date().toISOString() }, "robot-defi").then(function () {
+    envoyerLien(adresse, { defi: true, prenom: prenom || null, accord_le: new Date().toISOString() }, "robot-defi").then(function () {
       $("defi-envoye-email").textContent = adresse;
       $("defi-formulaire").hidden = true;
       $("defi-envoye").hidden = false;
