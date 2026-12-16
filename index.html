@@ -113,6 +113,13 @@ a:hover{text-decoration-thickness:3px}
 .palier__plein{display:block;height:100%;width:0;background:var(--aubergine);transition:width .7s cubic-bezier(.2,.8,.2,1)}
 .palier__texte{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem .625rem;margin:.625rem 0 0;font-weight:650;line-height:1.4}
 .palier__semaine{padding:0 .5rem;background:var(--curcuma);font-weight:750;white-space:nowrap}
+.temoin{margin:clamp(2rem,4.5vw,3rem) 0 0;max-width:31rem}
+.temoin__titre{margin:0 0 .75rem;font-weight:750}
+.temoin__carte{background:var(--papier);color:var(--aubergine);border:2px solid var(--aubergine);box-shadow:.375rem .375rem 0 var(--betterave);padding:1.125rem 1.25rem 1rem;min-height:9.5rem;display:flex;flex-direction:column;justify-content:space-between;transition:opacity .35s ease}
+.temoin__carte.cache{opacity:0}
+.temoin__phrase{margin:0;font-family:var(--titre);font-weight:800;font-stretch:75%;font-size:clamp(1.5rem,1.1rem + 1.4vw,2rem);line-height:1.06;text-wrap:balance}
+.temoin__auteur{margin-top:.75rem;font-weight:650}
+.temoin__pied{display:flex;flex-wrap:wrap;gap:.25rem 1rem;align-items:baseline;margin:.875rem 0 0;font-weight:600;font-size:.9375rem}
 
 /* ---------- Bulletin (formulaire) ---------- */
 .bulletin{
@@ -281,6 +288,7 @@ a.bouton{text-decoration:none}
   html{scroll-behavior:auto}
   .compte__nombre.saute,.sceau.tamponne{animation:none}
   .palier__plein{transition:none}
+  .temoin__carte{transition:none}
 }
 .plus{margin:.875rem 0 0;border-top:2px solid var(--aubergine);padding-top:.75rem}
 .plus summary{cursor:pointer;font-weight:700;padding-block:.25rem}
@@ -487,6 +495,14 @@ a.bouton{text-decoration:none}
           <div class="palier__barre" aria-hidden="true"><span class="palier__plein" id="palier-plein"></span></div>
           <p class="palier__texte"><span id="palier-texte"></span><span class="palier__semaine" id="palier-semaine" hidden></span></p>
         </div>
+        <figure class="temoin" id="temoin" hidden>
+          <p class="temoin__titre">Pourquoi ils et elles sont vegans</p>
+          <div class="temoin__carte" id="temoin-carte">
+            <blockquote class="temoin__phrase" id="temoin-phrase"></blockquote>
+            <figcaption class="temoin__auteur" id="temoin-auteur"></figcaption>
+          </div>
+          <p class="temoin__pied"><span id="temoin-rang"></span><button class="lien" id="temoin-pause" type="button" hidden>Mettre en pause</button></p>
+        </figure>
       </div>
 
       <section class="bulletin" id="bulletin" aria-label="Te compter">
@@ -540,7 +556,7 @@ a.bouton{text-decoration:none}
             <p class="aide">Sur la carte et dans la liste des pays, rien n’apparaît avant 5 personnes.</p>
             <label for="raison">Pourquoi je suis vegan, en une phrase</label>
             <textarea id="raison" maxlength="140" rows="2"></textarea>
-            <label class="accord"><input id="publier" type="checkbox"><span>J'accepte que cette phrase soit publiée sur le site, après relecture, avec mon prénom et mon âge si je les ai donnés.</span></label>
+            <label class="accord"><input id="publier" type="checkbox"><span>J'accepte que cette phrase soit publiée sur le site, après relecture, avec mon prénom, l'initiale de mon nom et mon âge si je les ai donnés.</span></label>
           </details>
           </div>
           <label for="email">Adresse e-mail</label>
@@ -605,7 +621,7 @@ a.bouton{text-decoration:none}
             <p class="aide">Sur la carte et dans la liste des pays, rien n’apparaît avant 5 personnes.</p>
             <label for="raison-2">Pourquoi je suis vegan, en une phrase</label>
             <textarea id="raison-2" maxlength="140" rows="2"></textarea>
-            <label class="accord"><input id="publier-2" type="checkbox"><span>J'accepte que cette phrase soit publiée sur le site, après relecture, avec mon prénom et mon âge si je les ai donnés.</span></label>
+            <label class="accord"><input id="publier-2" type="checkbox"><span>J'accepte que cette phrase soit publiée sur le site, après relecture, avec mon prénom, l'initiale de mon nom et mon âge si je les ai donnés.</span></label>
           </details>
           <label class="accord"><input id="accord-2" type="checkbox" required><span>J'ai au moins 15&nbsp;ans, et j'accepte que mon adresse e-mail, et les informations facultatives si je les remplis, soient gardées dans une base privée, comme expliqué dans <a href="#fonctionnement">Tes données</a>.</span></label>
           <p class="erreur" id="verifie-erreur" role="alert" hidden></p>
@@ -710,7 +726,7 @@ a.bouton{text-decoration:none}
             <p class="aide">Sur la carte et dans la liste des pays, rien n’apparaît avant 5 personnes.</p>
             <label for="raison-3">Pourquoi je suis vegan, en une phrase</label>
             <textarea id="raison-3" maxlength="140" rows="2"></textarea>
-            <label class="accord"><input id="publier-3" type="checkbox"><span>J'accepte que cette phrase soit publiée sur le site, après relecture, avec mon prénom et mon âge si je les ai donnés.</span></label>
+            <label class="accord"><input id="publier-3" type="checkbox"><span>J'accepte que cette phrase soit publiée sur le site, après relecture, avec mon prénom, l'initiale de mon nom et mon âge si je les ai donnés.</span></label>
             <p class="aide" id="phrase-etat" hidden></p>
             <p class="erreur" id="completer-erreur" role="alert" hidden></p>
             <button class="bouton" id="bouton-completer" type="submit">Enregistrer</button>
@@ -1429,7 +1445,7 @@ a.bouton{text-decoration:none}
           <h3>Ce que le site garde sur toi</h3>
           <p>Ton adresse e-mail et la date de ton entrée dans le compteur. Ton prénom, ton nom et ta date de naissance seulement si tu les donnes&nbsp;: ils sont tous facultatifs. Ces informations vont dans une base privée, visible seulement par le responsable du site. Le compteur n'affiche qu'un total&nbsp;: aucun nom, aucune adresse.</p>
           <p>Elles servent à compter chaque personne une seule fois et, pour celles et ceux qui donnent leur date de naissance, à connaître l'âge des inscrits, publié seulement par tranche et à partir de 5 personnes. Elles ne sont ni publiées, ni partagées, ni revendues, et tu ne reçois aucun autre e-mail que les liens de connexion que tu demandes. Pas de publicité, pas de traceur publicitaire.</p>
-          <p>Si tu les remplis, le site garde aussi le mois et l'année où tu es devenu vegan, ton pays, ton département et ta phrase «&nbsp;Pourquoi je suis vegan&nbsp;». Ils ne servent qu'aux chiffres collectifs de la section «&nbsp;Ensemble&nbsp;»&nbsp;: un département ou un pays n'apparaît qu'à partir de 5 personnes. Ta phrase n'est publiée, avec ton prénom et ton âge si tu les as donnés, que si tu coches la case, et seulement après relecture.</p>
+          <p>Si tu les remplis, le site garde aussi le mois et l'année où tu es devenu vegan, ton pays, ton département et ta phrase «&nbsp;Pourquoi je suis vegan&nbsp;». Ils ne servent qu'aux chiffres collectifs de la section «&nbsp;Ensemble&nbsp;»&nbsp;: un département ou un pays n'apparaît qu'à partir de 5 personnes. Ta phrase n'est publiée, avec ton prénom, l'initiale de ton nom et ton âge si tu les as donnés, que si tu coches la case, et seulement après relecture.</p>
           <p>Le site retient enfin ton lien personnel, et le lien personnel par lequel tu es arrivé s'il y en a un, pour dire à cette personne combien de gens elle a fait entrer. Elle voit un nombre, jamais ton nom. Ton prénom n'apparaît dans le classement des parrains que si tu coches la case dans ton bulletin, et tu peux la décocher quand tu veux.</p>
           <p>Pour le défi 30&nbsp;jours, le site garde ton adresse e-mail, la date de début du défi et ton prénom si tu le donnes. Ils servent à te montrer où tu en es et à compter les personnes qui font le défi. Si tu entres ensuite dans le compteur, le site retient seulement que tu es venu par le défi.</p>
           <p>Trois personnes au plus sont comptées par connexion internet. Pour le vérifier, le site garde une empreinte brouillée de ton adresse IP, jamais l'adresse elle-même. L'inscription est ouverte à partir de 15&nbsp;ans.</p>
@@ -1975,12 +1991,48 @@ a.bouton{text-decoration:none}
         if (!l || typeof l.phrase !== "string") return;
         var li = document.createElement("li"), q = document.createElement("blockquote"), p = document.createElement("p");
         q.textContent = "«" + INSECABLE + l.phrase + INSECABLE + "»";
-        p.textContent = [l.prenom || "", typeof l.age === "number" ? l.age + " ans" : ""].filter(Boolean).join(", ") || "Anonyme";
+        p.textContent = signature(l);
         li.appendChild(q); li.appendChild(p); liste.appendChild(li);
       });
       liste.hidden = liste.children.length === 0;
+      temoins(lignes.filter(function (l) { return l && typeof l.phrase === "string"; }));
     }, function () {});
   }
+  function signature(l) {
+    var nom = [l.prenom || "", typeof l.initiale === "string" ? l.initiale : ""].filter(Boolean).join(" ");
+    return [nom, typeof l.age === "number" ? l.age + " ans" : ""].filter(Boolean).join(", ") || "Anonyme";
+  }
+  // Les phrases, une par une, à gauche du bulletin
+  var temoinListe = [], temoinRang = 0, temoinMinuteur = null, temoinPause = false, temoinSurvol = false;
+  function temoinAfficher(i) {
+    var l = temoinListe[i];
+    $("temoin-phrase").textContent = "«" + INSECABLE + l.phrase + INSECABLE + "»";
+    $("temoin-auteur").textContent = signature(l);
+    $("temoin-rang").textContent = temoinListe.length > 1 ? (i + 1) + " sur " + temoinListe.length : "";
+  }
+  function temoinSuivant() {
+    if (temoinPause || temoinSurvol || document.hidden) return;
+    temoinRang = (temoinRang + 1) % temoinListe.length;
+    if (mouvementReduit) { temoinAfficher(temoinRang); return; }
+    var carte = $("temoin-carte");
+    carte.classList.add("cache");
+    setTimeout(function () { temoinAfficher(temoinRang); carte.classList.remove("cache"); }, 350);
+  }
+  function temoins(lignes) {
+    temoinListe = lignes;
+    clearInterval(temoinMinuteur);
+    $("temoin").hidden = lignes.length === 0;
+    if (!lignes.length) return;
+    temoinRang = 0; temoinAfficher(0);
+    $("temoin-pause").hidden = lignes.length < 2;
+    if (lignes.length > 1) temoinMinuteur = setInterval(temoinSuivant, 6000);
+  }
+  $("temoin-pause").addEventListener("click", function () {
+    temoinPause = !temoinPause;
+    this.textContent = temoinPause ? "Reprendre" : "Mettre en pause";
+  });
+  $("temoin").addEventListener("mouseenter", function () { temoinSurvol = true; });
+  $("temoin").addEventListener("mouseleave", function () { temoinSurvol = false; });
   if ("IntersectionObserver" in window) {
     var guetteur = new IntersectionObserver(function (vus) {
       if (vus.some(function (v) { return v.isIntersecting; })) { guetteur.disconnect(); chargerCarte(); }
