@@ -254,6 +254,7 @@ a.bouton{text-decoration:none}
 .depliant a.bouton{max-width:24rem;margin-top:2.25rem;text-decoration:none}
 .depliant .actions{font-size:1rem}
 .depliant .aide{max-width:38rem}
+.depliant .aide + .piece__titre{margin-top:4.5rem}
 
 @media (min-width:40rem){
   .sceau{width:7.5rem;height:7.5rem;top:-3.4rem;right:-1.75rem}
@@ -775,7 +776,7 @@ a.bouton{text-decoration:none}
         <li><a href="#voir"><span class="sommaire__titre">Voir la réalité</span><span class="sommaire__texte">Ce que l'emballage ne montre pas</span></a></li>
         <li><a href="#commencer"><span class="sommaire__titre">Commencer</span><span class="sommaire__texte">Le défi 30 jours, des recettes, des conseils</span></a></li>
         <li><a href="#agir"><span class="sommaire__titre">Agir près de chez toi</span><span class="sommaire__texte">L214, Anonymous for the Voiceless, les groupes locaux</span></a></li>
-        <li><a href="#depliant"><span class="sommaire__titre">À imprimer</span><span class="sommaire__texte">Le dépliant, le flowchart, l'étiquette</span></a></li>
+        <li><a href="#depliant"><span class="sommaire__titre">À imprimer</span><span class="sommaire__texte">Les dépliants, le flowchart, l'étiquette</span></a></li>
         <li><a href="#partager"><span class="sommaire__titre">Partager</span><span class="sommaire__texte">Le code QR, Instagram, le lien du site</span></a></li>
         <li><a href="#fonctionnement"><span class="sommaire__titre">Tes données</span><span class="sommaire__texte">Une adresse, une personne&nbsp;: ce qu'on garde</span></a></li>
         <li><a href="#mentions"><span class="sommaire__titre">Mentions légales</span><span class="sommaire__texte">Qui tient ce site</span></a></li>
@@ -1303,9 +1304,32 @@ a.bouton{text-decoration:none}
   <section class="bloc bloc--filet depliant" id="depliant">
     <div class="cadre">
       <h2>À imprimer et à faire passer</h2>
-      <p class="chapo">Un dépliant, une affiche et une étiquette. Lis-les ici, télécharge-les, fais-les passer.</p>
-      <p class="alerte">L'intérieur du dépliant et son PDF montrent des photos d'abattoir et d'élevage prises par L214.</p>
-      <h3 class="piece__titre">Le dépliant 3&nbsp;volets</h3>
+      <p class="chapo">Deux dépliants, une affiche et une étiquette. Lis-les ici, télécharge-les, fais-les passer.</p>
+      <p class="alerte">Le verso du dépliant du compteur, l'intérieur du dépliant «&nbsp;Vérité&nbsp;» et leurs PDF montrent des photos d'abattoir et d'élevage prises par L214.</p>
+      <h3 class="piece__titre">Le dépliant du compteur</h3>
+      <div class="faces">
+        <figure class="face">
+          <figcaption>Recto</figcaption>
+          <a class="face__feuille" href="depliant-compteur-recto.jpg" target="_blank" rel="noopener"><img src="depliant-compteur-recto.jpg" width="1685" height="1191" loading="lazy" decoding="async" alt="Recto du dépliant du compteur&nbsp;: 35 animaux terrestres abattus chaque seconde en France, «&nbsp;Et toi&nbsp;? Tu es vegan&nbsp;? Compte-toi&nbsp;» avec le code QR du site, et la couverture «&nbsp;+1, Vegans, on se compte&nbsp;»."><span class="sr"> (agrandir, nouvel onglet)</span></a>
+        </figure>
+        <figure class="face">
+          <figcaption>Verso</figcaption>
+          <div class="face__feuille">
+            <div class="face__voile" id="compteur-voile">
+              <p>Une photo d'abattoir.</p>
+              <button class="bouton" id="bouton-compteur" type="button">Afficher le verso</button>
+            </div>
+            <a id="compteur-lien" href="depliant-compteur-verso.jpg" target="_blank" rel="noopener" hidden><img id="compteur-image" width="1685" height="1191" decoding="async" alt="Verso du dépliant du compteur&nbsp;: «&nbsp;Pourquoi vegan&nbsp;?&nbsp;» avec une photo d'abattoir de L214, six chiffres sourcés, «&nbsp;Pas encore vegan&nbsp;?&nbsp;», le défi 30 jours avec son code QR, et «&nbsp;Agir près de chez toi&nbsp;»."><span class="sr"> (agrandir, nouvel onglet)</span></a>
+          </div>
+        </figure>
+      </div>
+      <p class="aide">Appuie sur une face pour l'agrandir.</p>
+      <a class="bouton" href="depliant-compteur-vegan.pdf" download>Télécharger le PDF (1,6&nbsp;Mo)</a>
+      <ul class="actions">
+        <li><a class="lien" href="depliant-compteur-vegan.pdf" target="_blank" rel="noopener">Ouvrir le PDF dans un nouvel onglet</a></li>
+      </ul>
+      <p class="aide">Pour l'imprimer&nbsp;: A4 paysage, recto verso en retournant sur les bords courts, puis pli en trois. Les codes QR mènent au site et au défi 30 jours. Photo&nbsp;: L214 – Éthique &amp; animaux.</p>
+      <h3 class="piece__titre">Le dépliant «&nbsp;Vérité&nbsp;»</h3>
       <div class="faces">
         <figure class="face">
           <figcaption>Extérieur</figcaption>
@@ -3147,6 +3171,7 @@ a.bouton{text-decoration:none}
       $(lien).focus();
     });
   }
+  devoiler("bouton-compteur", "compteur-voile", "compteur-lien", "compteur-image");
   devoiler("bouton-interieur", "interieur-voile", "interieur-lien", "interieur-image");
 
   /* ---------- Lien vers le code source ---------- */
