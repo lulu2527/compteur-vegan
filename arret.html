@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src https://cdn.jsdelivr.net; connect-src https://goxyeryjbldmmmtxczqd.supabase.co; base-uri 'none'; form-action 'none'">
+<title>Arrêter les e-mails d'anniversaire – Compteur vegan</title>
+<style>
+@font-face{font-family:"Bricolage";font-weight:200 800;font-stretch:75% 100%;font-display:swap;src:url("https://cdn.jsdelivr.net/npm/@fontsource-variable/bricolage-grotesque@5.3.2/files/bricolage-grotesque-latin-standard-normal.woff2") format("woff2")}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#1DBF6B;color:#2A1338;font-family:"Bricolage",system-ui,sans-serif;font-size:1.0625rem;line-height:1.5;display:grid;place-items:center;padding:1.5rem}
+main{max-width:32rem;background:#EEF3E2;border:2px solid #2A1338;box-shadow:.5rem .5rem 0 #D21F62;padding:1.5rem 1.5rem 1.25rem}
+h1{font-weight:800;font-stretch:75%;font-size:2.25rem;line-height:1;margin:0 0 .875rem}
+p{margin:0 0 1rem}
+a{color:#2A1338;font-weight:700}
+</style>
+</head>
+<body>
+<main>
+  <h1 id="titre">Un instant…</h1>
+  <p id="texte">On arrête les e-mails d'anniversaire.</p>
+  <p><a href="./">Revenir au compteur vegan</a></p>
+</main>
+<script>
+(function () {
+  var t = new URLSearchParams(location.search).get("t") || "";
+  function dire(titre, texte) { document.getElementById("titre").textContent = titre; document.getElementById("texte").textContent = texte; }
+  if (!/^[0-9a-f-]{36}$/i.test(t)) { dire("Lien incomplet", "Ce lien n'est pas complet. Copie-le en entier depuis l'e-mail, ou écris à vegancompteur@gmail.com."); return; }
+  fetch("https://goxyeryjbldmmmtxczqd.supabase.co/functions/v1/fetes", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ stop: t }) })
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      if (d.resultat === "ok") dire("C'est noté", "Tu ne recevras plus d'e-mail pour ton anniversaire ni pour celui de ton véganisme. Tu restes dans le compteur. Tu peux les réactiver depuis ton espace sur le site.");
+      else dire("Lien inconnu", "Ce lien ne correspond à aucune inscription. Le compte a peut-être été supprimé.");
+    })
+    .catch(function () { dire("Ça n'a pas marché", "Réessaie dans un instant, ou écris à vegancompteur@gmail.com."); });
+})();
+</script>
+</body>
+</html>

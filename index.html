@@ -117,6 +117,8 @@ a:hover{text-decoration-thickness:3px}
 .fete__titre{margin:0;font-family:var(--titre);font-weight:800;font-stretch:75%;font-size:clamp(2rem,1.4rem + 2.4vw,3rem);line-height:1}
 .fete__texte{margin:.5rem 0 .625rem;font-weight:600;line-height:1.4}
 .fete__lien{font-weight:700}
+.fetes-mails{margin:1rem 0 0}
+.fetes-mails .aide{margin:.25rem 0 0}
 .mon-cap{background:var(--curcuma);border:2px solid var(--aubergine);padding:.625rem .875rem;font-weight:750}
 .confettis{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
 .temoin{margin:clamp(2rem,4.5vw,3rem) 0 0;max-width:31rem}
@@ -701,6 +703,11 @@ a.bouton{text-decoration:none}
             <p class="parrain__badge" id="parrain-badge" hidden></p>
             <label class="accord"><input id="classement-oui" type="checkbox"><span>Afficher mon prénom dans le classement des parrains, avec le nombre de personnes venues par mon lien.</span></label>
             <p class="partage__statut" id="classement-statut" role="status"></p>
+          </div>
+          <div class="fetes-mails" id="fetes-mails">
+            <label class="accord"><input id="fetes-oui" type="checkbox"><span>Recevoir un petit mot par e-mail le jour de mon anniversaire et à chaque anniversaire de mon véganisme.</span></label>
+            <p class="aide" id="fetes-aide" hidden></p>
+            <p class="partage__statut" id="fetes-statut" role="status"></p>
           </div>
           <p class="aide dep-manque" id="dep-manque" hidden><button class="lien" id="bouton-dep-manque" type="button">Indique ton département</button> pour apparaître sur la carte des vegans.</p>
           <form class="completer" id="completer" novalidate>
@@ -1456,7 +1463,7 @@ a.bouton{text-decoration:none}
         <div class="donnees">
           <h3>Ce que le site garde sur toi</h3>
           <p>Ton adresse e-mail et la date de ton entrée dans le compteur. Ton prénom, ton nom et ta date de naissance seulement si tu les donnes&nbsp;: ils sont tous facultatifs. Ces informations vont dans une base privée, visible seulement par le responsable du site. Le compteur n'affiche qu'un total&nbsp;: aucun nom, aucune adresse.</p>
-          <p>Elles servent à compter chaque personne une seule fois et, pour celles et ceux qui donnent leur date de naissance, à connaître l'âge des inscrits, publié seulement par tranche et à partir de 5 personnes. Elles ne sont ni publiées, ni partagées, ni revendues, et tu ne reçois aucun autre e-mail que les liens de connexion que tu demandes. Pas de publicité, pas de traceur publicitaire.</p>
+          <p>Elles servent à compter chaque personne une seule fois et, pour celles et ceux qui donnent leur date de naissance, à connaître l'âge des inscrits, publié seulement par tranche et à partir de 5 personnes. Elles ne sont ni publiées, ni partagées, ni revendues, et tu ne reçois aucun autre e-mail que les liens de connexion que tu demandes, sauf si tu coches, dans ton espace, la case pour recevoir un petit mot le jour de ton anniversaire et à chaque anniversaire de ton véganisme. Chacun de ces e-mails contient un lien pour les arrêter. Pas de publicité, pas de traceur publicitaire.</p>
           <p>Si tu les remplis, le site garde aussi le mois et l'année où tu es devenu vegan, ton pays, ton département et ta phrase «&nbsp;Pourquoi je suis vegan&nbsp;». Ils ne servent qu'aux chiffres collectifs de la section «&nbsp;Ensemble&nbsp;»&nbsp;: un département ou un pays n'apparaît qu'à partir de 5 personnes. Ta phrase n'est publiée, avec ton prénom, l'initiale de ton nom et ton âge si tu les as donnés, que si tu coches la case. Elle passe d'abord un contrôle automatique&nbsp;: une phrase avec un lien, une adresse, un numéro, une insulte ou un mot de la viande, du lait ou des œufs attend d'être relue à la main.</p>
           <p>Le site retient enfin ton lien personnel, et le lien personnel par lequel tu es arrivé s'il y en a un, pour dire à cette personne combien de gens elle a fait entrer. Elle voit un nombre, jamais ton nom. Ton prénom n'apparaît dans le classement des parrains que si tu coches la case dans ton bulletin, et tu peux la décocher quand tu veux.</p>
           <p>Pour le défi 30&nbsp;jours, le site garde ton adresse e-mail, la date de début du défi et ton prénom si tu le donnes. Ils servent à te montrer où tu en es et à compter les personnes qui font le défi. Si tu entres ensuite dans le compteur, le site retient seulement que tu es venu par le défi.</p>
@@ -2279,6 +2286,7 @@ a.bouton{text-decoration:none}
       sceau("+1", "c'est toi", !!celebrer);
       ecrireImpact();
       afficherParrain();
+      afficherFetes();
       if ($("carte-vegan").open) preparerCarte();
       if ($("carte-membre").open) dessinerMembre();
       if (engagement.departement && !$("agir-dep").value) { $("agir-dep").value = engagement.departement; ecrireAgir(); }
@@ -2373,6 +2381,35 @@ a.bouton{text-decoration:none}
       : "C'est le plus haut badge. Merci."));
     el.hidden = false;
   }
+  /* ---------- Les e-mails d'anniversaire ---------- */
+
+  function aideFetes() {
+    var e = engagement || {}, manque = [];
+    if (!e.date_naissance) manque.push("ta date de naissance pour ton anniversaire");
+    if (!e.vegan_depuis || !e.vegan_depuis_mois) manque.push("le mois et l'année où tu es devenu vegan pour l'anniversaire de ton véganisme (le mot arrive le 1er de ce mois)");
+    var el = $("fetes-aide");
+    el.hidden = !$("fetes-oui").checked || manque.length === 0;
+    el.textContent = "Il manque " + manque.join(", et ") + ". Ajoute-les dans «" + INSECABLE + "Compléter ma fiche" + INSECABLE + "».";
+  }
+  function afficherFetes() {
+    sb.rpc("mon_profil").then(function (r) {
+      if (r.data && typeof r.data.mail_fetes === "boolean") $("fetes-oui").checked = r.data.mail_fetes;
+      aideFetes();
+    }, function () {});
+  }
+  $("fetes-oui").addEventListener("change", function () {
+    var oui = $("fetes-oui").checked, statut = $("fetes-statut");
+    statut.textContent = "";
+    sb.rpc("regler_mails_fetes", { p_oui: oui }).then(function (r) {
+      if (r.error) throw r.error;
+      statut.textContent = oui ? "C'est noté" + INSECABLE + ": tu recevras un petit mot pour tes anniversaires." : "C'est noté" + INSECABLE + ": plus d'e-mail d'anniversaire.";
+      aideFetes();
+    }).catch(function () {
+      $("fetes-oui").checked = !oui;
+      statut.textContent = "Ça n'a pas marché. Réessaie dans un instant.";
+    });
+  });
+
   $("classement-oui").addEventListener("change", function () {
     var oui = $("classement-oui").checked, statut = $("classement-statut");
     statut.textContent = "";
