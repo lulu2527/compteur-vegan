@@ -113,6 +113,12 @@ a:hover{text-decoration-thickness:3px}
 .palier__plein{display:block;height:100%;width:0;background:var(--aubergine);transition:width .7s cubic-bezier(.2,.8,.2,1)}
 .palier__texte{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem .625rem;margin:.625rem 0 0;font-weight:650;line-height:1.4}
 .palier__semaine{padding:0 .5rem;background:var(--curcuma);font-weight:750;white-space:nowrap}
+.fete{margin-top:clamp(1.5rem,3.5vw,2.25rem);max-width:31rem;background:var(--curcuma);color:var(--aubergine);border:2px solid var(--aubergine);box-shadow:.375rem .375rem 0 var(--betterave);padding:1rem 1.25rem 1.125rem}
+.fete__titre{margin:0;font-family:var(--titre);font-weight:800;font-stretch:75%;font-size:clamp(2rem,1.4rem + 2.4vw,3rem);line-height:1}
+.fete__texte{margin:.5rem 0 .625rem;font-weight:600;line-height:1.4}
+.fete__lien{font-weight:700}
+.mon-cap{background:var(--curcuma);border:2px solid var(--aubergine);padding:.625rem .875rem;font-weight:750}
+.confettis{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
 .temoin{margin:clamp(2rem,4.5vw,3rem) 0 0;max-width:31rem}
 .temoin__titre{margin:0 0 .75rem;font-weight:750}
 .temoin__carte{background:var(--papier);color:var(--aubergine);border:2px solid var(--aubergine);box-shadow:.375rem .375rem 0 var(--betterave);padding:1.125rem 1.25rem 1rem;min-height:9.5rem;display:flex;flex-direction:column;justify-content:space-between;transition:opacity .35s ease}
@@ -491,6 +497,11 @@ a.bouton{text-decoration:none}
         <span class="compte__phrase" id="phrase" aria-hidden="true">vegans,<br>on se compte.</span>
         <span class="sr" id="compte-lu" aria-live="polite">Chargement du compteur vegan.</span>
       </h1>
+        <div class="fete" id="fete" role="status" hidden>
+          <p class="fete__titre" id="fete-titre"></p>
+          <p class="fete__texte" id="fete-texte"></p>
+          <a class="lien fete__lien" href="#partager">Partager la nouvelle</a>
+        </div>
         <div class="palier" id="palier" hidden>
           <div class="palier__barre" aria-hidden="true"><span class="palier__plein" id="palier-plein"></span></div>
           <p class="palier__texte"><span id="palier-texte"></span><span class="palier__semaine" id="palier-semaine" hidden></span></p>
@@ -657,6 +668,7 @@ a.bouton{text-decoration:none}
         <div id="etat-compte" hidden>
           <h2>Tu es dans le compteur</h2>
           <p>Depuis le <span id="compte-date"></span>, avec <strong class="mon-email"></strong>. Merci d'être là<span id="compte-prenom"></span>.</p>
+          <p class="mon-cap" id="mon-cap" hidden></p>
           <p class="impact" id="impact" hidden></p>
           <button class="bouton" id="bouton-partager" type="button">Partager sur Instagram</button>
           <details class="plus carte-vegan" id="carte-vegan">
@@ -1715,6 +1727,7 @@ a.bouton{text-decoration:none}
     options = options || {};
     var avant = total;
     total = n;
+    if (avant !== null && n > avant) { for (var c = avant + 1; c <= n; c++) if (estCap(c)) { lireCaps(); break; } }
     ecrirePhrase(n);
     preparerImage();
     if (options.compterDepuisZero && n > 0 && !mouvementReduit) {
@@ -1755,10 +1768,66 @@ a.bouton{text-decoration:none}
     $("palier-plein").style.width = (n > 0 ? Math.max(2, Math.round(n / but * 1000) / 10) : 0) + "%";
     $("palier-texte").textContent = n === 0
       ? "Premier palier" + INSECABLE + ": " + chiffres(but) + " personnes."
+      : estCap(but) ? "Plus que " + chiffres(but - n) + " avant le " + rangTexte(but) + " vegan" + INSECABLE + "!"
       : "Encore " + chiffres(but - n) + " pour atteindre " + chiffres(but) + ".";
     tag.textContent = "+" + chiffres(semaine) + " cette semaine";
     tag.hidden = !(semaine > 0);
     $("palier").hidden = false;
+  }
+
+  /* ---------- Les grands caps : le 100e, le 1 000e, le 10 000e vegan... ---------- */
+
+  function estCap(n) {
+    return [100, 1000, 10000, 50000, 100000, 500000].indexOf(n) >= 0 || (n >= 1000000 && n % 1000000 === 0);
+  }
+  function rangTexte(n) { return chiffres(n) + "e"; }
+  function dejaFete(cle) {
+    try { if (localStorage.getItem(cle)) return true; localStorage.setItem(cle, "1"); } catch (e) {}
+    return false;
+  }
+  function confettis() {
+    if (mouvementReduit) return;
+    var toile = $("confettis"), ctx = toile.getContext && toile.getContext("2d");
+    if (!ctx) return;
+    var l = toile.width = window.innerWidth, h = toile.height = window.innerHeight;
+    toile.hidden = false;
+    var couleurs = ["#D21F62", "#FFD23F", "#2A1338", "#EEF3E2", "#1DBF6B"], bouts = [], i;
+    for (i = 0; i < 160; i++) bouts.push({
+      x: Math.random() * l, y: -Math.random() * h * 0.8 - 20, vx: (Math.random() - 0.5) * 2, vy: 3 + Math.random() * 4,
+      t: 6 + Math.random() * 8, a: Math.random() * 6.28, va: (Math.random() - 0.5) * 0.3, c: couleurs[i % couleurs.length]
+    });
+    var debut = null;
+    function pas(t) {
+      if (debut === null) debut = t;
+      var age = t - debut;
+      ctx.clearRect(0, 0, l, h);
+      ctx.globalAlpha = age > 3600 ? Math.max(0, 1 - (age - 3600) / 900) : 1;
+      bouts.forEach(function (b) {
+        b.vy += 0.04; b.x += b.vx + Math.sin(b.a) * 0.8; b.y += b.vy; b.a += b.va;
+        ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.a); ctx.fillStyle = b.c; ctx.fillRect(-b.t / 2, -b.t / 4, b.t, b.t / 2); ctx.restore();
+      });
+      if (age < 4500) requestAnimationFrame(pas); else { ctx.clearRect(0, 0, l, h); toile.hidden = true; }
+    }
+    requestAnimationFrame(pas);
+  }
+  var dernierCap = null;
+  function afficherFete(caps) {
+    var dernier = caps.length ? caps[caps.length - 1] : null;
+    if (!dernier || typeof dernier.cap !== "number") { $("fete").hidden = true; return; }
+    var quand = new Date(dernier.le);
+    // La fête reste affichée une semaine après le cap
+    if (isNaN(quand) || Date.now() - quand.getTime() > 7 * 86400000) { $("fete").hidden = true; return; }
+    $("fete-titre").textContent = "On est " + chiffres(dernier.cap) + INSECABLE + "!";
+    $("fete-texte").textContent = "Le " + rangTexte(dernier.cap) + " vegan est entré dans le compteur le " + quand.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }) + ". Merci à chacune et à chacun.";
+    $("fete").hidden = false;
+    if (dernierCap !== dernier.cap) {
+      dernierCap = dernier.cap;
+      if (!dejaFete("fete-" + dernier.cap)) confettis();
+    }
+  }
+  function lireCaps() {
+    if (!sb) return;
+    sb.rpc("caps").then(function (r) { if (!r.error && Array.isArray(r.data)) afficherFete(r.data); }, function () {});
   }
 
   /* ---------- Pendant la visite : les animaux abattus en France ---------- */
@@ -2061,6 +2130,7 @@ a.bouton{text-decoration:none}
   lireClassement();
 
   lireTotal();
+  lireCaps();
   setInterval(function () { if (document.visibilityState === "visible") lireTotal(); }, 30000);
   document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") lireTotal(); });
 
@@ -2242,6 +2312,13 @@ a.bouton{text-decoration:none}
     $("parrain").hidden = !code;
     if (!code) return;
     $("parrain-lien").textContent = lienAPartager();
+    sb.rpc("mon_cap").then(function (r) {
+      var cap = typeof r.data === "number" ? r.data : null;
+      $("mon-cap").hidden = !cap;
+      if (!cap) return;
+      $("mon-cap").textContent = "Tu es le " + rangTexte(cap) + " vegan du compteur" + INSECABLE + "! Merci.";
+      if (!dejaFete("mon-cap-" + cap)) confettis();
+    }, function () {});
     sb.rpc("mon_profil").then(function (r) {
       var n = r.data && typeof r.data.filleuls === "number" ? r.data.filleuls : null;
       $("parrain-filleuls").textContent = n === null ? ""
@@ -3254,5 +3331,6 @@ a.bouton{text-decoration:none}
   }
 })();
 </script>
+<canvas class="confettis" id="confettis" aria-hidden="true" hidden></canvas>
 </body>
 </html>
