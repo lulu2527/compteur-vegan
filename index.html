@@ -2018,11 +2018,24 @@ a.bouton{text-decoration:none}
     carte.classList.add("cache");
     setTimeout(function () { temoinAfficher(temoinRang); carte.classList.remove("cache"); }, 350);
   }
+  var temoinCle = "";
   function temoins(lignes) {
+    var cle = JSON.stringify(lignes);
+    if (cle === temoinCle) return;
+    var dejaAffiche = temoinCle !== "" && temoinListe.length > 0;
+    temoinCle = cle;
     temoinListe = lignes;
     clearInterval(temoinMinuteur);
     $("temoin").hidden = lignes.length === 0;
     if (!lignes.length) return;
+    if (dejaAffiche) {
+      // de nouvelles phrases : la plus récente passe juste après celle qu'on lit
+      temoinRang = -1;
+      $("temoin-pause").hidden = false;
+      $("temoin-rang").textContent = "";
+      temoinMinuteur = setInterval(temoinSuivant, 6000);
+      return;
+    }
     temoinRang = 0; temoinAfficher(0);
     $("temoin-pause").hidden = lignes.length < 2;
     if (lignes.length > 1) temoinMinuteur = setInterval(temoinSuivant, 6000);
@@ -2042,6 +2055,8 @@ a.bouton{text-decoration:none}
     chargerCarte();
   }
   lirePhrases();
+  // Les nouvelles phrases arrivent sans recharger la page
+  setInterval(function () { if (!document.hidden) lirePhrases(); }, 60000);
   lireEvolution();
   lireClassement();
 
