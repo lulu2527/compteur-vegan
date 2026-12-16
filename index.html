@@ -1794,7 +1794,7 @@ a.bouton{text-decoration:none}
     ecrireDefis(d);
   }
   function chargerCarte() {
-    if (!carteChargee) carteChargee = fetch("carte-departements.svg").then(function (r) {
+    if (!carteChargee) carteChargee = fetch("carte-departements.svg?v=2").then(function (r) {
       if (!r.ok) throw new Error("carte");
       return r.text();
     }).then(function (svg) {
