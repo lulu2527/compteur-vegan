@@ -556,7 +556,7 @@ a.bouton{text-decoration:none}
             <p class="aide">Sur la carte et dans la liste des pays, rien n’apparaît avant 5 personnes.</p>
             <label for="raison">Pourquoi je suis vegan, en une phrase</label>
             <textarea id="raison" maxlength="140" rows="2"></textarea>
-            <label class="accord"><input id="publier" type="checkbox"><span>J'accepte que cette phrase soit publiée sur le site, après relecture, avec mon prénom, l'initiale de mon nom et mon âge si je les ai donnés.</span></label>
+            <label class="accord"><input id="publier" type="checkbox"><span>J'accepte que cette phrase soit publiée sur le site, avec mon prénom, l'initiale de mon nom et mon âge si je les ai donnés.</span></label>
           </details>
           </div>
           <label for="email">Adresse e-mail</label>
@@ -621,7 +621,7 @@ a.bouton{text-decoration:none}
             <p class="aide">Sur la carte et dans la liste des pays, rien n’apparaît avant 5 personnes.</p>
             <label for="raison-2">Pourquoi je suis vegan, en une phrase</label>
             <textarea id="raison-2" maxlength="140" rows="2"></textarea>
-            <label class="accord"><input id="publier-2" type="checkbox"><span>J'accepte que cette phrase soit publiée sur le site, après relecture, avec mon prénom, l'initiale de mon nom et mon âge si je les ai donnés.</span></label>
+            <label class="accord"><input id="publier-2" type="checkbox"><span>J'accepte que cette phrase soit publiée sur le site, avec mon prénom, l'initiale de mon nom et mon âge si je les ai donnés.</span></label>
           </details>
           <label class="accord"><input id="accord-2" type="checkbox" required><span>J'ai au moins 15&nbsp;ans, et j'accepte que mon adresse e-mail, et les informations facultatives si je les remplis, soient gardées dans une base privée, comme expliqué dans <a href="#fonctionnement">Tes données</a>.</span></label>
           <p class="erreur" id="verifie-erreur" role="alert" hidden></p>
@@ -726,7 +726,7 @@ a.bouton{text-decoration:none}
             <p class="aide">Sur la carte et dans la liste des pays, rien n’apparaît avant 5 personnes.</p>
             <label for="raison-3">Pourquoi je suis vegan, en une phrase</label>
             <textarea id="raison-3" maxlength="140" rows="2"></textarea>
-            <label class="accord"><input id="publier-3" type="checkbox"><span>J'accepte que cette phrase soit publiée sur le site, après relecture, avec mon prénom, l'initiale de mon nom et mon âge si je les ai donnés.</span></label>
+            <label class="accord"><input id="publier-3" type="checkbox"><span>J'accepte que cette phrase soit publiée sur le site, avec mon prénom, l'initiale de mon nom et mon âge si je les ai donnés.</span></label>
             <p class="aide" id="phrase-etat" hidden></p>
             <p class="erreur" id="completer-erreur" role="alert" hidden></p>
             <button class="bouton" id="bouton-completer" type="submit">Enregistrer</button>
@@ -1445,7 +1445,7 @@ a.bouton{text-decoration:none}
           <h3>Ce que le site garde sur toi</h3>
           <p>Ton adresse e-mail et la date de ton entrée dans le compteur. Ton prénom, ton nom et ta date de naissance seulement si tu les donnes&nbsp;: ils sont tous facultatifs. Ces informations vont dans une base privée, visible seulement par le responsable du site. Le compteur n'affiche qu'un total&nbsp;: aucun nom, aucune adresse.</p>
           <p>Elles servent à compter chaque personne une seule fois et, pour celles et ceux qui donnent leur date de naissance, à connaître l'âge des inscrits, publié seulement par tranche et à partir de 5 personnes. Elles ne sont ni publiées, ni partagées, ni revendues, et tu ne reçois aucun autre e-mail que les liens de connexion que tu demandes. Pas de publicité, pas de traceur publicitaire.</p>
-          <p>Si tu les remplis, le site garde aussi le mois et l'année où tu es devenu vegan, ton pays, ton département et ta phrase «&nbsp;Pourquoi je suis vegan&nbsp;». Ils ne servent qu'aux chiffres collectifs de la section «&nbsp;Ensemble&nbsp;»&nbsp;: un département ou un pays n'apparaît qu'à partir de 5 personnes. Ta phrase n'est publiée, avec ton prénom, l'initiale de ton nom et ton âge si tu les as donnés, que si tu coches la case, et seulement après relecture.</p>
+          <p>Si tu les remplis, le site garde aussi le mois et l'année où tu es devenu vegan, ton pays, ton département et ta phrase «&nbsp;Pourquoi je suis vegan&nbsp;». Ils ne servent qu'aux chiffres collectifs de la section «&nbsp;Ensemble&nbsp;»&nbsp;: un département ou un pays n'apparaît qu'à partir de 5 personnes. Ta phrase n'est publiée, avec ton prénom, l'initiale de ton nom et ton âge si tu les as donnés, que si tu coches la case. Elle passe d'abord un contrôle automatique&nbsp;: une phrase avec un lien, une adresse, un numéro, une insulte ou un mot de la viande, du lait ou des œufs attend d'être relue à la main.</p>
           <p>Le site retient enfin ton lien personnel, et le lien personnel par lequel tu es arrivé s'il y en a un, pour dire à cette personne combien de gens elle a fait entrer. Elle voit un nombre, jamais ton nom. Ton prénom n'apparaît dans le classement des parrains que si tu coches la case dans ton bulletin, et tu peux la décocher quand tu veux.</p>
           <p>Pour le défi 30&nbsp;jours, le site garde ton adresse e-mail, la date de début du défi et ton prénom si tu le donnes. Ils servent à te montrer où tu en es et à compter les personnes qui font le défi. Si tu entres ensuite dans le compteur, le site retient seulement que tu es venu par le défi.</p>
           <p>Trois personnes au plus sont comptées par connexion internet. Pour le vérifier, le site garde une empreinte brouillée de ton adresse IP, jamais l'adresse elle-même. L'inscription est ouverte à partir de 15&nbsp;ans.</p>
@@ -2651,7 +2651,7 @@ a.bouton{text-decoration:none}
     el.textContent = !e.phrase ? ""
       : !e.phrase_publique ? "Ta phrase est enregistrée, mais elle ne sera pas publiée (la case n'est pas cochée)."
       : e.phrase_validee ? "Ta phrase est publiée dans la section «" + INSECABLE + "Ensemble" + INSECABLE + "»."
-      : "Ta phrase attend d'être relue avant d'être publiée.";
+      : "Ta phrase attend d'être relue avant d'être publiée (un mot a été repéré par le contrôle automatique).";
   }
 
   function seCompter(fiche) {
