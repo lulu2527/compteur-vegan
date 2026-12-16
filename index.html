@@ -526,15 +526,15 @@ a.bouton{text-decoration:none}
               <div><label class="sr" for="depuis">Année</label><select id="depuis" class="choix-annee"><option value="">Année</option></select></div>
             </div>
           </fieldset>
+            <div class="champ" id="champ-dep">
+              <label for="dep">Ton département <span class="facultatif">(facultatif, pour la carte)</span></label>
+              <select id="dep" class="choix-dep"><option value="">Aucun</option></select>
+            </div>
           <details class="plus" id="plus">
             <summary>Aller plus loin <span class="facultatif">(facultatif)</span></summary>
             <div class="champ">
               <label for="pays">Pays</label>
               <select id="pays" class="choix-pays" data-suffixe=""><option value="">Non précisé</option></select>
-            </div>
-            <div class="champ" id="champ-dep">
-              <label for="dep">Département</label>
-              <select id="dep" class="choix-dep"><option value="">Aucun</option></select>
             </div>
             <p class="aide">Sur la carte et dans la liste des pays, rien n’apparaît avant 5 personnes.</p>
             <label for="raison">Pourquoi je suis vegan, en une phrase</label>
@@ -591,15 +591,15 @@ a.bouton{text-decoration:none}
               <div><label class="sr" for="depuis-2">Année</label><select id="depuis-2" class="choix-annee"><option value="">Année</option></select></div>
             </div>
           </fieldset>
+            <div class="champ" id="champ-dep-2">
+              <label for="dep-2">Ton département <span class="facultatif">(facultatif, pour la carte)</span></label>
+              <select id="dep-2" class="choix-dep"><option value="">Aucun</option></select>
+            </div>
           <details class="plus" id="plus-2">
             <summary>Aller plus loin <span class="facultatif">(facultatif)</span></summary>
             <div class="champ">
               <label for="pays-2">Pays</label>
               <select id="pays-2" class="choix-pays" data-suffixe="-2"><option value="">Non précisé</option></select>
-            </div>
-            <div class="champ" id="champ-dep-2">
-              <label for="dep-2">Département</label>
-              <select id="dep-2" class="choix-dep"><option value="">Aucun</option></select>
             </div>
             <p class="aide">Sur la carte et dans la liste des pays, rien n’apparaît avant 5 personnes.</p>
             <label for="raison-2">Pourquoi je suis vegan, en une phrase</label>
@@ -673,6 +673,7 @@ a.bouton{text-decoration:none}
             <label class="accord"><input id="classement-oui" type="checkbox"><span>Afficher mon prénom dans le classement des parrains, avec le nombre de personnes venues par mon lien.</span></label>
             <p class="partage__statut" id="classement-statut" role="status"></p>
           </div>
+          <p class="aide dep-manque" id="dep-manque" hidden><button class="lien" id="bouton-dep-manque" type="button">Indique ton département</button> pour apparaître sur la carte des vegans.</p>
           <form class="completer" id="completer" novalidate>
           <details class="plus" id="plus-3">
             <summary>Compléter ma fiche <span class="facultatif">(facultatif)</span></summary>
@@ -2125,6 +2126,7 @@ a.bouton{text-decoration:none}
         $("prenom-3").value = engagement.prenom || ""; $("nom-3").value = engagement.nom || ""; $("naissance-3").value = engagement.date_naissance || "";
       }
       etatPhrase();
+      $("dep-manque").hidden = !!engagement.departement || (!!engagement.pays && engagement.pays !== "FR");
       montrer("etat-compte");
     } else if (defi && !versFiche) {
       afficherDefi(celebrer);
@@ -2804,6 +2806,10 @@ a.bouton{text-decoration:none}
     }).then(function () { occupe(bouton, false); });
   });
 
+  $("bouton-dep-manque").addEventListener("click", function () {
+    $("plus-3").open = true;
+    $("dep-3").focus();
+  });
   $("completer").addEventListener("input", function () { erreur("completer-erreur", ""); $("completer-statut").textContent = ""; });
   $("completer").addEventListener("submit", function (ev) {
     ev.preventDefault();
@@ -2829,6 +2835,7 @@ a.bouton{text-decoration:none}
       return lireEngagement();
     }).then(function () {
       etatPhrase();
+      $("dep-manque").hidden = !!engagement.departement || (!!engagement.pays && engagement.pays !== "FR");
       $("completer-statut").textContent = "C'est enregistré.";
       lireTotal(); lirePhrases();
     }).catch(function (e) {
