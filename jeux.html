@@ -89,14 +89,15 @@ main{padding-block:clamp(3rem,8vw,5.5rem)}
 .quiz__fin p{max-width:34rem}
 .paires{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(.5rem,1.5vw,.875rem);max-width:52rem}
 .carte{position:relative;font:inherit;cursor:pointer;aspect-ratio:4/3;min-height:5.5rem;border:2px solid var(--aubergine);padding:.5rem;display:grid;place-items:center;text-align:center;line-height:1.2;font-weight:700;font-size:clamp(.8125rem,.7rem + .45vw,1rem);box-shadow:.25rem .25rem 0 var(--aubergine);transition:transform .15s ease}
-.carte--animal{background:var(--aubergine);color:var(--papier)}
-.carte--vegetal{background:var(--papier);color:var(--aubergine)}
+.carte{background:var(--aubergine);color:var(--papier)}
+.carte--ouverte.carte--animal{background:#4a2a5e;color:var(--papier)}
+.carte--ouverte.carte--vegetal{background:var(--papier);color:var(--aubergine)}
 .carte__dos{font-family:var(--titre);font-weight:800;font-size:2.25rem}
 .carte__face{display:none}
 .carte--ouverte .carte__dos{display:none}
 .carte--ouverte .carte__face{display:block}
 .carte--ouverte{transform:translateY(-2px)}
-.carte--trouvee{background:var(--curcuma);color:var(--aubergine);cursor:default;box-shadow:none}
+.carte.carte--trouvee{background:var(--curcuma);color:var(--aubergine);cursor:default;box-shadow:none}
 .carte:disabled{opacity:1}
 .paires__compte{font-weight:700;margin:0 0 1rem}
 .paires__annonce{min-height:1.6em;font-weight:650;margin:1rem 0 0;max-width:40rem}
@@ -147,7 +148,7 @@ main{padding-block:clamp(3rem,8vw,5.5rem)}
   <section class="jeu jeu--vert" id="remplacants" aria-labelledby="titre-paires">
     <div class="cadre">
       <h2 id="titre-paires">Les bons remplaçants</h2>
-      <p class="consigne">Retourne les cartes deux par deux et associe chaque produit animal à ce qui le remplace en cuisine. Les cartes violettes sont les produits animaux, les cartes claires les remplaçants.</p>
+      <p class="consigne">Retourne les cartes deux par deux et associe chaque produit animal à ce qui le remplace en cuisine. Une fois retournées, les cartes violettes sont les produits animaux, les cartes claires les remplaçants.</p>
       <p class="paires__compte" id="paires-compte" aria-live="polite"></p>
       <div class="paires" id="paires"></div>
       <p class="paires__annonce" id="paires-annonce" role="status" aria-live="polite"></p>
@@ -286,7 +287,7 @@ main{padding-block:clamp(3rem,8vw,5.5rem)}
       b.type = "button";
       b.className = "carte " + (c.animal ? "carte--animal" : "carte--vegetal");
       b.setAttribute("aria-label", "Carte " + (i + 1) + ", cachée");
-      var dos = document.createElement("span"); dos.className = "carte__dos"; dos.setAttribute("aria-hidden", "true"); dos.textContent = c.animal ? "?" : "+";
+      var dos = document.createElement("span"); dos.className = "carte__dos"; dos.setAttribute("aria-hidden", "true"); dos.textContent = "?";
       var face = document.createElement("span"); face.className = "carte__face"; face.setAttribute("aria-hidden", "true"); face.textContent = c.texte;
       b.appendChild(dos); b.appendChild(face);
       b.addEventListener("click", function () { retourner(i); });
