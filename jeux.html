@@ -59,8 +59,10 @@ main{padding-block:clamp(3rem,8vw,5.5rem)}
 @media (min-width:48rem){.sommaire>ol{grid-template-columns:1fr 1fr}.question{grid-template-columns:19rem minmax(0,1fr)}}
 @media (min-width:72rem){.sommaire>ol{grid-template-columns:1fr 1fr 1fr}}
 
+.jeux-main{padding:0!important;margin:0!important}
 .jeux-nav{display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;margin-top:1.5rem;font-weight:700}
-.jeu{padding-block:clamp(3rem,7vw,5rem);border-top:2px solid var(--aubergine)}
+.jeu{padding-block:clamp(3rem,7vw,5rem)}
+.jeu + .jeu{border-top:2px solid var(--aubergine)}
 .jeu--vert{background:var(--chloro)}
 .jeu--fin{background:var(--aubergine);color:var(--papier)}
 .jeu h2{font-family:var(--titre);font-weight:800;font-stretch:75%;font-size:clamp(2.25rem,1.5rem + 3vw,3.75rem);line-height:.95;margin:0 0 .5em}
@@ -119,7 +121,7 @@ main{padding-block:clamp(3rem,8vw,5.5rem)}
   </div>
 </header>
 
-<main>
+<main class="jeux-main">
   <section class="jeu" id="vegan-ou-pas" aria-labelledby="titre-quiz">
     <div class="cadre">
       <h2 id="titre-quiz">Vegan ou pas&nbsp;?</h2>
