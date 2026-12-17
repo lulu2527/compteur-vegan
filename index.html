@@ -276,6 +276,7 @@ a.bouton{text-decoration:none}
 }
 @media (min-width:48rem){
   .menu ul{display:flex}
+  .menu__insta{display:none}
   .raison{grid-template-columns:13rem minmax(0,1fr)}
   .assos{grid-template-columns:repeat(2,minmax(0,1fr));gap:4rem}
   .asso h3{display:flex;align-items:flex-end;min-height:1.96em}
@@ -479,6 +480,24 @@ a.bouton{text-decoration:none}
 .musique__titre{font-size:.75rem;font-weight:500}
 .musique--joue .musique__bouton{box-shadow:.25rem .25rem 0 var(--chloro)}
 @media print{.musique{display:none}}
+.menu__insta{margin-left:auto;font-weight:750;white-space:nowrap;padding:.3rem .7rem;border:2px solid var(--aubergine);background:var(--papier);color:var(--aubergine);text-decoration:none;box-shadow:.2rem .2rem 0 var(--betterave);font-size:.9375rem}
+.menu__insta:hover{background:var(--curcuma)}
+.menu__insta-lien{font-weight:800;padding:.15rem .5rem;background:var(--papier);border:2px solid var(--aubergine)}
+.menu{align-items:center}
+.insta{background:var(--betterave);color:#fff;--focus:var(--curcuma)}
+.insta h2{color:#fff}
+.insta .chapo{color:#fff}
+.insta__grille{display:grid;gap:2rem;align-items:center}
+@media (min-width:56rem){.insta__grille{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
+.insta__bouton{display:grid;gap:.25rem;padding:1.25rem 1.5rem 1.375rem;background:var(--papier);color:var(--aubergine);border:2px solid var(--aubergine);box-shadow:.5rem .5rem 0 var(--aubergine);text-decoration:none;max-width:26rem}
+.insta__bouton:hover{background:var(--curcuma)}
+.insta__compte{font-family:var(--titre);font-weight:800;font-stretch:75%;font-size:clamp(1.875rem,1.3rem + 2.2vw,2.75rem);line-height:1;white-space:nowrap}
+.insta__action{font-weight:750;font-size:1.125rem;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
+.haut-page{position:fixed;left:.75rem;bottom:.75rem;z-index:20;display:inline-flex;align-items:center;gap:.4rem;padding:.6rem .95rem;background:var(--papier);color:var(--aubergine);border:2px solid var(--aubergine);box-shadow:.25rem .25rem 0 var(--betterave);font-weight:750;text-decoration:none;line-height:1.2}
+.haut-page:hover{background:var(--curcuma)}
+.haut-page span{font-size:1.25rem;line-height:1}
+@media print{.haut-page{display:none}}
+@media (max-width:36rem){.haut-page{padding:.55rem .8rem}.haut-page__texte{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
 </style>
 </head>
 <body>
@@ -496,7 +515,9 @@ a.bouton{text-decoration:none}
         <li class="menu__large"><a href="#depliant">Imprimer</a></li>
         <li class="menu__large"><a href="#partager">Partager</a></li>
         <li class="menu__large"><a href="#fonctionnement">Tes données</a></li>
+        <li><a class="menu__insta-lien" href="https://www.instagram.com/vegancompteur/" target="_blank" rel="noopener">Instagram<span class="sr"> @vegancompteur (nouvel onglet)</span></a></li>
       </ul>
+      <a class="menu__insta" href="https://www.instagram.com/vegancompteur/" target="_blank" rel="noopener">@vegancompteur<span class="sr"> sur Instagram (nouvel onglet)</span></a>
     </nav>
 
     <div class="affiche__grille">
@@ -820,6 +841,7 @@ a.bouton{text-decoration:none}
         <li><a href="#commencer"><span class="sommaire__titre">Commencer</span><span class="sommaire__texte">Le défi 30 jours, des recettes, des conseils</span></a></li>
         <li><a href="#agir"><span class="sommaire__titre">Agir près de chez toi</span><span class="sommaire__texte">L214, Anonymous for the Voiceless, les groupes locaux</span></a></li>
         <li><a href="#depliant"><span class="sommaire__titre">À imprimer</span><span class="sommaire__texte">Les dépliants, le flowchart, l'étiquette</span></a></li>
+        <li><a href="#instagram"><span class="sommaire__titre">Instagram</span><span class="sommaire__texte">Suivre @vegancompteur, nous écrire</span></a></li>
         <li><a href="#partager"><span class="sommaire__titre">Partager</span><span class="sommaire__texte">Le code QR, Instagram, le lien du site</span></a></li>
         <li><a href="#fonctionnement"><span class="sommaire__titre">Tes données</span><span class="sommaire__texte">Une adresse, une personne&nbsp;: ce qu'on garde</span></a></li>
         <li><a href="#mentions"><span class="sommaire__titre">Mentions légales</span><span class="sommaire__texte">Qui tient ce site</span></a></li>
@@ -1435,6 +1457,16 @@ a.bouton{text-decoration:none}
     </div>
   </section>
 
+  <section class="bloc insta" id="instagram">
+    <div class="cadre insta__grille">
+      <div>
+        <h2>Suis le compteur sur Instagram</h2>
+        <p class="chapo">Les nouveaux caps, les chiffres de la semaine, les dépliants et les stands. Et pour nous écrire, un message privé suffit.</p>
+      </div>
+      <a class="insta__bouton" href="https://www.instagram.com/vegancompteur/" target="_blank" rel="noopener"><span class="insta__compte">@vegancompteur</span><span class="insta__action">Suivre sur Instagram<span class="sr"> (nouvel onglet)</span></span></a>
+    </div>
+  </section>
+
   <section class="bloc partage" id="partager">
     <div class="cadre partage__grille">
       <div>
@@ -1528,6 +1560,7 @@ a.bouton{text-decoration:none}
   </div>
 </footer>
 
+<a class="haut-page" id="haut-page" href="#haut" hidden><span aria-hidden="true">↑</span> <span class="haut-page__texte">Haut de page</span></a>
 <div class="musique" id="musique" hidden>
   <button class="musique__bouton" id="bouton-musique" type="button">
     <span class="musique__action" id="musique-action">Écouter la musique</span>
@@ -1800,6 +1833,25 @@ a.bouton{text-decoration:none}
     tag.hidden = !(semaine > 0);
     $("palier").hidden = false;
   }
+
+  /* ---------- Bouton « Haut de page », vers la fin du site ---------- */
+  (function () {
+    var bouton = $("haut-page");
+    function regarder() {
+      var fin = document.documentElement.scrollHeight - window.innerHeight;
+      bouton.hidden = !(fin > 0 && window.scrollY > Math.max(window.innerHeight * 1.5, fin * 0.55));
+    }
+    window.addEventListener("scroll", regarder, { passive: true });
+    window.addEventListener("resize", regarder);
+    regarder();
+    bouton.addEventListener("click", function (e) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: mouvementReduit ? "auto" : "smooth" });
+      var nom = document.querySelector(".menu__nom");
+      if (nom) nom.focus({ preventScroll: true });
+      if (history.replaceState) history.replaceState(null, "", location.pathname + location.search);
+    });
+  })();
 
   /* ---------- Les grands caps : le 100e, le 1 000e, le 10 000e vegan... ---------- */
 
