@@ -704,7 +704,7 @@ a.bouton{text-decoration:none}
             <label class="accord"><input id="classement-oui" type="checkbox"><span>Afficher mon prénom dans le classement des parrains, avec le nombre de personnes venues par mon lien.</span></label>
             <p class="partage__statut" id="classement-statut" role="status"></p>
           </div>
-          <div class="fetes-mails" id="fetes-mails">
+          <div class="fetes-mails" id="fetes-mails" hidden>
             <label class="accord"><input id="fetes-oui" type="checkbox"><span>Recevoir un petit mot par e-mail le jour de mon anniversaire et à chaque anniversaire de mon véganisme.</span></label>
             <p class="aide" id="fetes-aide" hidden></p>
             <p class="partage__statut" id="fetes-statut" role="status"></p>
@@ -1463,7 +1463,7 @@ a.bouton{text-decoration:none}
         <div class="donnees">
           <h3>Ce que le site garde sur toi</h3>
           <p>Ton adresse e-mail et la date de ton entrée dans le compteur. Ton prénom, ton nom et ta date de naissance seulement si tu les donnes&nbsp;: ils sont tous facultatifs. Ces informations vont dans une base privée, visible seulement par le responsable du site. Le compteur n'affiche qu'un total&nbsp;: aucun nom, aucune adresse.</p>
-          <p>Elles servent à compter chaque personne une seule fois et, pour celles et ceux qui donnent leur date de naissance, à connaître l'âge des inscrits, publié seulement par tranche et à partir de 5 personnes. Elles ne sont ni publiées, ni partagées, ni revendues, et tu ne reçois aucun autre e-mail que les liens de connexion que tu demandes, sauf si tu coches, dans ton espace, la case pour recevoir un petit mot le jour de ton anniversaire et à chaque anniversaire de ton véganisme. Chacun de ces e-mails contient un lien pour les arrêter. Pas de publicité, pas de traceur publicitaire.</p>
+          <p>Elles servent à compter chaque personne une seule fois et, pour celles et ceux qui donnent leur date de naissance, à connaître l'âge des inscrits, publié seulement par tranche et à partir de 5 personnes. Elles ne sont ni publiées, ni partagées, ni revendues, et tu ne reçois aucun autre e-mail que les liens de connexion que tu demandes. Pas de publicité, pas de traceur publicitaire.</p>
           <p>Si tu les remplis, le site garde aussi le mois et l'année où tu es devenu vegan, ton pays, ton département et ta phrase «&nbsp;Pourquoi je suis vegan&nbsp;». Ils ne servent qu'aux chiffres collectifs de la section «&nbsp;Ensemble&nbsp;»&nbsp;: un département ou un pays n'apparaît qu'à partir de 5 personnes. Ta phrase n'est publiée, avec ton prénom, l'initiale de ton nom et ton âge si tu les as donnés, que si tu coches la case. Elle passe d'abord un contrôle automatique&nbsp;: une phrase avec un lien, une adresse, un numéro, une insulte ou un mot de la viande, du lait ou des œufs attend d'être relue à la main.</p>
           <p>Le site retient enfin ton lien personnel, et le lien personnel par lequel tu es arrivé s'il y en a un, pour dire à cette personne combien de gens elle a fait entrer. Elle voit un nombre, jamais ton nom. Ton prénom n'apparaît dans le classement des parrains que si tu coches la case dans ton bulletin, et tu peux la décocher quand tu veux.</p>
           <p>Pour le défi 30&nbsp;jours, le site garde ton adresse e-mail, la date de début du défi et ton prénom si tu le donnes. Ils servent à te montrer où tu en es et à compter les personnes qui font le défi. Si tu entres ensuite dans le compteur, le site retient seulement que tu es venu par le défi.</p>
@@ -2286,7 +2286,7 @@ a.bouton{text-decoration:none}
       sceau("+1", "c'est toi", !!celebrer);
       ecrireImpact();
       afficherParrain();
-      afficherFetes();
+      // afficherFetes(); // e-mails d'anniversaire en pause (pas de clé Brevo)
       if ($("carte-vegan").open) preparerCarte();
       if ($("carte-membre").open) dessinerMembre();
       if (engagement.departement && !$("agir-dep").value) { $("agir-dep").value = engagement.departement; ecrireAgir(); }
