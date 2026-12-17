@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deux petits jeux sur le véganisme | Compteur vegan</title>
+<meta name="description" content="Vegan ou pas ? et Les bons remplaçants : deux petits jeux pour tester ce que tu sais sur le véganisme et les produits animaux cachés.">
+<meta name="theme-color" content="#1DBF6B">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Deux petits jeux sur le véganisme">
+<meta property="og:description" content="Vegan ou pas ? Et les bons remplaçants des produits animaux.">
+<meta property="og:url" content="https://compteur-vegan.fr/jeux.html">
+<meta property="og:image" content="https://compteur-vegan.fr/apercu.png">
+<link rel="canonical" href="https://compteur-vegan.fr/jeux.html">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src https://cdn.jsdelivr.net; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%231DBF6B'/%3E%3Ctext x='32' y='43' font-size='30' font-weight='800' text-anchor='middle' fill='%232A1338' font-family='Arial'%3E+1%3C/text%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Bricolage Grotesque";src:url("https://cdn.jsdelivr.net/npm/@fontsource-variable/bricolage-grotesque@5.3.2/files/bricolage-grotesque-latin-standard-normal.woff2") format("woff2");font-weight:200 800;font-stretch:75% 100%;font-style:normal;font-display:swap}
+:root{--papier:#EEF3E2;--aubergine:#2A1338;--chloro:#1DBF6B;--betterave:#D21F62;--curcuma:#FFD23F;--titre:"Bricolage Grotesque","Arial Narrow","Helvetica Neue",Arial,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--papier);color:var(--aubergine);font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:1.0625rem;line-height:1.55;font-weight:420}
+a{color:inherit;text-decoration-thickness:2px;text-underline-offset:.2em}
+a:hover{text-decoration-thickness:3px}
+:focus-visible{outline:3px solid var(--aubergine);outline-offset:3px}
+.cadre{max-width:74rem;margin-inline:auto;padding-inline:clamp(1.25rem,4vw,3rem)}
+.tete{background:var(--chloro);padding-block:1.25rem clamp(3rem,8vw,5.5rem)}
+.tete__nom{display:inline-block;font-family:var(--titre);font-weight:800;font-stretch:75%;font-size:1.5rem;line-height:1;text-decoration:none;margin-bottom:clamp(2rem,6vw,4rem)}
+h1{font-family:var(--titre);font-weight:800;font-stretch:75%;font-size:clamp(2.75rem,1.4rem + 6vw,6rem);line-height:.92;letter-spacing:-.015em;margin:0 0 .4em;max-width:14ch}
+.chapo{font-size:1.25rem;line-height:1.45;max-width:38rem;margin:0}
+main{padding-block:clamp(3rem,8vw,5.5rem)}
+.objections{margin:0;border-top:2px solid var(--aubergine)}
+.objection{display:grid;grid-template-columns:minmax(0,1fr);gap:.625rem 2.5rem;padding-block:1.625rem 1.75rem;border-bottom:2px solid var(--aubergine)}
+.objection dt{font-family:var(--titre);font-weight:800;font-stretch:75%;font-size:clamp(1.875rem,1.4rem + 1.6vw,2.5rem);line-height:1}
+.objection dd{margin:0;max-width:42rem}
+.objection p{margin:0 0 .625rem}
+.source{display:block;font-size:.9375rem}
+.retour{display:block;max-width:24rem;margin-top:2.75rem;text-align:center;text-decoration:none;font-weight:750;font-size:1.1875rem;padding:.95rem 1rem;border:2px solid var(--aubergine);background:var(--aubergine);color:var(--papier)}
+.retour:hover{background:var(--betterave);border-color:var(--betterave);color:#fff}
+.pied{background:var(--chloro);padding-block:2rem;font-size:.9375rem}
+.pied p{margin:0 0 .5rem;max-width:44rem}
+@media (min-width:48rem){.objection{grid-template-columns:19rem minmax(0,1fr)}}
+
+.sommaire{margin:0 0 clamp(3rem,7vw,4.5rem);padding:1.5rem clamp(1.25rem,3vw,2rem) 1.75rem;border:2px solid var(--aubergine);background:#fff}
+.sommaire h2{font-family:var(--titre);font-weight:800;font-stretch:75%;font-size:2rem;line-height:1;margin:0 0 1.25rem}
+.sommaire>ol{margin:0;padding:0;list-style:none;display:grid;gap:1.5rem 2.5rem}
+.sommaire__titre{display:block;font-family:var(--titre);font-weight:800;font-stretch:75%;font-size:1.375rem;line-height:1.1;margin-bottom:.5rem;text-decoration:none;color:var(--betterave)}
+.sommaire ul{margin:0;padding-left:1.1rem;font-size:.9688rem;line-height:1.4}
+.sommaire li li{margin-bottom:.3rem}
+.theme{margin-bottom:clamp(3rem,7vw,4.5rem);scroll-margin-top:1rem}
+.theme h2{font-family:var(--titre);font-weight:800;font-stretch:75%;font-size:clamp(2.25rem,1.6rem + 2.6vw,3.5rem);line-height:.95;margin:0 0 1rem;padding-bottom:.75rem;border-bottom:4px solid var(--aubergine)}
+.question{padding-block:1.5rem 1.625rem;border-bottom:2px solid var(--aubergine);display:grid;grid-template-columns:minmax(0,1fr);gap:.5rem 2.5rem;scroll-margin-top:1rem}
+.question h3{font-family:var(--titre);font-weight:800;font-stretch:75%;font-size:clamp(1.5rem,1.2rem + 1.1vw,2rem);line-height:1.02;margin:0;grid-row:span 9}
+.question p{margin:0 0 .625rem;max-width:42rem}
+.question .source{font-size:.9375rem;margin:0}
+.question:target h3{color:var(--betterave)}
+.haut{margin:1.25rem 0 0;font-weight:650}
+@media (min-width:48rem){.sommaire>ol{grid-template-columns:1fr 1fr}.question{grid-template-columns:19rem minmax(0,1fr)}}
+@media (min-width:72rem){.sommaire>ol{grid-template-columns:1fr 1fr 1fr}}
+
+.jeux-nav{display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;margin-top:1.5rem;font-weight:700}
+.jeu{padding-block:clamp(3rem,7vw,5rem);border-top:2px solid var(--aubergine)}
+.jeu--vert{background:var(--chloro)}
+.jeu--fin{background:var(--aubergine);color:var(--papier)}
+.jeu h2{font-family:var(--titre);font-weight:800;font-stretch:75%;font-size:clamp(2.25rem,1.5rem + 3vw,3.75rem);line-height:.95;margin:0 0 .5em}
+.consigne{max-width:40rem;margin:0 0 2rem}
+.bouton{font:inherit;font-weight:750;font-size:1.0625rem;cursor:pointer;border:2px solid var(--aubergine);background:var(--aubergine);color:var(--papier);padding:.875rem 1.5rem;min-height:3rem}
+.bouton:hover{background:#3d1d52}
+.bouton--vert{background:var(--chloro);color:var(--aubergine)}
+.bouton--vert:hover{background:#18a85d}
+.bouton--rouge{background:var(--betterave);color:#fff;border-color:var(--aubergine)}
+.bouton--rouge:hover{background:#b81a55}
+.quiz{max-width:40rem;background:#fff;border:2px solid var(--aubergine);box-shadow:.5rem .5rem 0 var(--betterave);padding:clamp(1.25rem,3vw,2rem)}
+.quiz__rang{margin:0 0 .5rem;font-weight:650;font-size:.9375rem}
+.quiz__rang:empty{display:none}
+.quiz__produit{font-family:var(--titre);font-weight:800;font-stretch:75%;font-size:clamp(1.75rem,1.3rem + 1.8vw,2.5rem);line-height:1.05;margin:0 0 1.5rem;text-wrap:balance}
+.quiz__produit:empty{display:none}
+.quiz__choix{display:flex;flex-wrap:wrap;gap:.75rem}
+.quiz__choix .bouton{flex:1 1 10rem}
+.quiz__reponse{margin:0}
+.quiz__reponse--juste,.quiz__reponse--faux{padding:1rem 1.125rem;margin:0 0 1.25rem;border-left:.5rem solid}
+.quiz__reponse--juste{background:#dcf5e7;border-color:var(--chloro)}
+.quiz__reponse--faux{background:#fbe1eb;border-color:var(--betterave)}
+.quiz__reponse p{margin:.375rem 0 0}
+.quiz__score{font-family:var(--titre);font-weight:800;font-stretch:75%;font-size:clamp(2.5rem,1.6rem + 3.5vw,4rem);line-height:1;margin:0 0 .5rem}
+.quiz__fin p{max-width:34rem}
+.paires{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(.5rem,1.5vw,.875rem);max-width:52rem}
+.carte{position:relative;font:inherit;cursor:pointer;aspect-ratio:4/3;min-height:5.5rem;border:2px solid var(--aubergine);padding:.5rem;display:grid;place-items:center;text-align:center;line-height:1.2;font-weight:700;font-size:clamp(.8125rem,.7rem + .45vw,1rem);box-shadow:.25rem .25rem 0 var(--aubergine);transition:transform .15s ease}
+.carte--animal{background:var(--aubergine);color:var(--papier)}
+.carte--vegetal{background:var(--papier);color:var(--aubergine)}
+.carte__dos{font-family:var(--titre);font-weight:800;font-size:2.25rem}
+.carte__face{display:none}
+.carte--ouverte .carte__dos{display:none}
+.carte--ouverte .carte__face{display:block}
+.carte--ouverte{transform:translateY(-2px)}
+.carte--trouvee{background:var(--curcuma);color:var(--aubergine);cursor:default;box-shadow:none}
+.carte:disabled{opacity:1}
+.paires__compte{font-weight:700;margin:0 0 1rem}
+.paires__annonce{min-height:1.6em;font-weight:650;margin:1rem 0 0;max-width:40rem}
+.paires__fin{margin-top:2rem;max-width:40rem;background:var(--papier);border:2px solid var(--aubergine);box-shadow:.5rem .5rem 0 var(--betterave);padding:clamp(1.25rem,3vw,2rem)}
+.paires__liste{padding-left:1.25rem;margin:0 0 1.5rem}
+.paires__liste li{margin-bottom:.25rem}
+.jeu--fin a{color:var(--papier)}
+@media (max-width:34rem){.paires{grid-template-columns:repeat(2,minmax(0,1fr))}.carte{aspect-ratio:auto;min-height:5rem}}
+@media (prefers-reduced-motion:reduce){.carte{transition:none}}
+</style>
+</head>
+<body>
+<header class="tete">
+  <div class="cadre">
+    <a class="tete__nom" href="./">Compteur vegan</a>
+    <h1>Deux petits jeux</h1>
+    <p class="chapo">Pour tester ce que tu sais, ou pour faire jouer quelqu'un qui n'est pas encore vegan. Trois minutes chacun.</p>
+    <nav class="jeux-nav" aria-label="Les jeux">
+      <a href="#vegan-ou-pas">Vegan ou pas&nbsp;?</a>
+      <a href="#remplacants">Les bons remplaçants</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="jeu" id="vegan-ou-pas" aria-labelledby="titre-quiz">
+    <div class="cadre">
+      <h2 id="titre-quiz">Vegan ou pas&nbsp;?</h2>
+      <p class="consigne">Dix produits, un par un. Pour chacun, dis s'il est vegan. Certains pièges sont cachés dans les étiquettes.</p>
+      <div class="quiz" id="quiz">
+        <p class="quiz__rang" id="quiz-rang"></p>
+        <p class="quiz__produit" id="quiz-produit"></p>
+        <div class="quiz__choix" id="quiz-choix">
+          <button class="bouton bouton--vert" id="quiz-oui" type="button">Vegan</button>
+          <button class="bouton bouton--rouge" id="quiz-non" type="button">Pas vegan</button>
+        </div>
+        <div class="quiz__reponse" id="quiz-reponse" role="status" aria-live="polite"></div>
+        <button class="bouton" id="quiz-suite" type="button" hidden>Produit suivant</button>
+        <div class="quiz__fin" id="quiz-fin" hidden>
+          <p class="quiz__score" id="quiz-score"></p>
+          <p id="quiz-mot"></p>
+          <button class="bouton" id="quiz-rejouer" type="button">Rejouer avec d'autres produits</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="jeu jeu--vert" id="remplacants" aria-labelledby="titre-paires">
+    <div class="cadre">
+      <h2 id="titre-paires">Les bons remplaçants</h2>
+      <p class="consigne">Retourne les cartes deux par deux et associe chaque produit animal à ce qui le remplace en cuisine. Les cartes violettes sont les produits animaux, les cartes claires les remplaçants.</p>
+      <p class="paires__compte" id="paires-compte" aria-live="polite"></p>
+      <div class="paires" id="paires"></div>
+      <p class="paires__annonce" id="paires-annonce" role="status" aria-live="polite"></p>
+      <div class="paires__fin" id="paires-fin" hidden>
+        <p class="quiz__score" id="paires-score"></p>
+        <ul class="paires__liste" id="paires-liste"></ul>
+        <button class="bouton" id="paires-rejouer" type="button">Rejouer</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="jeu jeu--fin">
+    <div class="cadre">
+      <h2>Et maintenant&nbsp;?</h2>
+      <p>Tu es vegan&nbsp;? <a href="./#bulletin">Compte-toi dans le compteur</a>. Pas encore&nbsp;? <a href="./#commencer">Commence ici</a>, ou essaie <a href="./#defi">le défi 30 jours</a>. Pour savoir en magasin si un produit est vegan, l'appli gratuite 321 Vegan scanne son code-barres.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="pied">
+  <div class="cadre">
+    <p>Site indépendant, tenu à titre personnel par Lucas Delrue. Il n'a aucun lien officiel avec L214 ni avec Anonymous for the Voiceless.</p>
+    <p><a href="./#mentions">Mentions légales</a>. Contact&nbsp;: <a href="mailto:vegancompteur@gmail.com">vegancompteur@gmail.com</a>.</p>
+  </div>
+</footer>
+<script>
+(function () {
+  "use strict";
+  var INSECABLE = String.fromCharCode(160);
+  function $(id) { return document.getElementById(id); }
+  function melanger(t) {
+    for (var i = t.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var x = t[i]; t[i] = t[j]; t[j] = x; }
+    return t;
+  }
+
+  /* ---------- Vegan ou pas ? ---------- */
+  var PRODUITS = [
+    ["La gélatine des bonbons", false, "La gélatine est faite avec la peau et les os de cochons ou de bovins. Les bonbons vegan utilisent de l'agar-agar ou de la pectine de fruits."],
+    ["Le carmin (E120), le colorant rouge", false, "Le carmin est fabriqué avec des cochenilles, de petits insectes qu'on fait sécher et qu'on écrase. On le trouve dans des yaourts, des bonbons, du rouge à lèvres."],
+    ["Le miel", false, "Le miel est produit par les abeilles pour se nourrir l'hiver. L'apiculture les exploite : on le leur prend, souvent en le remplaçant par du sirop de sucre."],
+    ["Le lait d'avoine", true, "Fait d'avoine et d'eau, il remplace le lait de vache dans le café, les gâteaux et les sauces."],
+    ["Le tofu", true, "C'est du lait de soja caillé puis pressé, comme on fait un fromage. Il apporte beaucoup de protéines."],
+    ["Une baguette de tradition française", true, "La loi n'autorise que la farine, l'eau, le sel, la levure ou le levain. Pas de beurre, pas de lait, pas d'œuf."],
+    ["Le shellac (E904), qui fait briller les bonbons et certains fruits", false, "Le shellac vient d'une sécrétion de la cochenille laque, un insecte. On le récolte sur les arbres où elle vit."],
+    ["La caséine", false, "C'est la principale protéine du lait de vache. On en trouve dans des « fromages végétaux » qui n'en sont pas vraiment, et dans certaines margarines."],
+    ["Le lactosérum (petit-lait)", false, "C'est le liquide qui reste quand on fait du fromage avec du lait. Il se cache dans des chips, des biscuits, des pains de mie."],
+    ["L'agar-agar", true, "C'est une algue rouge séchée. Elle remplace la gélatine pour faire prendre les desserts et les bonbons."],
+    ["Le seitan", true, "C'est le gluten du blé, pétri et cuit. Sa texture ferme rappelle la viande."],
+    ["Un pull en laine", false, "La laine vient des moutons. Ils sont tondus à la chaîne, parfois blessés, et finissent à l'abattoir."],
+    ["Une ceinture en cuir", false, "Le cuir est la peau d'un animal tué, le plus souvent une vache ou un veau."],
+    ["Un foulard en soie", false, "Pour obtenir le fil de soie, on fait bouillir les chenilles du ver à soie dans leur cocon, vivantes."],
+    ["La levure maltée", true, "Ce sont des paillettes de levure séchée. Leur goût rappelle le fromage râpé, sur les pâtes ou les gratins."],
+    ["Les œufs de poules élevées en plein air", false, "Les poules restent exploitées puis abattues quand elles pondent moins. Et les poussins mâles ne pondent pas : une partie d'entre eux est encore tuée à la naissance."],
+    ["La cire d'abeille (E901)", false, "Elle est produite par les abeilles pour construire leurs rayons. On la trouve sur des bonbons, des fruits, dans des crèmes et des bougies."],
+    ["Le houmous", true, "Pois chiches, purée de sésame, citron, ail et huile d'olive : la recette de base est entièrement végétale."],
+    ["Le lait de coco", true, "C'est la pulpe de la noix de coco mixée avec de l'eau. Parfait pour les currys et les desserts."],
+    ["Le parmesan", false, "Il contient du lait, et aussi de la présure : une enzyme tirée de l'estomac de veaux tués."]
+  ];
+  var quiz = [], rang = 0, score = 0, erreurs = [];
+  function poserQuestion() {
+    var p = quiz[rang];
+    $("quiz-rang").textContent = "Produit " + (rang + 1) + " sur " + quiz.length;
+    $("quiz-produit").textContent = p[0];
+    $("quiz-reponse").textContent = "";
+    $("quiz-reponse").className = "quiz__reponse";
+    $("quiz-choix").hidden = false;
+    $("quiz-suite").hidden = true;
+  }
+  function repondre(dit) {
+    var p = quiz[rang], juste = dit === p[1];
+    if (juste) score++; else erreurs.push(p[0]);
+    var r = $("quiz-reponse");
+    r.className = "quiz__reponse " + (juste ? "quiz__reponse--juste" : "quiz__reponse--faux");
+    r.textContent = "";
+    var t = document.createElement("strong");
+    t.textContent = (juste ? "Bien vu" : "Raté") + INSECABLE + ": " + (p[1] ? "c'est vegan." : "ce n'est pas vegan.");
+    var e = document.createElement("p");
+    e.textContent = p[2];
+    r.appendChild(t); r.appendChild(e);
+    $("quiz-choix").hidden = true;
+    var suite = $("quiz-suite");
+    suite.textContent = rang + 1 < quiz.length ? "Produit suivant" : "Voir mon score";
+    suite.hidden = false;
+    suite.focus();
+  }
+  function finQuiz() {
+    $("quiz-rang").textContent = ""; $("quiz-produit").textContent = ""; $("quiz-reponse").textContent = "";
+    $("quiz-reponse").className = "quiz__reponse";
+    $("quiz-suite").hidden = true; $("quiz-choix").hidden = true;
+    $("quiz-score").textContent = score + " sur " + quiz.length;
+    $("quiz-mot").textContent = score === quiz.length ? "Parfait. Tu pourrais faire les courses les yeux fermés."
+      : score >= 7 ? "Très bien. Les pièges sont surtout dans les additifs : un œil sur les E120, E904 et E901 suffit."
+      : "Pas facile, hein ? Beaucoup de produits animaux se cachent sous des noms techniques. L'appli 321 Vegan aide en magasin.";
+    $("quiz-fin").hidden = false;
+    $("quiz-rejouer").focus();
+  }
+  function lancerQuiz() {
+    quiz = melanger(PRODUITS.slice()).slice(0, 10); rang = 0; score = 0; erreurs = [];
+    $("quiz-fin").hidden = true;
+    poserQuestion();
+  }
+  $("quiz-oui").addEventListener("click", function () { repondre(true); });
+  $("quiz-non").addEventListener("click", function () { repondre(false); });
+  $("quiz-suite").addEventListener("click", function () {
+    rang++;
+    if (rang < quiz.length) { poserQuestion(); $("quiz-oui").focus(); } else finQuiz();
+  });
+  $("quiz-rejouer").addEventListener("click", function () { lancerQuiz(); $("quiz-oui").focus(); });
+  lancerQuiz();
+
+  /* ---------- Les bons remplaçants ---------- */
+  var PAIRES = [
+    ["L'œuf, pour lier une pâte", "Graines de lin moulues et un peu d'eau"],
+    ["Le lait de vache", "Le lait d'avoine ou de soja"],
+    ["La gélatine", "L'agar-agar"],
+    ["La viande hachée", "Les protéines de soja texturées"],
+    ["La crème fraîche", "La crème de soja ou d'avoine"],
+    ["Le miel", "Le sirop d'érable ou d'agave"],
+    ["Les blancs d'œufs en neige", "L'aquafaba, le jus des pois chiches"],
+    ["Le fromage râpé", "La levure maltée"]
+  ];
+  var cartes = [], retournees = [], trouvees = 0, coups = 0, bloque = false;
+  function annoncer(t) { $("paires-annonce").textContent = t; }
+  function compte() { $("paires-compte").textContent = trouvees + " paire" + (trouvees > 1 ? "s" : "") + " sur " + PAIRES.length + ", en " + coups + " coup" + (coups > 1 ? "s" : "") + "."; }
+  function lancerPaires() {
+    var grille = $("paires");
+    grille.textContent = "";
+    cartes = []; retournees = []; trouvees = 0; coups = 0; bloque = false;
+    PAIRES.forEach(function (p, i) {
+      cartes.push({ paire: i, texte: p[0], animal: true });
+      cartes.push({ paire: i, texte: p[1], animal: false });
+    });
+    melanger(cartes);
+    cartes.forEach(function (c, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "carte " + (c.animal ? "carte--animal" : "carte--vegetal");
+      b.setAttribute("aria-label", "Carte " + (i + 1) + ", cachée");
+      var dos = document.createElement("span"); dos.className = "carte__dos"; dos.setAttribute("aria-hidden", "true"); dos.textContent = c.animal ? "?" : "+";
+      var face = document.createElement("span"); face.className = "carte__face"; face.setAttribute("aria-hidden", "true"); face.textContent = c.texte;
+      b.appendChild(dos); b.appendChild(face);
+      b.addEventListener("click", function () { retourner(i); });
+      c.el = b;
+      grille.appendChild(b);
+    });
+    $("paires-fin").hidden = true;
+    annoncer("");
+    compte();
+  }
+  function montrer(c, ouvert, i) {
+    c.el.classList.toggle("carte--ouverte", ouvert);
+    c.el.setAttribute("aria-label", ouvert ? "Carte " + (i + 1) + (c.animal ? ", produit animal : " : ", remplaçant : ") + c.texte : "Carte " + (i + 1) + ", cachée");
+  }
+  function retourner(i) {
+    var c = cartes[i];
+    if (bloque || c.trouvee || retournees.indexOf(i) >= 0) return;
+    montrer(c, true, i);
+    retournees.push(i);
+    if (retournees.length < 2) { annoncer(c.texte); return; }
+    coups++;
+    var a = cartes[retournees[0]], b = cartes[retournees[1]];
+    if (a.paire === b.paire && a.animal !== b.animal) {
+      a.trouvee = b.trouvee = true;
+      a.el.classList.add("carte--trouvee"); b.el.classList.add("carte--trouvee");
+      a.el.disabled = true; b.el.disabled = true;
+      trouvees++;
+      retournees = [];
+      annoncer("Bonne paire" + INSECABLE + ": " + PAIRES[a.paire][0] + ", remplacé par " + PAIRES[a.paire][1].charAt(0).toLowerCase() + PAIRES[a.paire][1].slice(1) + ".");
+      compte();
+      if (trouvees === PAIRES.length) finPaires();
+    } else {
+      annoncer(c.texte + ". Pas une paire.");
+      compte();
+      bloque = true;
+      setTimeout(function () {
+        montrer(a, false, retournees[0]); montrer(b, false, retournees[1]);
+        retournees = []; bloque = false;
+      }, 1300);
+    }
+  }
+  function finPaires() {
+    $("paires-score").textContent = "Gagné en " + coups + " coups" + INSECABLE + "!";
+    var ul = $("paires-liste"); ul.textContent = "";
+    PAIRES.forEach(function (p) {
+      var li = document.createElement("li");
+      var s = document.createElement("strong"); s.textContent = p[0];
+      li.appendChild(s); li.appendChild(document.createTextNode(" : " + p[1].charAt(0).toLowerCase() + p[1].slice(1) + "."));
+      ul.appendChild(li);
+    });
+    $("paires-fin").hidden = false;
+    $("paires-rejouer").focus();
+  }
+  $("paires-rejouer").addEventListener("click", function () { lancerPaires(); var p = cartes[0]; if (p) p.el.focus(); });
+  lancerPaires();
+})();
+</script>
+</body>
+</html>

@@ -419,6 +419,13 @@ a.bouton{text-decoration:none}
 .faq__reponse p{margin:0 0 .625rem}
 .faq__reponse .source{margin-top:.25rem}
 .faq__tout{max-width:24rem;margin-top:2.5rem}
+.jeux{background:var(--curcuma)}
+.jeux__liste{list-style:none;margin:2rem 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1.25rem;max-width:56rem}
+.jeux__carte{display:flex;flex-direction:column;gap:.5rem;height:100%;padding:1.25rem 1.375rem 1.375rem;background:var(--aubergine);color:var(--papier);border:2px solid var(--aubergine);box-shadow:.375rem .375rem 0 var(--betterave);text-decoration:none}
+.jeux__carte--claire{background:var(--papier);color:var(--aubergine)}
+.jeux__carte:hover .jeux__titre{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.15em}
+.jeux__titre{font-family:var(--titre);font-weight:800;font-stretch:75%;font-size:clamp(1.75rem,1.3rem + 1.6vw,2.375rem);line-height:1}
+.jeux__texte{font-weight:500;line-height:1.45}
 @media (min-width:40rem){.sommaire__liste{grid-template-columns:1fr 1fr}}
 @media (min-width:62rem){.sommaire__liste{grid-template-columns:1fr 1fr 1fr}}
 .bloc--filet > .cadre{position:relative;padding-top:clamp(3.5rem,9vw,7rem)}
@@ -808,6 +815,7 @@ a.bouton{text-decoration:none}
         <li><a href="#ensemble"><span class="sommaire__titre">Ce que le compteur dit de nous</span><span class="sommaire__texte">Nos chiffres, la carte, la courbe, le classement des parrains</span></a></li>
         <li><a href="#pourquoi"><span class="sommaire__titre">Pourquoi vegan&nbsp;?</span><span class="sommaire__texte">La viande, les œufs, le lait, la planète, la santé</span></a></li>
         <li><a href="#questions"><span class="sommaire__titre">Les questions fréquentes</span><span class="sommaire__texte">Protéines, soja, prix, fromage, enfants&nbsp;: nos réponses</span></a></li>
+        <li><a href="#jeux"><span class="sommaire__titre">Deux petits jeux</span><span class="sommaire__texte">Vegan ou pas&nbsp;? et les bons remplaçants</span></a></li>
         <li><a href="#voir"><span class="sommaire__titre">Voir la réalité</span><span class="sommaire__texte">Ce que l'emballage ne montre pas</span></a></li>
         <li><a href="#commencer"><span class="sommaire__titre">Commencer</span><span class="sommaire__texte">Le défi 30 jours, des recettes, des conseils</span></a></li>
         <li><a href="#agir"><span class="sommaire__titre">Agir près de chez toi</span><span class="sommaire__texte">L214, Anonymous for the Voiceless, les groupes locaux</span></a></li>
@@ -1225,6 +1233,17 @@ a.bouton{text-decoration:none}
         </details>
       </div>
       <a class="bouton faq__tout" href="objections.html">Toutes les réponses sur une seule page</a>
+    </div>
+  </section>
+
+  <section class="bloc jeux" id="jeux">
+    <div class="cadre">
+      <h2>Deux petits jeux</h2>
+      <p class="chapo">Pour tester ce que tu sais, ou pour faire jouer quelqu'un qui n'est pas encore vegan. Trois minutes chacun.</p>
+      <ul class="jeux__liste">
+        <li><a class="jeux__carte" href="jeux.html#vegan-ou-pas"><span class="jeux__titre">Vegan ou pas&nbsp;?</span><span class="jeux__texte">Dix produits, de la gélatine au carmin. Sauras-tu repérer ceux qui viennent des animaux&nbsp;?</span></a></li>
+        <li><a class="jeux__carte jeux__carte--claire" href="jeux.html#remplacants"><span class="jeux__titre">Les bons remplaçants</span><span class="jeux__texte">Un jeu de paires&nbsp;: retrouve ce qui remplace l'œuf, le lait, la gélatine ou le miel en cuisine.</span></a></li>
+      </ul>
     </div>
   </section>
 
