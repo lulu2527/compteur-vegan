@@ -76,7 +76,30 @@ a:hover{text-decoration-thickness:3px}
   content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;mix-blend-mode:multiply;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .16  0 0 0 0 .07  0 0 0 0 .22  0 0 0 .55 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
-.affiche > .cadre{position:relative;z-index:1}
+.affiche > .cadre{position:relative;z-index:1;padding-top:clamp(2.25rem,6vw,4.5rem)}
+.hors-page{display:none!important}
+[id]{scroll-margin-top:calc(var(--barre-h,4rem) + 1rem)}
+.barre{position:sticky;top:0;z-index:40;background:var(--papier);color:var(--aubergine);border-bottom:2px solid var(--aubergine)}
+.barre__haut{display:flex;align-items:center;gap:clamp(.75rem,2vw,1.5rem);min-height:3.5rem}
+.barre__nom{font-family:var(--titre);font-weight:800;font-stretch:75%;font-size:1.375rem;line-height:1;text-decoration:none;white-space:nowrap;color:inherit}
+.barre__pages{flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.barre__pages::-webkit-scrollbar{display:none}
+.barre__pages ul{display:flex;gap:.125rem;list-style:none;margin:0;padding:.375rem 0}
+.barre__pages a{display:block;padding:.45rem .7rem;font-weight:650;text-decoration:none;white-space:nowrap;color:inherit;border:2px solid transparent}
+.barre__pages a:hover{border-color:var(--aubergine)}
+.barre__pages a[aria-current="page"]{background:var(--aubergine);color:var(--papier)}
+.barre__insta{flex:none;font-weight:800;padding:.35rem .7rem;border:2px solid var(--aubergine);background:var(--curcuma);color:var(--aubergine);text-decoration:none;box-shadow:.2rem .2rem 0 var(--betterave);white-space:nowrap}
+.barre__insta:hover{background:#fff}
+.barre__sous{border-top:1px solid rgba(42,19,56,.25);background:var(--papier)}
+.barre__sous ul{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;list-style:none;margin:0;padding:.5rem 0;font-size:.9375rem;font-weight:600}
+.barre__sous a{color:inherit;text-decoration:none;border-bottom:2px solid transparent}
+.barre__sous a:hover,.barre__sous a[aria-current="true"]{border-bottom-color:var(--betterave)}
+@media (max-width:47.99rem){.barre__nom{display:none}.barre__sous{display:none}}
+.voisines{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;margin-top:clamp(3rem,6vw,4.5rem);padding-top:1.5rem;border-top:2px solid currentColor}
+.voisines a{display:inline-flex;flex-direction:column;gap:.2rem;text-decoration:none;color:inherit;font-weight:750;max-width:20rem}
+.voisines a span{font-weight:500;font-size:.875rem}
+.voisines a:hover strong{text-decoration:underline}
+.voisines__apres{margin-left:auto;text-align:right}
 .menu{display:flex;align-items:baseline;justify-content:space-between;gap:1.5rem;padding-block:1.25rem clamp(2rem,6vw,4.5rem)}
 .menu__nom{font-family:var(--titre);font-weight:800;font-stretch:75%;font-size:1.5rem;line-height:1;text-decoration:none;white-space:nowrap}
 .menu ul{display:none;list-style:none;margin:0;padding:0;gap:clamp(1.125rem,2.4vw,1.75rem);font-weight:600}
@@ -288,7 +311,7 @@ a.bouton{text-decoration:none}
 @media (min-width:62rem){
   .affiche{--fit:calc((min(100vw,74rem) - 35rem) / .44)}
   .affiche__grille{grid-template-columns:minmax(0,1.25fr) minmax(21rem,25rem)}
-  .affiche__compte{align-self:start;position:sticky;top:1.5rem}
+  .affiche__compte{align-self:start;position:sticky;top:calc(var(--barre-h,4rem) + 1.5rem)}
   .compte__nombre{font-size:max(5rem,min(19rem,calc(var(--fit) / var(--len,1))))}
   .fonctionnement__grille{grid-template-columns:repeat(2,minmax(0,1fr))}
   .bulletin{margin-bottom:.5rem}
@@ -504,22 +527,29 @@ a.bouton{text-decoration:none}
 <body>
 <a class="passer" href="#compteur">Aller au compteur</a>
 
+<div class="barre" id="barre">
+  <div class="cadre barre__haut">
+    <a class="barre__nom" href="#haut">Compteur vegan</a>
+    <nav class="barre__pages" aria-label="Les pages du site">
+      <ul>
+        <li><a href="#haut" data-page="accueil">Accueil</a></li>
+        <li><a href="#chiffres" data-page="chiffres">Les chiffres</a></li>
+        <li><a href="#pourquoi" data-page="pourquoi">Pourquoi vegan</a></li>
+        <li><a href="#voir" data-page="agir">Agir</a></li>
+        <li><a href="#depliant" data-page="imprimer">Imprimer</a></li>
+        <li><a href="#instagram" data-page="partager">Partager</a></li>
+        <li><a href="#fonctionnement" data-page="donnees">Tes données</a></li>
+      </ul>
+    </nav>
+    <a class="barre__insta" href="https://www.instagram.com/vegancompteur/" target="_blank" rel="noopener">Instagram<span class="sr"> @vegancompteur (nouvel onglet)</span></a>
+  </div>
+  <nav class="barre__sous" id="barre-sous" aria-label="Dans cette page" hidden>
+    <div class="cadre"><ul id="barre-sous-liste"></ul></div>
+  </nav>
+</div>
+
 <header class="affiche" id="haut">
   <div class="cadre">
-    <nav class="menu" aria-label="Sections de la page">
-      <a class="menu__nom" href="#haut">Compteur vegan</a>
-      <ul>
-        <li><a href="#sommaire">Sommaire</a></li>
-        <li><a href="#pourquoi">Pourquoi vegan</a></li>
-        <li><a href="#questions">Questions</a></li>
-        <li><a href="#voir">Voir la réalité</a></li>
-        <li class="menu__large"><a href="#depliant">Imprimer</a></li>
-        <li class="menu__large"><a href="#partager">Partager</a></li>
-        <li class="menu__large"><a href="#fonctionnement">Tes données</a></li>
-        <li><a class="menu__insta-lien" href="https://www.instagram.com/vegancompteur/" target="_blank" rel="noopener">Instagram<span class="sr"> @vegancompteur (nouvel onglet)</span></a></li>
-      </ul>
-      <a class="menu__insta" href="https://www.instagram.com/vegancompteur/" target="_blank" rel="noopener">@vegancompteur<span class="sr"> sur Instagram (nouvel onglet)</span></a>
-    </nav>
 
     <div class="affiche__grille">
       <div class="affiche__compte">
@@ -829,7 +859,7 @@ a.bouton{text-decoration:none}
 
   <nav class="sommaire" id="sommaire" aria-labelledby="sommaire-titre">
     <div class="cadre">
-      <h2 class="sommaire__h2" id="sommaire-titre">Sommaire</h2>
+      <h2 class="sommaire__h2" id="sommaire-titre">Le site, page par page</h2>
       <ul class="sommaire__liste">
         <li><a href="#bulletin"><span class="sommaire__titre">Te compter</span><span class="sommaire__texte">Entrer dans le compteur, ta carte vegan et ta carte de membre</span></a></li>
         <li><a href="#abattus"><span class="sommaire__titre">Pendant ta visite</span><span class="sommaire__texte">Les animaux tués en France et dans le monde, en direct</span></a></li>
@@ -1574,6 +1604,102 @@ a.bouton{text-decoration:none}
 <script>
 (function () {
   "use strict";
+  // Le site est découpé en pages : chaque page regroupe des parties de ce document.
+  var PAGES = [
+    { id: "accueil", titre: "Accueil", parts: ["haut", "abattus", "sommaire"], sous: [["bulletin", "Te compter"], ["abattus", "Pendant ta visite"], ["sommaire", "Le site, page par page"]] },
+    { id: "chiffres", titre: "Les chiffres", parts: ["chiffres", "ensemble"], sous: [["chiffres", "Les chiffres, avec leurs sources"], ["ensemble", "Ce que le compteur dit de nous"]] },
+    { id: "pourquoi", titre: "Pourquoi vegan", parts: ["pourquoi", "questions", "jeux"], sous: [["pourquoi", "Pourquoi vegan ?"], ["questions", "Les questions fréquentes"], ["jeux", "Deux petits jeux"]] },
+    { id: "agir", titre: "Agir", parts: ["voir", "commencer", "agir"], sous: [["voir", "Voir la réalité"], ["commencer", "Commencer"], ["defi", "Le défi 30 jours"], ["agir", "Agir près de chez toi"]] },
+    { id: "imprimer", titre: "Imprimer", parts: ["depliant"], sous: [["depliant", "Les dépliants"], ["flowchart", "Le flowchart"], ["etiquette", "L'étiquette"]] },
+    { id: "partager", titre: "Partager", parts: ["instagram", "partager"], sous: [["instagram", "Instagram"], ["partager", "Partager le site"]] },
+    { id: "donnees", titre: "Tes données", parts: ["fonctionnement", "mentions"], sous: [["fonctionnement", "Tes données"], ["mentions", "Mentions légales"]] }
+  ];
+  var TITRE = document.title, parId = {}, courante = null;
+  PAGES.forEach(function (p) { p.parts.forEach(function (id) { if (document.getElementById(id)) parId[id] = p; }); });
+  function lien(p) { return "#" + (p.id === "accueil" ? "haut" : p.parts[0]); }
+  function pageDe(el) {
+    while (el && el !== document.body) { if (el.id && parId[el.id]) return parId[el.id]; el = el.parentElement; }
+    return null;
+  }
+  // En bas de chaque page : la page d'avant et la page d'après
+  PAGES.forEach(function (p, i) {
+    var dernier = document.getElementById(p.parts[p.parts.length - 1]);
+    if (!dernier) return;
+    var hote = dernier.querySelector(".cadre") || dernier;
+    var nav = document.createElement("nav");
+    nav.className = "voisines"; nav.setAttribute("aria-label", "Pages voisines");
+    [[PAGES[i - 1], "Page précédente", "voisines__avant"], [PAGES[i + 1], "Page suivante", "voisines__apres"]].forEach(function (v) {
+      if (!v[0]) return;
+      var a = document.createElement("a"); a.href = lien(v[0]); a.className = v[2];
+      var t = document.createElement("span"); t.textContent = v[1];
+      var n = document.createElement("strong"); n.textContent = v[0].titre;
+      a.appendChild(t); a.appendChild(n); nav.appendChild(a);
+    });
+    hote.appendChild(nav);
+  });
+  function montrer(p) {
+    if (p === courante) return;
+    courante = p;
+    PAGES.forEach(function (q) { q.parts.forEach(function (id) { var el = document.getElementById(id); if (el) el.classList.toggle("hors-page", q !== p); }); });
+    var liens = document.querySelectorAll(".barre__pages a");
+    for (var i = 0; i < liens.length; i++) {
+      if (liens[i].getAttribute("data-page") === p.id) liens[i].setAttribute("aria-current", "page"); else liens[i].removeAttribute("aria-current");
+    }
+    var liste = document.getElementById("barre-sous-liste");
+    liste.textContent = "";
+    p.sous.forEach(function (s) {
+      if (!document.getElementById(s[0])) return;
+      var li = document.createElement("li"), a = document.createElement("a");
+      a.href = "#" + s[0]; a.textContent = s[1]; li.appendChild(a); liste.appendChild(li);
+    });
+    document.getElementById("barre-sous").hidden = liste.children.length < 2;
+    document.title = p.id === "accueil" ? TITRE : p.titre + " | Compteur vegan";
+    var courant = document.querySelector('.barre__pages a[aria-current="page"]');
+    if (courant && courant.scrollIntoView) { var b = courant.parentNode.parentNode.parentNode; b.scrollLeft = Math.max(0, courant.offsetLeft - 16); }
+    mesurer();
+  }
+  function aller(defiler) {
+    var h = location.hash.slice(1), el = null;
+    // Les retours des liens e-mail (#access_token=…) restent sur l'accueil
+    if (h && h.indexOf("=") < 0) { try { el = document.getElementById(decodeURIComponent(h)); } catch (e) {} }
+    var p = el ? pageDe(el) : null;
+    if (!p) { montrer(courante || PAGES[0]); return; }
+    var change = p !== courante;
+    montrer(p);
+    if (!defiler) return;
+    var doux = !change && !window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "smooth" : "instant";
+    if (el.id === p.parts[0] || el.id === "haut") window.scrollTo({ top: 0, behavior: doux });
+    else el.scrollIntoView({ block: "start", behavior: doux });
+  }
+  window.montrerPageDe = function (el) { var p = pageDe(el); if (p) montrer(p); };
+  window.addEventListener("hashchange", function () { aller(true); });
+  // Les liens internes : on change de page nous-mêmes, sans le saut du navigateur
+  document.addEventListener("click", function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a) return;
+    var href = a.getAttribute("href");
+    if (href.length < 2 || !document.getElementById(decodeURIComponent(href.slice(1)))) return;
+    e.preventDefault();
+    if (href !== location.hash) history.pushState(null, "", href);
+    window.dispatchEvent(new HashChangeEvent("hashchange"));
+    var cible = document.getElementById(decodeURIComponent(href.slice(1)));
+    if (cible && cible.tabIndex < 0 && !/^(A|BUTTON|INPUT|SELECT|TEXTAREA|DETAILS|SUMMARY)$/.test(cible.tagName)) { cible.setAttribute("tabindex", "-1"); }
+    if (cible) cible.focus({ preventScroll: true });
+  });
+  window.addEventListener("popstate", function () { aller(true); });
+  // La hauteur de la barre, pour que les titres ne passent pas dessous
+  var barre = document.getElementById("barre");
+  function mesurer() { document.documentElement.style.setProperty("--barre-h", barre.offsetHeight + "px"); }
+  window.addEventListener("resize", mesurer);
+  aller(false);
+  mesurer();
+  if (location.hash.length > 1 && location.hash.indexOf("=") < 0) requestAnimationFrame(function () { aller(true); });
+})();
+</script>
+<script>
+(function () {
+  "use strict";
   var boite = document.getElementById("musique");
   var bouton = document.getElementById("bouton-musique");
   var action = document.getElementById("musique-action");
@@ -1849,7 +1975,7 @@ a.bouton{text-decoration:none}
     bouton.addEventListener("click", function (e) {
       e.preventDefault();
       window.scrollTo({ top: 0, behavior: mouvementReduit ? "auto" : "smooth" });
-      var nom = document.querySelector(".menu__nom");
+      var nom = document.querySelector(".barre__nom");
       if (nom) nom.focus({ preventScroll: true });
       if (history.replaceState) history.replaceState(null, "", location.pathname + location.search);
     });
@@ -3357,6 +3483,7 @@ a.bouton{text-decoration:none}
       }).then(function () {
         afficherEtat(true);
         lireTotal();
+        if (window.montrerPageDe) window.montrerPageDe($("bulletin"));
         $("bulletin").scrollIntoView({ behavior: mouvementReduit ? "auto" : "smooth", block: "start" });
       }).catch(function (e) {
         erreur("defi-form-erreur", messageInscription(e));
