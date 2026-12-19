@@ -1915,6 +1915,7 @@ a.bouton{text-decoration:none}
     var avant = total;
     total = n;
     if (avant !== null && n > avant) { for (var c = avant + 1; c <= n; c++) if (estCap(c)) { lireCaps(); break; } }
+    if (capsLus.length) afficherFete(capsLus);
     ecrirePhrase(n);
     preparerImage();
     if (options.compterDepuisZero && n > 0 && !mouvementReduit) {
@@ -2016,14 +2017,16 @@ a.bouton{text-decoration:none}
     }
     requestAnimationFrame(pas);
   }
-  var dernierCap = null;
+  var dernierCap = null, capsLus = [];
   function afficherFete(caps) {
+    capsLus = caps;
     var dernier = caps.length ? caps[caps.length - 1] : null;
     if (!dernier || typeof dernier.cap !== "number") { $("fete").hidden = true; return; }
     var quand = new Date(dernier.le);
     // La fête reste affichée une semaine après le cap
-    if (isNaN(quand) || Date.now() - quand.getTime() > 7 * 86400000) { $("fete").hidden = true; return; }
-    $("fete-titre").textContent = "On est " + chiffres(dernier.cap) + INSECABLE + "!";
+    // La fête dure 3 jours, et s'efface dès que le compteur est allé bien au-delà du cap
+    if (isNaN(quand) || Date.now() - quand.getTime() > 3 * 86400000 || (typeof total === "number" && total > dernier.cap * 1.5)) { $("fete").hidden = true; return; }
+    $("fete-titre").textContent = (typeof total === "number" && total > dernier.cap ? "Cap des " + chiffres(dernier.cap) + " passé" : "On est " + chiffres(dernier.cap)) + INSECABLE + "!";
     $("fete-texte").textContent = "Le " + rangTexte(dernier.cap) + " vegan est entré dans le compteur le " + quand.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }) + ". Merci à chacune et à chacun.";
     $("fete").hidden = false;
     if (dernierCap !== dernier.cap) {
