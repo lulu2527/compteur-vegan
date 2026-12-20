@@ -456,6 +456,15 @@ a.bouton{text-decoration:none}
 .bloc--filet > .cadre{position:relative;padding-top:clamp(3.5rem,9vw,7rem)}
 .bloc--filet > .cadre::before{content:"";position:absolute;top:0;left:clamp(1.25rem,4vw,3rem);right:clamp(1.25rem,4vw,3rem);border-top:2px solid var(--aubergine)}
 .agir .chapo{margin-bottom:1.75rem}
+.agir__une{display:grid;gap:1rem;align-items:center;margin:0 0 2.25rem;padding:1.25rem 1.5rem 1.375rem;background:var(--curcuma);border:2px solid var(--aubergine);box-shadow:.5rem .5rem 0 var(--betterave);max-width:46rem}
+@media (min-width:48rem){.agir__une{grid-template-columns:minmax(0,1fr) auto}}
+.agir__une-ville{margin:0;font-weight:750}
+.agir__une h3{font-family:var(--titre);font-weight:800;font-stretch:75%;font-size:clamp(1.75rem,1.3rem + 1.8vw,2.5rem);line-height:1;margin:.25rem 0 .5rem}
+.agir__une p{margin:0}
+.agir__une-lien{display:inline-block;padding:.75rem 1.125rem;background:var(--aubergine);color:var(--papier);font-weight:750;text-decoration:none;border:2px solid var(--aubergine);white-space:nowrap}
+.agir__une-lien:hover{background:var(--papier);color:var(--aubergine)}
+.insta__ami{margin:1.25rem 0 0;font-weight:600}
+.insta__ami a{font-weight:750}
 .agir__choix{max-width:24rem}
 .agir__choix label{display:block;font-weight:650;margin-bottom:.375rem}
 .agir select{display:block;width:100%;font:inherit;font-weight:500;padding:.75rem .9rem;border:2px solid var(--aubergine);border-radius:0;background:#fff;color:var(--aubergine)}
@@ -1380,6 +1389,14 @@ a.bouton{text-decoration:none}
     <div class="cadre">
       <h2>Agir près de chez toi</h2>
       <p class="chapo">Trois réseaux pour passer à l'action, et les groupes de ton département que le site connaît.</p>
+      <aside class="agir__une" aria-labelledby="arras-titre">
+        <div>
+          <p class="agir__une-ville">À Arras, dans le Pas-de-Calais</p>
+          <h3 id="arras-titre">Arras Veggie Day</h3>
+          <p>Le rendez-vous vegan d'Arras. Suis le compte pour connaître les prochaines dates et venir les rencontrer.</p>
+        </div>
+        <a class="agir__une-lien" href="https://www.instagram.com/arrasveggieday/" target="_blank" rel="noopener noreferrer">@arrasveggieday sur Instagram<span class="sr"> (nouvel onglet)</span></a>
+      </aside>
       <div class="agir__choix">
         <label for="agir-dep">Ton département</label>
         <select id="agir-dep" class="choix-dep"><option value="">Choisis</option></select>
@@ -1494,6 +1511,7 @@ a.bouton{text-decoration:none}
       <div>
         <h2>Suis le compteur sur Instagram</h2>
         <p class="chapo">Les nouveaux caps, les chiffres de la semaine, les dépliants et les stands. Et pour nous écrire, un message privé suffit.</p>
+        <p class="insta__ami">Suis aussi <a href="https://www.instagram.com/arrasveggieday/" target="_blank" rel="noopener noreferrer">@arrasveggieday<span class="sr"> (nouvel onglet)</span></a>, le rendez-vous vegan d'Arras.</p>
       </div>
       <a class="insta__bouton" href="https://www.instagram.com/vegancompteur/" target="_blank" rel="noopener"><span class="insta__compte">@vegancompteur</span><span class="insta__action">Suivre sur Instagram<span class="sr"> (nouvel onglet)</span></span></a>
     </div>
@@ -1803,7 +1821,9 @@ a.bouton{text-decoration:none}
   PAYS.forEach(function (p) { NOM_PAYS[p[0]] = p[1]; });
   var BADGES = [[5, "Ambassadeur"], [20, "Phare"]];
   // Groupes locaux connus, par département : "49": [["Nom du groupe", "https://lien"]]
-  var GROUPES_LOCAUX = {};
+  var GROUPES_LOCAUX = {
+    "62": [["Arras Veggie Day, sur Instagram", "https://www.instagram.com/arrasveggieday/"]]
+  };
 
   // Arrivé par un lien personnel (?p=code) : on retient le code pour l'inscription.
   (function () {
