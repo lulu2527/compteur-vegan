@@ -166,7 +166,7 @@ a:hover{text-decoration-thickness:3px}
 .bulletin p{margin:0 0 .875rem}
 .bulletin p:last-child{margin-bottom:0}
 .bulletin label{display:block;font-weight:650;margin-bottom:.375rem}
-.bulletin input[type=email],.bulletin input[type=text],.bulletin input[type=date]{
+.bulletin input[type=email],.bulletin input[type=text],.bulletin input[type=date],.bulletin .code input{
   display:block;width:100%;font:inherit;font-weight:500;
   padding:.8rem .9rem;border:2px solid var(--aubergine);border-radius:0;
   background:#fff;color:var(--aubergine);
@@ -195,6 +195,12 @@ a.bouton{text-decoration:none}
 .aide{font-size:.9375rem;line-height:1.45;margin-top:.875rem !important}
 .erreur{font-weight:650;color:#A3123F;margin:.5rem 0 0 !important}
 .info{font-weight:650;border-left:.375rem solid var(--chloro);padding-left:.75rem;margin:0 4.25rem 1rem 0 !important}
+.code{margin-top:1.125rem;padding-top:1rem;border-top:2px solid var(--aubergine)}
+.code label{display:block;font-weight:700;margin-bottom:.375rem}
+.code__ligne{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.5rem;align-items:stretch}
+.bulletin .code input{font-size:1.375rem;font-weight:750;letter-spacing:.3em;text-align:center}
+.code .bouton{margin-top:0;width:auto;padding-left:1.25rem;padding-right:1.25rem}
+.suggestion{margin:.5rem 0 0;font-weight:650}
 .actions{list-style:none;margin:1.125rem 0 0;padding:0;display:grid;gap:.5rem;font-size:.9375rem}
 .confirmation{margin-top:1.125rem;padding-top:1.125rem;border-top:2px solid var(--aubergine)}
 .suite{margin-top:1.375rem;padding-top:1.125rem;border-top:2px solid var(--aubergine)}
@@ -643,6 +649,7 @@ a.bouton{text-decoration:none}
           <label for="email">Adresse e-mail</label>
           <input id="email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="prenom@exemple.fr" required aria-describedby="email-aide">
           <label class="accord" id="formulaire-accord"><input id="accord" type="checkbox" required><span>J'ai au moins 15&nbsp;ans, et j'accepte que mon adresse e-mail, et les informations facultatives si je les remplis, soient gardées dans une base privée, comme expliqué dans <a href="#fonctionnement">Tes données</a>.</span></label>
+          <p class="suggestion" id="email-suggestion" hidden>Tu voulais dire <button class="lien" id="bouton-suggestion" type="button"></button>&nbsp;?</p>
           <p class="erreur" id="formulaire-erreur" role="alert" hidden></p>
           <div class="robot" id="robot"></div>
           <button class="bouton" id="bouton-envoyer" type="submit">Je suis vegan, compte-moi</button>
@@ -656,7 +663,15 @@ a.bouton{text-decoration:none}
         <div id="etat-envoye" hidden>
           <h2>Regarde ta boîte mail</h2>
           <p>Un lien est parti vers <strong id="envoye-email"></strong>. <span id="envoye-suite">Clique dessus pour entrer dans le compteur.</span></p>
-          <p class="aide">Rien reçu au bout de deux minutes&nbsp;? Regarde dans les indésirables.</p>
+          <form class="code" id="form-code" novalidate>
+            <label for="code-otp">Tu as un code à 6 chiffres dans le mail&nbsp;? Tape-le ici&nbsp;:</label>
+            <div class="code__ligne">
+              <input id="code-otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="123456" aria-describedby="code-erreur">
+              <button class="bouton" id="bouton-code" type="submit">Valider</button>
+            </div>
+            <p class="erreur" id="code-erreur" role="alert" hidden></p>
+          </form>
+          <p class="aide">Le mail vient de «&nbsp;Compteur vegan&nbsp;». Rien reçu au bout de deux minutes&nbsp;? Regarde dans les indésirables (ou «&nbsp;Spam&nbsp;»), et sur Gmail dans l'onglet Promotions. Si tu demandes un nouveau lien, seul le dernier mail reçu marche.</p>
           <div class="robot" id="robot-2"></div>
           <ul class="actions">
             <li><button class="lien" id="bouton-renvoyer" type="button" disabled>Renvoyer le lien</button></li>
@@ -3064,7 +3079,7 @@ a.bouton{text-decoration:none}
 
   if (erreurLien) {
     dire(erreurLien === "otp_expired"
-      ? "Ce lien a expiré ou a déjà servi. Demande-en un nouveau ci-dessous."
+      ? "Ce lien a expiré ou a déjà servi. Certaines messageries ouvrent les liens avant toi pour les vérifier. Demande-en un nouveau ci-dessous, et si le mail contient un code, tape-le plutôt que de cliquer."
       : "Ce lien n'a pas fonctionné. Demande-en un nouveau ci-dessous.");
     history.replaceState(null, "", location.pathname + location.search);
   }
@@ -3159,9 +3174,49 @@ a.bouton{text-decoration:none}
     monterRobot("robot-2");
   }
 
+  // Fautes de frappe courantes dans le domaine de l'adresse.
+  var DOMAINES_FAUX = {
+    "gmail.col": "gmail.com", "gmail.con": "gmail.com", "gmail.co": "gmail.com", "gmail.cm": "gmail.com", "gmail.om": "gmail.com",
+    "gmail.fr": "gmail.com", "gmial.com": "gmail.com", "gmai.com": "gmail.com", "gmal.com": "gmail.com", "gamil.com": "gmail.com",
+    "gmaill.com": "gmail.com", "gnail.com": "gmail.com", "gmail.comm": "gmail.com", "gemail.com": "gmail.com",
+    "hotmial.com": "hotmail.com", "hotmal.com": "hotmail.com", "hotmail.con": "hotmail.com", "hotmail.co": "hotmail.com", "hotmai.com": "hotmail.com",
+    "hotmial.fr": "hotmail.fr", "hotmal.fr": "hotmail.fr", "hotmai.fr": "hotmail.fr", "hotmail.fe": "hotmail.fr", "hotmail.ft": "hotmail.fr",
+    "yahoo.con": "yahoo.com", "yaho.fr": "yahoo.fr", "yahou.fr": "yahoo.fr", "yahoo.fe": "yahoo.fr",
+    "outlok.fr": "outlook.fr", "outlook.fe": "outlook.fr", "outlok.com": "outlook.com", "outlook.con": "outlook.com",
+    "orange.fe": "orange.fr", "orage.fr": "orange.fr", "wanado.fr": "wanadoo.fr", "laposte.fr": "laposte.net",
+    "icloud.fr": "icloud.com", "iclou.com": "icloud.com", "live.fe": "live.fr", "free.fe": "free.fr", "sfr.fe": "sfr.fr"
+  };
+  var suggestionVue = "";
+  function suggererAdresse(adresse) {
+    var i = adresse.lastIndexOf("@");
+    if (i < 1) return "";
+    var domaine = adresse.slice(i + 1).toLowerCase();
+    return DOMAINES_FAUX[domaine] ? adresse.slice(0, i + 1) + DOMAINES_FAUX[domaine] : "";
+  }
+  $("bouton-suggestion").addEventListener("click", function () {
+    $("email").value = $("bouton-suggestion").textContent;
+    $("email-suggestion").hidden = true; suggestionVue = "";
+    erreur("formulaire-erreur", "");
+    $("email").focus();
+  });
+  $("email").addEventListener("input", function () { $("email-suggestion").hidden = true; });
+
   $("etat-formulaire").addEventListener("submit", function (ev) {
     ev.preventDefault();
     var champ = $("email"), adresse = champ.value.trim(), bouton = $("bouton-envoyer"), donnees = null;
+    var proposee = suggererAdresse(adresse);
+    if (/@(exemple[.]fr|example[.]com)$/i.test(adresse)) {
+      erreur("formulaire-erreur", "prenom@exemple.fr n'est qu'un exemple. Écris ta vraie adresse e-mail.");
+      champ.focus(); return;
+    }
+    if (proposee && suggestionVue !== adresse) {
+      suggestionVue = adresse;
+      $("bouton-suggestion").textContent = proposee;
+      $("email-suggestion").hidden = false;
+      erreur("formulaire-erreur", "Vérifie la fin de ton adresse. Si elle est juste, appuie à nouveau sur le bouton.");
+      return;
+    }
+    $("email-suggestion").hidden = true;
     if (!modeReconnexion) oublierDefiDemande();
     erreur("formulaire-erreur", ""); dire("");
     if (!modeReconnexion) {
@@ -3200,6 +3255,25 @@ a.bouton{text-decoration:none}
       erreur("envoye-erreur", messageEnvoi(e));
       majBoutons();
     });
+  });
+
+  $("form-code").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var code = $("code-otp").value.replace(/[^0-9]/g, ""), bouton = $("bouton-code");
+    var adresse = emailEnAttente || (dernierEnvoi && dernierEnvoi.adresse);
+    erreur("code-erreur", "");
+    if (code.length < 6) { erreur("code-erreur", "Le code fait 6 chiffres. Recopie-le depuis le mail."); $("code-otp").focus(); return; }
+    if (!adresse) { erreur("code-erreur", "Redemande un mail avec ton adresse, puis tape le code."); return; }
+    occupe(bouton, true, "Vérification…");
+    sb.auth.verifyOtp({ email: adresse, token: code, type: "email" }).then(function (r) {
+      if (r.error) throw r.error;
+      $("code-otp").value = "";
+    }).catch(function (e) {
+      var c = (e && e.code) || "";
+      erreur("code-erreur", c === "otp_expired"
+        ? "Ce code a expiré ou a déjà servi. Prends le plus récent des mails, ou demande un nouveau lien ci-dessous."
+        : (e && e.status === 429 ? "Trop d'essais. Attends une minute et réessaie." : "Ce code ne marche pas. Vérifie-le, et prends le plus récent des mails reçus."));
+    }).then(function () { occupe(bouton, false); });
   });
 
   $("bouton-changer").addEventListener("click", function () {
